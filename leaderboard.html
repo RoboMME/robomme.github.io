@@ -71,7 +71,7 @@
         <div class="column is-narrow"><div class="stat-card"><div class="stat-value" id="stat-models">—</div><div class="stat-label" id="stat-models-label">Models Evaluated</div></div></div>
       </div>
 
-      <p class="has-text-centered" id="data-update">(Data updated on 11/18/2026)</p>
+      <p class="has-text-centered" id="data-update">(Data updated on 12/07/2026)</p>
       <!-- <div class="has-text-centered" style="margin-top:1.5rem;">
         <a href="#" class="button is-link is-rounded is-light" style="margin:0.25rem;"><span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper</span></a>
         <a href="https://github.com/RoboMME/robomme_benchmark" class="button is-link is-rounded is-light" target="_blank" style="margin:0.25rem;"><span class="icon"><i class="fab fa-github"></i></span><span>Benchmark Code</span></a>
@@ -743,6 +743,23 @@ var RESULTS = {
         "VideoUnmask": 0.9467, "ButtonUnmask": 0.9733, "VideoUnmaskSwap": 0.2533, "ButtonUnmaskSwap": 0.3400,
         "PickHighlight": 0.8533, "VideoRepick": 0.4067, "VideoPlaceButton": 0.8333, "VideoPlaceOrder": 0.7933,
         "MoveCube": 0.8133, "InsertPeg": 0.0600, "PatternLock": 0.1267, "RouteStick": 0.3467
+      }
+    },
+    {
+      "name": "PonderPounce-WM (Jung et al.)",
+      "model_type": "VLM+VLA",
+      "training_compute": {"status": "not_reported", "note": "RoboMME training used 32 H100 GPUs for 4,320 steps at a global batch size of 32. The paper does not report elapsed training time.", "source": "https://arxiv.org/html/2611.26996"},
+      "tags": ["open_sourced_model"],
+      "total_size": "13.64B",
+      "size_source": "https://github.com/RoboMME/robomme_benchmark/blob/15839665c915565745a9e28c5402919112ffc764/doc/submission/ponderpounce-wm.md",
+      "size_note": "The released checkpoint contains 13.641B parameters, counting shared weights once. This includes the 0.076B future-prediction head used during training.",
+      "link": "https://worv-ai.github.io/ponderpounce-wm/",
+      // PR #32: successes across three test runs of 50 episodes per task (550, 530 and 538 successes overall).
+      "tasks": {
+        "BinFill": 93/150, "PickXtimes": 148/150, "SwingXtimes": 136/150, "StopCube": 132/150,
+        "VideoUnmask": 139/150, "ButtonUnmask": 140/150, "VideoUnmaskSwap": 76/150, "ButtonUnmaskSwap": 58/150,
+        "PickHighlight": 114/150, "VideoRepick": 76/150, "VideoPlaceButton": 126/150, "VideoPlaceOrder": 116/150,
+        "MoveCube": 107/150, "InsertPeg": 20/150, "PatternLock": 26/150, "RouteStick": 111/150
       }
     },
     {
@@ -1541,7 +1558,7 @@ var RESULTS = {
       ? (updatedAt && Number.isFinite(updatedAt.getTime())
           ? '(Data updated on ' + updatedAt.toLocaleDateString('en-US', { timeZone: 'UTC', month: '2-digit', day: '2-digit', year: 'numeric' }) + ')'
           : '')
-      : '(Data updated on 11/18/2026)';
+      : '(Data updated on 12/07/2026)';
 
     sortRows(rows);
 
