@@ -210,7 +210,6 @@ var RESULTS = {
   // Reported configurations are retained below for provenance.
   // RoboMME: 3.2B policy; +4B for QwenVL/MemER; +0.08B for Modul;
   // +0.19B for Expert; recurrent/feature modules add <0.01B (rounded here).
-  // PonderPounce: 9B Ponder + 3.6B Pounce = approximately 12.6B.
   "models": [
     {
       "name": "Human Performance",
@@ -734,9 +733,9 @@ var RESULTS = {
       "model_type": "VLM+VLA",
       "training_compute": {"status": "not_reported", "note": "RoboMME training steps are reported, but GPU count and training duration are not.", "source": "https://arxiv.org/html/2608.24115"},
       "tags": ["open_sourced_model"],
-      "total_size": "12.6B",
-      "size_source": "https://arxiv.org/html/2608.24115",
-      "size_note": "Approximate total of the 9B Ponder model and 3.6B Pounce action model; excludes small interface additions (Section IV-A).",
+      "total_size": "13.6B",
+      "size_source": "https://huggingface.co/worv-ai/PonderPounce-9B-RoboMME/tree/228d64a62e11647215410e52dee763919244ada5",
+      "size_note": "The released checkpoint contains 13,565,814,784 parameters across Ponder, Pounce, and their interface.",
       "link": "https://worv-ai.github.io/ponderpounce/",
       "tasks": {
         "BinFill": 0.5067, "PickXtimes": 0.9333, "SwingXtimes": 0.7200, "StopCube": 0.8267,
@@ -750,9 +749,9 @@ var RESULTS = {
       "model_type": "VLM+VLA",
       "training_compute": {"status": "not_reported", "note": "RoboMME training used 32 H100 GPUs for 4,320 steps at a global batch size of 32. The paper does not report elapsed training time.", "source": "https://arxiv.org/html/2611.26996"},
       "tags": ["open_sourced_model"],
-      "total_size": "13.64B",
+      "total_size": "13.6B",
       "size_source": "https://github.com/RoboMME/robomme_benchmark/blob/15839665c915565745a9e28c5402919112ffc764/doc/submission/ponderpounce-wm.md",
-      "size_note": "The released checkpoint contains 13.641B parameters, counting shared weights once. This includes the 0.076B future-prediction head used during training.",
+      "size_note": "The released checkpoint contains 13,641,355,264 parameters, including 75,515,904 in the future-prediction head used during training.",
       "link": "https://worv-ai.github.io/ponderpounce-wm/",
       // PR #32: successes across three test runs of 50 episodes per task (550, 530 and 538 successes overall).
       "tasks": {
