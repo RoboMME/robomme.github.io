@@ -2031,10 +2031,68 @@
       "adaptation_note": "Claude Opus 5.5, high reasoning effort; Hybrid; at most 10 simulator starts per task, 121 starts across all tasks. 150-minute task deadline. Frozen policies evaluated on all 800 test episodes. Development audit: PASS.",
       "link": "https://robot-agent-exploration.com/",
       "audit_status": "passed"
+    },
+    {
+      "id": "poliact-ca1-demos-interaction-r10",
+      "name": "PoliAct-CA1 (QJRobots)",
+      "type": "Agent with frozen task programs and joint-servo control",
+      "results": {
+        "BinFill": 0.69,
+        "ButtonUnmask": 0.72,
+        "ButtonUnmaskSwap": 0.09,
+        "InsertPeg": 0.4,
+        "MoveCube": 0.01,
+        "PatternLock": 0.44,
+        "PickHighlight": 0.56,
+        "PickXtimes": 0.65,
+        "RouteStick": 0.2,
+        "StopCube": 0.56,
+        "SwingXtimes": 0.66,
+        "VideoPlaceButton": 0.55,
+        "VideoPlaceOrder": 0.54,
+        "VideoRepick": 0.62,
+        "VideoUnmask": 0.67,
+        "VideoUnmaskSwap": 0.61
+      },
+      "tags": [
+        "proprietary_model"
+      ],
+      "model_type": "Agent",
+      "setting": "FS",
+      "evaluation": {
+        "note": "Each task score is the mean of the submitter and RoboMME evaluations, with 50 episodes per task in each run.",
+        "submitter": {
+          "successes": 394,
+          "episodes": 800,
+          "source": "https://github.com/XinSu-QJRobots/robomme_benchmark/blob/a35915f288114f660c15f064f0399178f587b379/doc/submission/poliact1-preview-plus.md"
+        },
+        "robomme": {
+          "successes": 403,
+          "episodes": 800,
+          "source": "https://github.com/RoboMME/robomme_benchmark/pull/30#issuecomment-7520766324"
+        }
+      },
+      "total_size": "N/A",
+      "size_note": "PoliAct-CA1 calls GPT-6-Astra on model-backed tasks. Its parameter count is not public.",
+      "training_compute": {
+        "status": "not_applicable",
+        "note": "The submission uses frozen task programs and reports no model-weight training."
+      },
+      "api_cost": {
+        "total_usd": 1123,
+        "development_usd": 873,
+        "evaluation_usd": 250,
+        "approximate": true,
+        "note": "The submitter reports $1,123 in total API costs across 16 tasks ($873 for development and $250 for evaluation). The table rounds to the nearest $10."
+      },
+      "training_rollout_limit": 10,
+      "released_demonstrations_used": true,
+      "adaptation_note": "Hybrid development used released demonstrations and 145 simulator starts, with at most 10 starts per task. The submitter reports that its development audit passed within the audited scope.",
+      "link": "https://github.com/RoboMME/robomme_benchmark/pull/30#issuecomment-7520766324"
     }
   ],
   "evaluation": {
-    "updated_utc": "2026-11-23T00:46:54.481081+00:00",
+    "updated_utc": "2026-12-09T01:41:27Z",
     "episodes_per_task": 50,
     "version": "v2",
     "source": "https://huggingface.co/datasets/Yinpei/RoboMME-plus-model-rollout",
