@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RoboMME Leaderboard</title>
+  <title>RoboMME Standard Leaderboard</title>
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bulma/0.9.4/css/bulma.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -53,7 +53,7 @@
 <section class="leaderboard-hero hero">
   <div class="hero-body">
     <div class="container">
-      <h1 class="title is-1 has-text-centered" id="leaderboard-title"><span><span id="leaderboard-emoji" aria-hidden="true">🏆</span> <span id="leaderboard-name">RoboMME</span></span> <span>Leaderboard</span></h1>
+      <h1 class="title is-1 has-text-centered" id="leaderboard-title"><span><span id="leaderboard-emoji" aria-hidden="true">🏆</span> <span id="leaderboard-name">RoboMME</span></span> <span id="leaderboard-heading">Standard Leaderboard</span></h1>
       <p class="subtitle is-4 has-text-centered" id="leaderboard-subtitle">Benchmarking memory-augmented robotic generalist policies</p>
       <div class="benchmark-tabs" role="group" aria-label="Choose benchmark leaderboard">
         <button type="button" data-benchmark="regular" aria-label="RoboMME" aria-pressed="true" aria-controls="lb-table">
@@ -90,7 +90,7 @@
 <div class="leaderboard-table" aria-labelledby="results-title">
   <p id="benchmark-notice" class="benchmark-notice" role="status" hidden></p>
   <div class="section-heading">
-    <h2 class="title is-4" id="results-title"><span id="results-emoji" aria-hidden="true">📊</span> <span id="results-name">RoboMME Leaderboard</span></h2>
+    <h2 class="title is-4" id="results-title"><span id="results-emoji" aria-hidden="true">📊</span> <span id="results-name">RoboMME Standard Leaderboard</span></h2>
     <button type="button" id="extra-data-toggle" class="method-filter method-extra_data" aria-controls="lb-table extra-data-notes">Extra Data</button>
   </div>
   <div class="leaderboard-panel">
@@ -1071,10 +1071,8 @@ var RESULTS = {
   function updateBenchmarkContent() {
     var plus = benchmark === 'plus';
     document.body.dataset.leaderboardBenchmark = benchmark;
-    document.title = plus ? 'RoboMME-Plus Leaderboard' : 'RoboMME Leaderboard';
     var plusTrophy = '<img class="plus-trophy" src="image/plus-trophy-laurel.svg?v=859fd1ba6850" alt="" width="64" height="64">';
     document.getElementById('leaderboard-emoji').innerHTML = plus ? plusTrophy : '🏆';
-    document.getElementById('leaderboard-name').textContent = plus ? 'RoboMME-Plus' : 'RoboMME';
     document.getElementById('leaderboard-subtitle').textContent = plus
       ? 'Benchmarking memory generalization and adaptation for robot policies'
       : 'Benchmarking memory-augmented robotic generalist policies';
@@ -1346,7 +1344,11 @@ var RESULTS = {
       input.checked = input.value === displayedTrack;
     });
     var prefix = benchmark === 'plus' ? 'RoboMME-Plus · ' + selectedAdaptationLabel() + ' · ' : '';
-    var pageTitle = comparison ? 'RoboMME Leaderboard· w/ Extra Data' : benchmark === 'plus' ? 'RoboMME-Plus Leaderboard' : 'RoboMME Leaderboard';
+    var benchmarkName = benchmark === 'plus' ? 'RoboMME-Plus' : 'RoboMME';
+    var heading = comparison ? 'Leaderboard w/ Extra Data' : benchmark === 'plus' ? 'Leaderboard' : 'Standard Leaderboard';
+    var pageTitle = benchmarkName + ' ' + heading;
+    document.getElementById('leaderboard-name').textContent = benchmarkName;
+    document.getElementById('leaderboard-heading').textContent = heading;
     document.getElementById('results-name').textContent = pageTitle;
     document.title = pageTitle;
     document.getElementById('lb-table').setAttribute('aria-label', comparison ? pageTitle + ' · ' + trackNames[displayedTrack] + ' comparison' : (prefix || 'RoboMME ') + trackNames[displayedTrack] + ' leaderboard');
