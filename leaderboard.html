@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bulma/0.9.4/css/bulma.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <link rel="stylesheet" href="leaderboard.css?v=05e37b03e407">
+  <link rel="stylesheet" href="leaderboard.css?v=bdd83f4fe5e5">
   <style>
     .leaderboard-table .setting-expand { margin-left: 8px; padding: 1px 8px; border: 1px solid var(--line, #d7dbe2); border-radius: 999px; background: var(--surface, #fff); color: var(--accent, #4f46e5); font-size: 0.78rem; font-weight: 600; cursor: pointer; white-space: nowrap; vertical-align: middle; }
     .leaderboard-table .setting-expand:hover { background: rgba(79, 70, 229, 0.08); }
@@ -236,14 +236,14 @@ var RESULTS = {
   // +0.19B for Expert; recurrent/feature modules add <0.01B (rounded here).
   "models": [
     {
-      "name": "Human Performance",
+      "name": "Human",
       "model_type": "Human",
       "backbone": "N/A",
       "always_visible": true,
       "training_compute": {"status": "not_applicable", "note": "Human reference; no model training."},
       "tags": ["oracle_action_planner"],
       "total_size": "N/A",
-      "organization": "\u2014",
+      "submitter": "RoboMME Team",
       "memory": "\u2014",
       "baseline": true,
       "tasks": {
@@ -263,7 +263,7 @@ var RESULTS = {
       "total_size": "3.35B",
       "size_note": "3,353,433,872 parameters, counted from the released MME-VLA checkpoint global tensor shapes, including the pi0.5 backbone; oracle subgoals add no model parameters.",
       "size_source": "https://huggingface.co/Yinpei/mme_vla_suite/tree/5db4d53ddb98c7f80cab08792dd53d985d712ab1/symbolic-simple-subgoal",
-      "organization": "RoboMME",
+      "submitter": "RoboMME Team",
       "memory": "Symbolic",
       "baseline": true,
       "tasks": {
@@ -283,7 +283,7 @@ var RESULTS = {
       "total_size": "3.35B",
       "size_note": "3,353,433,872 parameters, counted from the released MME-VLA checkpoint global tensor shapes, including the pi0.5 backbone; oracle subgoals add no model parameters.",
       "size_source": "https://huggingface.co/Yinpei/mme_vla_suite/tree/5db4d53ddb98c7f80cab08792dd53d985d712ab1/symbolic-grounded-subgoal",
-      "organization": "RoboMME",
+      "submitter": "RoboMME Team",
       "memory": "Symbolic",
       "baseline": true,
       "tasks": {
@@ -301,7 +301,7 @@ var RESULTS = {
       "training_compute": {"gpu": "A40", "gpus": 4, "hours": [72, 72], "approximate": true, "note": "Symbolic policy training: approximately 3 days on 4 A40 GPUs (RoboMME Appendix B.2.3). No additional subgoal-model fine-tuning for Oracle or prompted Gemini.", "source": "https://arxiv.org/html/2603.04639"},
       "tags": ["proprietary_model"],
       "total_size": "N/A",
-      "organization": "RoboMME",
+      "submitter": "RoboMME Team",
       "memory": "Symbolic",
       "tasks": {
         "BinFill": 0.4600, "PickXtimes": 0.6300, "SwingXtimes": 0.4500, "StopCube": 0.0200,
@@ -326,7 +326,7 @@ var RESULTS = {
       "total_size": "7.79B",
       "size_note": "Combined total: 3,353,433,872 parameters in the pi0.5 policy plus 4,437,815,808 in Qwen3-VL-4B-Instruct = 7,791,249,680. Shared embeddings are counted once.",
       "size_source": "https://arxiv.org/html/2603.04639",
-      "organization": "RoboMME",
+      "submitter": "RoboMME Team",
       "memory": "Symbolic",
       "tasks": {
         "BinFill": 0.7756, "PickXtimes": 0.9533, "SwingXtimes": 0.0511, "StopCube": 0.0044,
@@ -343,7 +343,7 @@ var RESULTS = {
       "training_compute": {"gpu": "A40", "gpus": 4, "hours": [72, 72], "approximate": true, "note": "Symbolic policy training: approximately 3 days on 4 A40 GPUs (RoboMME Appendix B.2.3). No additional subgoal-model fine-tuning for Oracle or prompted Gemini.", "source": "https://arxiv.org/html/2603.04639"},
       "tags": ["proprietary_model"],
       "total_size": "N/A",
-      "organization": "RoboMME",
+      "submitter": "RoboMME Team",
       "memory": "Symbolic",
       "tasks": {
         "BinFill": 0.2600, "PickXtimes": 0.1800, "SwingXtimes": 0.0400, "StopCube": 0.0300,
@@ -368,7 +368,7 @@ var RESULTS = {
       "total_size": "7.79B",
       "size_note": "Combined total: 3,353,433,872 parameters in the pi0.5 policy plus 4,437,815,808 in Qwen3-VL-4B-Instruct = 7,791,249,680. Shared embeddings are counted once.",
       "size_source": "https://arxiv.org/html/2603.04639",
-      "organization": "RoboMME",
+      "submitter": "RoboMME Team",
       "memory": "Symbolic",
       "tasks": {
         "BinFill": 0.5200, "PickXtimes": 0.9267, "SwingXtimes": 0.0733, "StopCube": 0.0000,
@@ -386,7 +386,7 @@ var RESULTS = {
       "total_size": "3.36B",
       "size_note": "3,359,793,680 parameters, counted from the released MME-VLA checkpoint global tensor shapes, including the pi0.5 backbone and memory modules.",
       "size_source": "https://huggingface.co/Yinpei/mme_vla_suite/tree/5db4d53ddb98c7f80cab08792dd53d985d712ab1/perceptual-tokendrop-context",
-      "organization": "RoboMME",
+      "submitter": "RoboMME Team",
       "memory": "Perceptual",
       "tasks": {
         "BinFill": 0.4867, "PickXtimes": 0.8511, "SwingXtimes": 0.9467, "StopCube": 0.0311,
@@ -404,7 +404,7 @@ var RESULTS = {
       "total_size": "3.44B",
       "size_note": "3,441,899,024 parameters, counted from the released MME-VLA checkpoint global tensor shapes, including the pi0.5 backbone and memory modules.",
       "size_source": "https://huggingface.co/Yinpei/mme_vla_suite/tree/5db4d53ddb98c7f80cab08792dd53d985d712ab1/perceptual-tokendrop-modul",
-      "organization": "RoboMME",
+      "submitter": "RoboMME Team",
       "memory": "Perceptual",
       "tasks": {
         "BinFill": 0.3444, "PickXtimes": 0.8356, "SwingXtimes": 0.8600, "StopCube": 0.0533,
@@ -422,7 +422,7 @@ var RESULTS = {
       "total_size": "3.56B",
       "size_note": "3,555,127,824 parameters, counted from the released MME-VLA checkpoint global tensor shapes, including the pi0.5 backbone and memory modules.",
       "size_source": "https://huggingface.co/Yinpei/mme_vla_suite/tree/5db4d53ddb98c7f80cab08792dd53d985d712ab1/perceptual-tokendrop-expert",
-      "organization": "RoboMME",
+      "submitter": "RoboMME Team",
       "memory": "Perceptual",
       "tasks": {
         "BinFill": 0.5422, "PickXtimes": 0.8756, "SwingXtimes": 0.9178, "StopCube": 0.0422,
@@ -440,7 +440,7 @@ var RESULTS = {
       "total_size": "3.36B",
       "size_note": "3,359,793,680 parameters, counted from the released MME-VLA checkpoint global tensor shapes, including the pi0.5 backbone and memory modules.",
       "size_source": "https://huggingface.co/Yinpei/mme_vla_suite/tree/5db4d53ddb98c7f80cab08792dd53d985d712ab1/perceptual-framesamp-context",
-      "organization": "RoboMME",
+      "submitter": "RoboMME Team",
       "memory": "Perceptual",
       "tasks": {
         "BinFill": 0.4122, "PickXtimes": 0.7200, "SwingXtimes": 0.7367, "StopCube": 0.1367,
@@ -458,7 +458,7 @@ var RESULTS = {
       "total_size": "3.44B",
       "size_note": "3,441,899,024 parameters, counted from the released MME-VLA checkpoint global tensor shapes, including the pi0.5 backbone and memory modules.",
       "size_source": "https://huggingface.co/Yinpei/mme_vla_suite/tree/5db4d53ddb98c7f80cab08792dd53d985d712ab1/perceptual-framesamp-modul",
-      "organization": "RoboMME",
+      "submitter": "RoboMME Team",
       "memory": "Perceptual",
       "tasks": {
         "BinFill": 0.3956, "PickXtimes": 0.8733, "SwingXtimes": 0.9200, "StopCube": 0.4200,
@@ -476,7 +476,7 @@ var RESULTS = {
       "total_size": "3.56B",
       "size_note": "3,555,127,824 parameters, counted from the released MME-VLA checkpoint global tensor shapes, including the pi0.5 backbone and memory modules.",
       "size_source": "https://huggingface.co/Yinpei/mme_vla_suite/tree/5db4d53ddb98c7f80cab08792dd53d985d712ab1/perceptual-framesamp-expert",
-      "organization": "RoboMME",
+      "submitter": "RoboMME Team",
       "memory": "Perceptual",
       "tasks": {
         "BinFill": 0.5733, "PickXtimes": 0.8622, "SwingXtimes": 0.9467, "StopCube": 0.2889,
@@ -494,7 +494,7 @@ var RESULTS = {
       "total_size": "3.36B",
       "size_note": "3,357,703,186 parameters, counted from the released MME-VLA checkpoint global tensor shapes, including the pi0.5 backbone and memory modules. Excludes the fixed learning-rate constant.",
       "size_source": "https://huggingface.co/Yinpei/mme_vla_suite/tree/5db4d53ddb98c7f80cab08792dd53d985d712ab1/recurrent-ttt-context",
-      "organization": "RoboMME",
+      "submitter": "RoboMME Team",
       "memory": "Recurrent",
       "tasks": {
         "BinFill": 0.3556, "PickXtimes": 0.6289, "SwingXtimes": 0.4244, "StopCube": 0.0333,
@@ -512,7 +512,7 @@ var RESULTS = {
       "total_size": "3.44B",
       "size_note": "3,442,167,826 parameters calculated from the released model code and configuration: 3,353,433,872 in pi0.5, 3,744,002 in memory representation, and 84,989,952 in memory integration. Excludes non-parameter buffers. This variant has no released checkpoint for direct verification.",
       "size_source": "https://github.com/RoboMME/robomme_policy_learning/blob/ecf086c3be7c2223167d9bb2f6ef1f0a6e24353b/src/mme_vla_suite/models/config/robomme/recurrent-ttt-modul.yaml",
-      "organization": "RoboMME",
+      "submitter": "RoboMME Team",
       "memory": "Recurrent",
       "tasks": {
         "BinFill": 0.3422, "PickXtimes": 0.6511, "SwingXtimes": 0.3667, "StopCube": 0.0211,
@@ -531,7 +531,7 @@ var RESULTS = {
       "total_size": "3.56B",
       "size_note": "3,555,396,626 parameters, counted from the released MME-VLA checkpoint global tensor shapes, including the pi0.5 backbone and memory modules. Excludes the fixed learning-rate constant.",
       "size_source": "https://huggingface.co/Yinpei/mme_vla_suite/tree/5db4d53ddb98c7f80cab08792dd53d985d712ab1/recurrent-ttt-expert",
-      "organization": "RoboMME",
+      "submitter": "RoboMME Team",
       "memory": "Recurrent",
       "tasks": {
         "BinFill": 0.3489, "PickXtimes": 0.6378, "SwingXtimes": 0.4133, "StopCube": 0.0400,
@@ -549,7 +549,7 @@ var RESULTS = {
       "total_size": "3.36B",
       "size_note": "3,357,372,432 parameters calculated from the released model code and configuration: 3,353,433,872 in pi0.5, 3,938,560 in memory representation, and 0 in memory integration. Excludes non-parameter buffers. This variant has no released checkpoint for direct verification.",
       "size_source": "https://github.com/RoboMME/robomme_policy_learning/blob/ecf086c3be7c2223167d9bb2f6ef1f0a6e24353b/src/mme_vla_suite/models/config/robomme/recurrent-rmt-context.yaml",
-      "organization": "RoboMME",
+      "submitter": "RoboMME Team",
       "memory": "Recurrent",
       "tasks": {
         "BinFill": 0.3244, "PickXtimes": 0.5689, "SwingXtimes": 0.3356, "StopCube": 0.0578,
@@ -567,7 +567,7 @@ var RESULTS = {
       "total_size": "3.44B",
       "size_note": "3,441,837,072 parameters calculated from the released model code and configuration: 3,353,433,872 in pi0.5, 3,413,248 in memory representation, and 84,989,952 in memory integration. Excludes non-parameter buffers. This variant has no released checkpoint for direct verification.",
       "size_source": "https://github.com/RoboMME/robomme_policy_learning/blob/ecf086c3be7c2223167d9bb2f6ef1f0a6e24353b/src/mme_vla_suite/models/config/robomme/recurrent-rmt-modul.yaml",
-      "organization": "RoboMME",
+      "submitter": "RoboMME Team",
       "memory": "Recurrent",
       "tasks": {
         "BinFill": 0.3333, "PickXtimes": 0.6078, "SwingXtimes": 0.3778, "StopCube": 0.0467,
@@ -585,7 +585,7 @@ var RESULTS = {
       "total_size": "3.56B",
       "size_note": "3,555,065,872 parameters calculated from the released model code and configuration: 3,353,433,872 in pi0.5, 3,413,248 in memory representation, and 198,218,752 in memory integration. Excludes non-parameter buffers. This variant has no released checkpoint for direct verification.",
       "size_source": "https://github.com/RoboMME/robomme_policy_learning/blob/ecf086c3be7c2223167d9bb2f6ef1f0a6e24353b/src/mme_vla_suite/models/config/robomme/recurrent-rmt-expert.yaml",
-      "organization": "RoboMME",
+      "submitter": "RoboMME Team",
       "memory": "Recurrent",
       "tasks": {
         "BinFill": 0.3578, "PickXtimes": 0.6022, "SwingXtimes": 0.3600, "StopCube": 0.0556,
@@ -603,7 +603,7 @@ var RESULTS = {
       "total_size": "3.35B",
       "size_source": "https://huggingface.co/Yinpei/pi05_baseline",
       "size_note": "3,353,433,872 parameters, counted from the released RoboMME pi0.5 checkpoint global tensor shapes, including the vision encoder and action expert.",
-      "organization": "Physical Intelligence",
+      "submitter": "RoboMME Team",
       "memory": "\u2014",
       "tasks": {
         "BinFill": 0.3000, "PickXtimes": 0.4289, "SwingXtimes": 0.3556, "StopCube": 0.0667,
@@ -621,7 +621,7 @@ var RESULTS = {
       "total_size": "3.35B",
       "size_source": "https://huggingface.co/Yinpei/pi05_baseline",
       "size_note": "Same pi0.5 architecture (3,353,433,872 parameters); past actions are concatenated into the input sequence without an additional parameterized memory module.",
-      "organization": "Physical Intelligence",
+      "submitter": "RoboMME Team",
       "memory": "Symbolic",
       "tasks": {
         "BinFill": 0.2667, "PickXtimes": 0.5833, "SwingXtimes": 0.2667, "StopCube": 0.0467,
@@ -631,7 +631,8 @@ var RESULTS = {
       }
     },
     {
-      "name": "SAM2Act (Fang et al.)",
+      "name": "SAM2Act",
+      "submitter": "RoboMME Team",
       "model_type": "NN",
       "backbone": "SAM 2",
       "training_compute": {"gpu": "A40", "gpus": 4, "hours": [120, 120], "approximate": true, "note": "RoboMME training includes both SAM2Act+ stages: approximately 2.5 days per stage on 4 A40 GPUs, or 120 wall-clock hours total (RoboMME Appendix B.3).", "source": "https://arxiv.org/html/2603.04639"},
@@ -649,7 +650,8 @@ var RESULTS = {
       }
     },
     {
-      "name": "MemER (Sridhar et al.)",
+      "name": "MemER",
+      "submitter": "RoboMME Team",
       "model_type": "VLM+VLA",
       "backbone": "Qwen3-VL-4B + π0.5",
       "training_compute": {
@@ -674,7 +676,8 @@ var RESULTS = {
       }
     },
     {
-      "name": "Embodied-Astra (Jedlicki et al.)",
+      "name": "Embodied-Astra",
+      "submitter": "Harvard",
       "model_type": "Agent",
       "backbone": "GPT-6-Astra",
       "api_cost": {"total_usd": 310, "approximate": false, "note": "Maintainer-provided total API spending for this RoboMME evaluation: US$310."},
@@ -691,7 +694,8 @@ var RESULTS = {
       }
     },
     {
-      "name": "Code-as-Memory (Ryu et al.)",
+      "name": "Code-as-Memory",
+      "submitter": "RoboMME Team",
       "model_type": "Code",
       "backbone": "Opus5.5",
       "api_cost": {"total_usd": 30, "note": "Maintainer-provided total API cost: US$30, covering one-time policy development across 16 tasks. Evaluation uses frozen Python policies without model or API calls. Excludes local compute and data preparation."},
@@ -711,7 +715,8 @@ var RESULTS = {
       }
     },
     {
-      "name": "Astra-Guide (Chen et al.)",
+      "name": "Astra-Guide",
+      "submitter": "SYSU & TengenX",
       "model_type": "Agent+VLA",
       "backbone": "GPT-6-Astra + π0.5",
       "api_cost": {"total_usd": 3000, "note": "Maintainer-provided total API spending for this RoboMME evaluation: US$3,000."},
@@ -730,7 +735,8 @@ var RESULTS = {
       }
     },
     {
-      "name": "3-tier Astra (Chen et al.)",
+      "name": "3-tier Astra",
+      "submitter": "Stanford",
       "model_type": "Agent+VLA",
       "backbone": "GPT-6-Astra + Qwen3-VL-4B + π0.5",
       "api_cost": {"total_usd": 400, "note": "Maintainer-provided total API spending for this RoboMME evaluation: US$400."},
@@ -747,7 +753,8 @@ var RESULTS = {
       }
     },
     {
-      "name": "MEMI-Astra-Act (Ryu et al.)",
+      "name": "MEMI-Astra-Act",
+      "submitter": "Stanford & SNU & Umich & Harvard",
       "model_type": "Agent",
       "backbone": "GPT-6-Astra",
       "api_cost": {"total_usd": 706, "note": "Maintainer-provided total API spending for this RoboMME result: US$706."},
@@ -765,7 +772,8 @@ var RESULTS = {
       }
     },
     {
-      "name": "PonderPounce (Choi et al.)",
+      "name": "PonderPounce",
+      "submitter": "MAUM.AI & SNU",
       "training_data_scale": 1,
       "training_data_scale_note": "The authors report 1,587 training episodes for the base (1×) run.",
       "model_type": "VLM+VLA",
@@ -797,7 +805,8 @@ var RESULTS = {
       }]
     },
     {
-      "name": "LTM-π (Sun et al.)",
+      "name": "LTM-π",
+      "submitter": "RoboMME Team",
       "training_data_scale": 10,
       "model_type": "VLA",
       "backbone": "π0.5 + DreamDojo",
@@ -829,7 +838,8 @@ var RESULTS = {
       ]
     },
     {
-      "name": "PonderPounce-WM (Jung et al.)",
+      "name": "PonderPounce-WM",
+      "submitter": "MAUM.AI & SNU",
       "model_type": "VLM+VLA",
       "backbone": "Qwen3.5-9B + π0.5",
       "training_compute": {"status": "not_reported", "note": "RoboMME training used 32 H100 GPUs for 4,320 steps at a global batch size of 32. The paper does not report elapsed training time.", "source": "https://arxiv.org/html/2611.26996"},
@@ -847,7 +857,8 @@ var RESULTS = {
       }
     },
     {
-      "name": "GR-SAC (Zoellent)",
+      "name": "GR-SAC",
+      "submitter": "Zoellent",
       "base_model": "SimpleMemVLA",
       // https://github.com/zhudongwork/GR-SAC/blob/740f7fa4b427856bca5f0c29cd784057e72f271e/simplememvla/residual_rl/robomme.py#L199-L207
       // https://github.com/zhudongwork/GR-SAC/blob/740f7fa4b427856bca5f0c29cd784057e72f271e/simplememvla/residual_rl/train.py#L382-L410
@@ -888,7 +899,8 @@ var RESULTS = {
       }
     },
     {
-      "name": "SimpleMemVLA (Yin et al.)",
+      "name": "SimpleMemVLA",
+      "submitter": "RoboMME Team",
       "training_data_scale": 1,
       "training_data_scale_note": "Trained on the 1,600 official RoboMME demonstrations (100 per task).",
       "training_rollouts": {"total": 0, "note": "Supervised training on the official demonstrations only."},
@@ -911,7 +923,8 @@ var RESULTS = {
       }
     },
     {
-      "name": "SimpleMemVLA (Yin et al.)",
+      "name": "SimpleMemVLA",
+      "submitter": "RoboMME Team",
       "checkpoint_footnote": "extra-data-note",
       "training_data_scale": 2,
       "training_data_scale_note": "2× inferred from checkpoint statistics. The public dataset lists 1,600 episodes.",
@@ -942,7 +955,8 @@ var RESULTS = {
       }
     },
     {
-      "name": "ZoeInside-MemVLA (Sun et al.)",
+      "name": "ZoeInside-MemVLA",
+      "submitter": "ZoeInside",
       "base_model": "SimpleMemVLA",
       "training_data_scale": 1,
       "training_data_scale_note": "Fine-tuning resamples the 1,600 official RoboMME demonstrations.",
@@ -973,7 +987,8 @@ var RESULTS = {
       }
     },
     {
-      "name": "T²Mem (Liu et al.)",
+      "name": "T²Mem",
+      "submitter": "RoboMME Team",
       "model_type": "VLA",
       "backbone": "π0.5",
       "training_compute": {"gpu": "H200", "gpus": 32, "hours": [48, 48], "approximate": false, "display_label": "1,536", "note": "Reported RoboMME training: 32 H200 GPUs × 48 hours (T²Mem Section 4.1). Conversion assumes H200 SXM.", "source": "https://arxiv.org/html/2609.36720"},
@@ -991,7 +1006,8 @@ var RESULTS = {
       }
     },
     {
-      "name": "DP-Unet (Chi et al.)",
+      "name": "DP-Unet",
+      "submitter": "RoboMME Team",
       "model_type": "NN",
       "backbone": "ResNet-18 + U-Net",
       "training_compute": {"status": "not_reported", "note": "RoboMME training duration is not separately reported for this configuration.", "source": "https://arxiv.org/html/2603.04639"},
@@ -1045,6 +1061,7 @@ var RESULTS = {
           }).map(function(method) {
             return {
               name: method.name,
+              submitter: method.submitter,
               model_type: method.model_type,
               backbone: method.backbone,
               backbone_note: method.backbone_note,
@@ -1081,7 +1098,7 @@ var RESULTS = {
     document.querySelectorAll('[data-benchmark]').forEach(function(button) {
       button.setAttribute('aria-pressed', String(button.dataset.benchmark === benchmark));
     });
-    document.getElementById('stat-models').textContent = new Set(D.models.filter(function(model) { return model.name !== 'Human Performance'; })
+    document.getElementById('stat-models').textContent = new Set(D.models.filter(function(model) { return model.model_type !== 'Human'; })
       .map(function(model) { return model.name; })).size;  // distinct models; several settings/budgets count once
     document.getElementById('stat-models-label').textContent = 'Models Evaluated';
     document.querySelectorAll('[data-guide-for]').forEach(function(element) {
@@ -1137,7 +1154,7 @@ var RESULTS = {
     open_sourced_model: { label: 'Open-sourced model', description: 'Built on public model weights, without a proprietary model dependency; does not imply the full method and trained checkpoints are released.' },
     proprietary_model: { label: 'Proprietary model', description: 'Uses a proprietary model whose weights are not public. The All track compares open-source and proprietary models together.' },
     oracle_subgoal: { label: 'Oracle subgoal', description: 'Uses ground-truth subgoals from the simulator.' },
-    oracle_action_planner: { label: 'Oracle execution', description: 'Oracle execution of selected high-level actions. Human Performance is always shown as a reference.' },
+    oracle_action_planner: { label: 'Oracle execution', description: 'Oracle execution of selected high-level actions. The Human row is always shown as a reference.' },
     extra_data: { label: 'Extra Data', description: 'Methods that use additional RoboMME training data or whose data is under review.' }
   };
   var selectedTags = {
@@ -1287,6 +1304,7 @@ var RESULTS = {
     'Human': 'Human reference performance using oracle execution.'
   };
   var detailColumns = [
+    { key: 'submitter', label: 'Submitter', width: 8.25, title: 'Team or author who submitted this result. A dash means no submitter is recorded.' },
     { key: 'setting', label: 'Setting', width: 5.5, title: 'Setting and rollout budget per task. Select a setting and budget to compare like with like, or All for one overall ranking.' },
     { key: 'type', label: 'Type', width: 5.25, title: 'Architecture of the evaluated system. Hover over a value for its definition.' },
     { key: 'backbone', label: 'Backbone', width: 5.25, title: 'Base models used to develop or run the policy. Hover over a value for total policy parameters.' },
@@ -1297,10 +1315,10 @@ var RESULTS = {
 
   function getDetailColumns() {
     return detailColumns.filter(function(column) {
-      if (column.key === 'dataSource') return comparison === 'extra_data';
+      if (column.key === 'submitter') return true;
       if (column.key === 'setting') return benchmark === 'plus';
       if (!showDetails) return false;
-      if (column.key === 'trainingRollouts') return comparison === 'extra_data';
+      if (column.key === 'dataSource' || column.key === 'trainingRollouts') return comparison === 'extra_data';
       if (column.key === 'apiCost') return !comparison && activeTrack !== 'standard';
       return true;
     });
@@ -1620,7 +1638,7 @@ var RESULTS = {
       });
     }
     return models.map(function(m, idx) {
-      var row = { id: idx, name: m.name, org: m.organization, memory: m.memory || '\u2014', tasks: m.tasks, baseline: !!m.baseline, alwaysVisible: !!m.always_visible, link: m.link || null, tags: m.tags || [] };
+      var row = { id: idx, name: m.name, memory: m.memory || '\u2014', tasks: m.tasks, baseline: !!m.baseline, alwaysVisible: !!m.always_visible, link: m.link || null, tags: m.tags || [] };
       row.adaptation = adaptationKey(m);
       row.extraData = row.tags.includes('extra_data');
       row.referenceOnly = !!m.reference_only;
@@ -1633,6 +1651,7 @@ var RESULTS = {
       var dataScale = m.training_data_scale;
       if (dataScale == null && benchmark === 'regular' && !row.extraData && !row.baseline && !isAgenticRow(row)) dataScale = 1;
       row.details = {
+        submitter: { label: m.submitter || '—', title: m.submitter_note || m.submitter || 'No submitter recorded.' },
         trainingRollouts: rollouts ? {
           label: rollouts.display_label || (Number.isInteger(rollouts.total) ? (rollouts.lower_bound ? '≥' : '') + rollouts.total.toLocaleString('en-US') : 'N/R'),
           title: rollouts.note || 'Total new rollout attempts on training seeds across all tasks.'
@@ -1714,7 +1733,8 @@ var RESULTS = {
 
     var tableEl = document.getElementById('lb-table');
     tableEl.classList.toggle('comparison-table', !!comparison);
-    tableEl.style.minWidth = 'calc(var(--rank-width) + ' + (mode === 'task' ? detailsWidth + 5 + cols.length * 5 : (mode === 'char' ? 48 : 40) + detailsWidth) + 'rem + var(--model-width))';
+    var resultWidth = { suite: 8, char: 6.75, task: 4.75 }[mode];
+    tableEl.style.minWidth = 'calc(var(--rank-width) + var(--model-width) + ' + (detailsWidth + 5 + cols.length * resultWidth) + 'rem)';
 
     var html = comparison ? '<tr>' : '<tr><th class="no-sort rank">Rank</th>';
     html += '<th class="no-sort model-column">Model</th>';
@@ -1971,7 +1991,7 @@ var RESULTS = {
       });
     });
     // distinct models: a method reported at several settings or budgets (ASPIRE, RAX) counts once
-    document.getElementById('stat-models').textContent = new Set(D.models.filter(function(m) { return !m.baseline || m.name !== 'Human Performance'; })
+    document.getElementById('stat-models').textContent = new Set(D.models.filter(function(m) { return m.model_type !== 'Human'; })
       .map(function(m) { return m.name; })).size;
 
     document.getElementById('details-toggle').addEventListener('click', function() {

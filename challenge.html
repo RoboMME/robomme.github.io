@@ -93,6 +93,8 @@
     .lb-wrap tbody tr.baseline-row:hover { background: #f4f4f4; }
     .lb-wrap tbody tr.baseline-row td { color: #999; }
     .lb-wrap tbody tr.baseline-row td strong { color: #888; }
+    .lb-wrap td.submitter { white-space: normal; font-size: 0.875rem; }
+    .lb-wrap td.model-column { padding-inline: 8px; white-space: normal; overflow-wrap: anywhere; }
     .lb-wrap tbody tr.baseline-separator td { padding: 0; height: 2px; background: #ddd; border: none; }
 
     .rank { font-weight: 700; color: #3273dc; }
@@ -186,6 +188,10 @@
       .lb-wrap td { font-size: 0.95rem; }
       .lb-wrap th { font-size: 0.9rem; }
       .challenge-radar-container { max-width: 680px; }
+    }
+    @media screen and (max-width: 768px) {
+      .lb-wrap thead th { padding-inline: 0.25rem; font-size: 0.9rem; overflow-wrap: anywhere; }
+      .lb-wrap tbody td.rank, .lb-wrap tbody td:nth-child(n+5) { padding-inline: 0.25rem; }
     }
   </style>
 </head>
@@ -662,7 +668,7 @@
         var row = {
           id: idx,
           name: m.name,
-          org: m.organization,
+          submitter: m.submitter,
           memory: m.memory || '—',
           tasks: m.tasks || {},
           baseline: !!m.baseline,
@@ -709,18 +715,20 @@
         return label + arrow(key);
       };
 
-      var colW = mode === 'task' ? 'width:5rem;' : '';
+      var modelWidth = 11.5;
       var cg = '<col style="width:3rem;">';
-      cg += '<col style="width:12rem;">';
+      cg += '<col style="width:' + modelWidth + 'rem;">';
+      cg += '<col style="width:8.25rem;">';
       cg += '<col style="width:5rem;">';
-      cols.forEach(function() { cg += '<col style="' + colW + '">'; });
+      cols.forEach(function() { cg += '<col>'; });
       colsEl.innerHTML = cg;
 
-      tableEl.style.minWidth = mode === 'task' ? (3 + 12 + 5 + cols.length * 5) + 'rem' : '';
+      tableEl.style.minWidth = (3 + modelWidth + 8.25 + 5 + cols.length * 4.75) + 'rem';
 
       var html = '<tr>';
       html += '<th class="no-sort">Rank</th>';
       html += '<th class="no-sort">Model</th>';
+      html += '<th class="no-sort">Submitter</th>';
       html += '<th data-sort="Avg"' + (sortCol === 'Avg' ? ' class="sorted"' : '') + ' style="white-space:nowrap;background:#3273dc;">Overall ' + arrow('Avg') + '</th>';
       cols.forEach(function(c) {
         html += '<th data-sort="' + c.key + '"' + (sortCol === c.key ? ' class="sorted"' : '') + '>' + labelWithArrow(c.label, c.key) + '</th>';
@@ -744,9 +752,6 @@
       if (r.baseline) {
         html += '<span class="baseline-indicator">[B]</span>';
       }
-      if (r.org) {
-        html += '<br><span style="font-size:0.78rem;color:#777;font-weight:400;">' + r.org + '</span>';
-      }
       return html;
     }
 
@@ -759,7 +764,8 @@
       var html = '';
       html += '<tr' + (rowClass ? ' class="' + rowClass + '"' : '') + '>';
       html += '<td class="rank">' + rankLabel + '</td>';
-      html += '<td>' + nameHtml(r) + '</td>';
+      html += '<td class="model-column">' + nameHtml(r) + '</td>';
+      html += '<td class="submitter">' + (r.submitter || '—') + '</td>';
       html += renderScoreCell(r.Avg, best.Avg);
       cols.forEach(function(c) { html += renderScoreCell(r[c.key], best[c.key]); });
       html += '</tr>';
@@ -902,7 +908,7 @@
 
       // Separator
       if (baselines.length && ranked.length) {
-        html += '<tr class="baseline-separator"><td colspan="' + (cols.length + 3) + '"></td></tr>';
+        html += '<tr class="baseline-separator"><td colspan="' + (cols.length + 4) + '"></td></tr>';
       }
 
       // Ranked models
@@ -911,7 +917,7 @@
       });
 
       if (!baselines.length && !ranked.length) {
-        html = '<tr><td colspan="' + (cols.length + 3) + '" style="text-align:center; color:#666; padding:1.25rem;">No results yet.</td></tr>';
+        html = '<tr><td colspan="' + (cols.length + 4) + '" style="text-align:center; color:#666; padding:1.25rem;">No results yet.</td></tr>';
       }
 
       bodyEl.innerHTML = html;
@@ -971,7 +977,7 @@
     models: [
       {
         name: "FrameSamp+Modul",
-        organization: "RoboMME",
+        submitter: "RoboMME Team",
         memory: "Perceptual",
         baseline: true,
         tasks: {
@@ -995,7 +1001,7 @@
       },
       {
         name: "Mem-Astribot",
-        organization: "HIT & Astribot",
+        submitter: "HIT & Astribot",
         tasks: {
           "BinFill": 0.60,
           "PickXtimes": 0.60,
@@ -1017,7 +1023,7 @@
       },
       {
         name: "DASP",
-        organization: "THU & CUHK",
+        submitter: "THU & CUHK",
         tasks: {
           "BinFill": 0.80,
           "PickXtimes": 0.90,
@@ -1039,7 +1045,7 @@
       },
       {
         name: "N^2",
-        organization: "NUS",
+        submitter: "NUS",
         tasks: {
           "BinFill": 0.50,
           "PickXtimes": 1.00,
@@ -1061,7 +1067,7 @@
       },
       {
         name: "MemER",
-        organization: "RoboMME",
+        submitter: "RoboMME Team",
         baseline: true,
         tasks: {
           "BinFill": 0.70,
@@ -1091,7 +1097,7 @@
     models: [
       {
         name: "FrameSamp+Modul",
-        organization: "RoboMME",
+        submitter: "RoboMME Team",
         memory: "Perceptual",
         baseline: true,
         tasks: {
@@ -1115,7 +1121,7 @@
       },
       {
         name: "Mem-Astribot",
-        organization: "HIT & Astribot",
+        submitter: "HIT & Astribot",
         tasks: {
           "BinFill": 0.36,
           "PickXtimes": 0.80,
@@ -1137,7 +1143,7 @@
       },
       {
         name: "DASP",
-        organization: "THU & CUHK",
+        submitter: "THU & CUHK",
         tasks: {
           "BinFill": 0.66,
           "PickXtimes": 0.96,
@@ -1159,7 +1165,7 @@
       },
       {
         name: "MemER",
-        organization: "RoboMME",
+        submitter: "RoboMME Team",
         baseline: true,
         tasks: {
           "BinFill": 0.44,
@@ -1182,7 +1188,7 @@
       },
       {
         name: "N^2",
-        organization: "NUS",
+        submitter: "NUS",
         tasks: {
           "BinFill": 0.34,
           "PickXtimes": 0.96,

@@ -1114,7 +1114,8 @@
   "methods": [
     {
       "id": "framesamp-modul",
-      "name": "FrameSamp+Modul (Dai et al.)",
+      "name": "FrameSamp+Modul",
+      "submitter": "RoboMME Team",
       "type": "VLA · perceptual memory",
       "results": {
         "BinFill": 0.0,
@@ -1172,7 +1173,8 @@
     },
     {
       "id": "simplememvla",
-      "name": "SimpleMemVLA (Yin et al.)",
+      "name": "SimpleMemVLA",
+      "submitter": "RoboMME Team",
       "type": "VLA · memory-augmented policy",
       "results": {
         "BinFill": 0.0,
@@ -1229,7 +1231,8 @@
     },
     {
       "id": "ponderpounce",
-      "name": "PonderPounce (Choi et al.)",
+      "name": "PonderPounce",
+      "submitter": "RoboMME Team",
       "type": "VLM + VLA",
       "results": {
         "BinFill": 0.02,
@@ -1296,7 +1299,8 @@
     },
     {
       "id": "embodied-astra",
-      "name": "Embodied-Astra (Jedlicki et al.)",
+      "name": "Embodied-Astra",
+      "submitter": "RoboMME Team",
       "type": "Proprietary VLM · waypoint control",
       "results": {
         "BinFill": 0.26,
@@ -1351,7 +1355,8 @@
     },
     {
       "id": "embodied-astra-fs",
-      "name": "One-shot Embodied-Astra (Jedlicki et al.)",
+      "name": "One-shot Embodied-Astra",
+      "submitter": "RoboMME Team",
       "type": "Proprietary VLM · waypoint control",
       "results": {
         "BinFill": 0.26,
@@ -1407,7 +1412,8 @@
     },
     {
       "id": "3-tier-astra",
-      "name": "3-tier Astra (Chen et al.)",
+      "name": "3-tier Astra",
+      "submitter": "RoboMME Team",
       "type": "Proprietary VLM + VLA",
       "results": {
         "BinFill": 0.06,
@@ -1463,7 +1469,8 @@
     },
     {
       "id": "aspire-demos-r0",
-      "name": "ASPIRE (Lu et al.)",
+      "name": "ASPIRE",
+      "submitter": "RoboMME Team",
       "type": "Proprietary coding agent · frozen programs with skill library",
       "results": {
         "BinFill": 0.36,
@@ -1524,7 +1531,8 @@
     },
     {
       "id": "aspire-interaction-r5",
-      "name": "ASPIRE (Lu et al.)",
+      "name": "ASPIRE",
+      "submitter": "RoboMME Team",
       "type": "Proprietary coding agent · frozen programs with skill library",
       "results": {
         "BinFill": 0.2,
@@ -1580,7 +1588,8 @@
     },
     {
       "id": "aspire-interaction-r10",
-      "name": "ASPIRE (Lu et al.)",
+      "name": "ASPIRE",
+      "submitter": "RoboMME Team",
       "type": "Proprietary coding agent · frozen programs with skill library",
       "results": {
         "BinFill": 0.5,
@@ -1641,7 +1650,8 @@
     },
     {
       "id": "aspire-demos-interaction-r5",
-      "name": "ASPIRE (Lu et al.)",
+      "name": "ASPIRE",
+      "submitter": "RoboMME Team",
       "type": "Proprietary coding agent · frozen programs with skill library",
       "results": {
         "BinFill": 0.52,
@@ -1697,7 +1707,8 @@
     },
     {
       "id": "aspire-demos-interaction-r10",
-      "name": "ASPIRE (Lu et al.)",
+      "name": "ASPIRE",
+      "submitter": "RoboMME Team",
       "type": "Proprietary coding agent · frozen programs with skill library",
       "results": {
         "BinFill": 0.82,
@@ -1758,7 +1769,8 @@
     },
     {
       "id": "rax-demos-r0",
-      "name": "RAX (Huang et al.)",
+      "name": "RAX",
+      "submitter": "RoboMME Team",
       "type": "Proprietary coding agent · frozen task controllers",
       "results": {
         "BinFill": 0.3,
@@ -1818,7 +1830,8 @@
     },
     {
       "id": "rax-interaction-r5",
-      "name": "RAX (Huang et al.)",
+      "name": "RAX",
+      "submitter": "RoboMME Team",
       "type": "Proprietary coding agent · frozen task controllers",
       "results": {
         "BinFill": 0.7,
@@ -1874,7 +1887,8 @@
     },
     {
       "id": "rax-interaction-r10",
-      "name": "RAX (Huang et al.)",
+      "name": "RAX",
+      "submitter": "RoboMME Team",
       "type": "Proprietary coding agent · frozen task controllers",
       "results": {
         "BinFill": 0.62,
@@ -1934,7 +1948,8 @@
     },
     {
       "id": "rax-demos-interaction-r5",
-      "name": "RAX (Huang et al.)",
+      "name": "RAX",
+      "submitter": "RoboMME Team",
       "type": "Proprietary coding agent · frozen task controllers",
       "results": {
         "BinFill": 0.74,
@@ -1990,7 +2005,8 @@
     },
     {
       "id": "rax-demos-interaction-r10",
-      "name": "RAX (Huang et al.)",
+      "name": "RAX",
+      "submitter": "RoboMME Team",
       "type": "Proprietary coding agent · frozen task controllers",
       "results": {
         "BinFill": 0.5,
@@ -2050,7 +2066,8 @@
     },
     {
       "id": "poliact-ca1-demos-interaction-r10",
-      "name": "PoliAct-CA1 (QJRobots)",
+      "name": "PoliAct-CA1",
+      "submitter": "QJRobots",
       "type": "Agent with frozen task programs and joint-servo control",
       "results": {
         "BinFill": 0.69,

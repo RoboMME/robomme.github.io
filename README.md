@@ -62,7 +62,7 @@ and the [Hugging Face collection](https://huggingface.co/collections/Yinpei/robo
 - **Leaderboard tracks:** Standard ranks open-source methods; Agentic ranks methods
   that use proprietary frontier models. Standard also shows Agentic methods as
   muted, unranked references; Agentic hides Standard methods. The All track
-  compares both tracks. Human Performance is always shown on the regular
+  compares both tracks. The Human reference is always shown on the regular
   leaderboard, with other oracle references controlled separately. Rankings,
   best-score highlights, and radar plots follow the selected track. RoboMME-Plus
   keeps its ZS/FS setting within each track. Details show model type and parameter
