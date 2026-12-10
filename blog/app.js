@@ -1379,29 +1379,32 @@
     pop.style.setProperty("--arrow-x", `${r.left + r.width / 2 - left}px`);
   }
   function setupNotes() {
-    const pop = el("div", { class: "note-pop", role: "tooltip" });
-    document.body.appendChild(pop);
+    const pop = el("span", { class: "note-pop" });
     let owner = null;
-    const hide = () => { pop.classList.remove("show"); owner = null; };
+    const hide = () => { pop.remove(); owner = null; };
     const show = (n) => {
+      if (owner === n) return;
       const src = document.getElementById(n.dataset.note);
       if (!src) return;
       owner = n;
-      pop.replaceChildren(...[...src.cloneNode(true).childNodes]);  // keeps inline emphasis (e.g. <b>only once</b>)
+      pop.replaceChildren(...src.cloneNode(true).childNodes);
+      pop.setAttribute("role", pop.querySelector("a") ? "group" : "tooltip");
+      n.appendChild(pop);  // Place linked notes in the tab order immediately after their trigger.
       pop.classList.add("show");
       placePop(pop, n);
     };
+    pop.addEventListener("click", (e) => e.stopPropagation());
     document.querySelectorAll(".note[data-note]").forEach((n) => {
       n.addEventListener("mouseenter", () => show(n));
-      n.addEventListener("mouseleave", hide);
+      n.addEventListener("mouseleave", () => { if (!pop.contains(document.activeElement)) hide(); });
       n.addEventListener("focus", () => show(n));
-      n.addEventListener("blur", hide);
+      n.addEventListener("focusout", (e) => { if (!n.contains(e.relatedTarget)) hide(); });
       // touch: a tap opens the note (focus already shows it), a second tap closes it; mouse: hover handles it
       n.addEventListener("pointerdown", (e) => { n.wasOpen = owner === n && e.pointerType !== "mouse"; });
       n.addEventListener("click", (e) => { e.stopPropagation(); if (n.wasOpen) hide(); else show(n); });
     });
     document.addEventListener("click", hide);
-    addEventListener("scroll", () => owner && show(owner), { passive: true });
+    addEventListener("scroll", () => owner && placePop(pop, owner), { passive: true });
   }
 
   /* ------------------------------------------------------------ citation cards: hover a [n] for the paper, click to jump */

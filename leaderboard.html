@@ -857,10 +857,10 @@ var RESULTS = {
         "display_label": "≥200",
         "note": "The released 35k checkpoint required at least 201 attempts: 96 base-policy attempts (6 per task) plus at least 105 online episodes (at least 140,000 transitions, up to 1,344 per episode). The exact total is unreported."
       },
-      "training_data_scale": 2,
-      "training_data_scale_note": "2× refers to the SimpleMemVLA base checkpoint. GR-SAC also uses simulator rollouts to train its residual policy.",
+      "training_data_scale": 0,
+      "training_data_scale_note": "Residual training uses simulator rollouts, including successful runs of the frozen base policy as demonstrations.",
       "model_type": "VLA",
-      "backbone": "SimpleMemVLA",
+      "backbone": "SimpleMemVLA (2×)",
       "backbone_link": "https://huggingface.co/yinchenghust/simplememvla_robomme",
       "reference_only": true,
       "training_compute": {"status": "not_reported", "note": "Residual training uses eight H200 GPUs (one learner and seven asynchronous collectors) for 35,000 SAC updates on top of a frozen SimpleMemVLA checkpoint. Elapsed training time is not reported, so total training compute is unavailable.", "source": "https://github.com/RoboMME/robomme_benchmark/blob/2fb1bc866e006428d4f6b6a76ddf7838a3a85769/doc/submission/gr-sac.md"},
@@ -944,10 +944,10 @@ var RESULTS = {
     {
       "name": "ZoeInside-MemVLA (Sun et al.)",
       "base_model": "SimpleMemVLA",
-      "training_data_scale": 2,
-      "training_data_scale_note": "2× refers to the SimpleMemVLA base checkpoint.",
+      "training_data_scale": 1,
+      "training_data_scale_note": "Fine-tuning resamples the 1,600 official RoboMME demonstrations.",
       "model_type": "VLA",
-      "backbone": "SimpleMemVLA",
+      "backbone": "SimpleMemVLA (2×)",
       "backbone_link": "https://huggingface.co/yinchenghust/simplememvla_robomme",
       "reference_only": true,
       "tags": ["open_sourced_model", "extra_data"],
@@ -1290,7 +1290,7 @@ var RESULTS = {
     { key: 'setting', label: 'Setting', width: 5.5, title: 'Setting and rollout budget per task. Select a setting and budget to compare like with like, or All for one overall ranking.' },
     { key: 'type', label: 'Type', width: 5.25, title: 'Architecture of the evaluated system. Hover over a value for its definition.' },
     { key: 'backbone', label: 'Backbone', width: 5.25, title: 'Base models used to develop or run the policy. Hover over a value for total policy parameters.' },
-    { key: 'dataSource', label: 'Training<br>data', width: 5, title: '1× = 1,600 official RoboMME demonstrations. N.A. means the multiplier is unavailable.' },
+    { key: 'dataSource', label: 'Training<br>data', width: 5, title: 'Offline demonstrations used in this training stage. 1× = 1,600 official RoboMME demonstrations. A dash means none or not applicable. N.A. means the multiplier is unavailable.' },
     { key: 'trainingRollouts', label: 'Training<br>rollouts', width: 4.5, title: 'Total new policy rollout attempts on official training seeds across all tasks.' },
     { key: 'apiCost', label: 'API<br>Cost', width: 4.5, title: 'Total API cost in USD (test-time, or development for frozen programs). Excludes local GPU compute. Hover over a value for its scope.' }
   ];
@@ -1617,7 +1617,7 @@ var RESULTS = {
         return [model].concat((model.other_training_runs || []).map(function(run) {
           return Object.assign({}, model, run);
         }));
-      }).filter(function(run) { return run.baseline || run.training_data_scale !== 1; });
+      });
     }
     return models.map(function(m, idx) {
       var row = { id: idx, name: m.name, org: m.organization, memory: m.memory || '\u2014', tasks: m.tasks, baseline: !!m.baseline, alwaysVisible: !!m.always_visible, link: m.link || null, tags: m.tags || [] };
@@ -1638,7 +1638,7 @@ var RESULTS = {
           title: rollouts.note || 'Total new rollout attempts on training seeds across all tasks.'
         } : { label: '—', title: 'No additional training-seed rollouts documented.' },
         dataSource: {
-          label: dataScale != null ? dataScale + '×' : (row.extraData ? 'N.A.' : '—'),
+          label: dataScale === 0 ? '—' : dataScale != null ? dataScale + '×' : (row.extraData ? 'N.A.' : '—'),
           title: m.training_data_scale_note || (dataScale != null ? dataScale + '× the official RoboMME training set (1,600 demonstrations).' : 'Training-data multiplier unavailable.')
         },
         setting: {

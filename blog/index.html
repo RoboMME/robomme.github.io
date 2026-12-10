@@ -7,7 +7,7 @@
 <meta name="description" content="Memory-augmented policies now exceed human performance on RoboMME. RoboMME-Plus tests whether their memory generalizes beyond the conditions they were trained on.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="rollout_player.css?v=dd9783b1d5">
-<link rel="stylesheet" href="style.css?v=47e6ff1f1b">
+<link rel="stylesheet" href="style.css?v=86afff6ada">
 </head>
 <body>
 <header class="hero">
@@ -54,7 +54,8 @@
   <p>We begin with SimpleMemVLA <cite data-ref="2609.05533"></cite>, one of the strongest open-source policies on the
     leaderboard. Its approach to memory modeling is surprisingly simple: fine-tune a Qwen3.5-4B VLM to draw directly on
     native video history, without a dedicated memory module. The VLM predicts subgoals, and their hidden representations
-    guide a DiT-based action expert. After 2,560 H100 GPU-hours of training, the policy achieves 88.3% overall success, including 100% on PickXtimes.</p>
+    guide a DiT-based action expert. After 2,560 H100 GPU-hours of training, the policy achieves
+    <span class="note" id="simplememvla-score" tabindex="0" data-note="note-simplememvla" aria-describedby="note-simplememvla">88.3% overall success</span>, including 100% on PickXtimes.</p>
   <p>To probe its generalization, we retain the original RoboMME scenes but extend task parameters beyond their
     training ranges, evaluating each setting over 10 episodes. Figure 2 reveals clear limits. On PickXtimes, the policy succeeds in every episode with up to five repetitions but fails every episode with more. Its predicted subgoals never advance past “for the
     fifth time,” matching the largest count in the training data (Figure 2, top).</p>
@@ -351,12 +352,16 @@
 </main>
 <div class="tooltip" id="tooltip" role="status" aria-live="polite"></div>
 <!-- text of the hover notes (class="note" data-note="<id>") -->
+<div hidden id="note-simplememvla">All SimpleMemVLA experiments in this blog use the <a href="https://huggingface.co/yinchenghust/simplememvla_robomme">earlier released checkpoint</a>,
+  whose training statistics cover 3,200 episodes (2×). A <a href="https://huggingface.co/yinchenghust/simplememvla_robomme_1600">more recently released checkpoint</a>,
+  trained on the 1,600 official demonstrations (1×), averaged <b>79.83%</b> success on RoboMME across three model seeds.
+  See <a href="https://github.com/RoboMME/robomme_benchmark/pull/34">details</a>.</div>
 <div hidden id="note-human">In our human study, participants could watch the video demonstration <b>only once</b>, while the latest
   policies on RoboMME often keep the full history in context, which may make the comparison unfair.</div>
 <div hidden id="note-oneshot">GPT-6-Astra accepts at most <b>1,500 images</b> per request. With two demonstrations, the
   demonstration frames plus the episode&rsquo;s own image history would exceed this limit on many tasks, so we use one.</div>
 <script src="data/bundle.js?v=16fdd35542"></script>
 <script src="rollout_player.js?v=1fc84c51ce"></script>
-<script src="app.js?v=00b65a863d"></script>
+<script src="app.js?v=99d893a297"></script>
 </body>
 </html>

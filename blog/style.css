@@ -194,6 +194,10 @@ cite { font-style: normal; white-space: nowrap; }
   border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 6px 20px rgba(48, 52, 59, 0.16); font-size: 14px; line-height: 1.55;
   text-align: left; opacity: 0; pointer-events: none; transition: opacity 0.12s; }
 .note-pop.show { opacity: 1; }
+.note-pop.show:has(a) { pointer-events: auto; cursor: auto; }
+/* Keep linked notes open while the pointer crosses the gap from the trigger. */
+.note-pop:has(a)::before { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 11px; }
+.note-pop.below:has(a)::before { top: auto; bottom: 100%; }
 .note-pop::after { content: ""; position: absolute; left: var(--arrow-x, 50%); top: 100%; width: 10px; height: 10px; background: #fff;
   border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); transform: translate(-50%, -50%) rotate(45deg); }
 .note-pop.below::after { top: 0; transform: translate(-50%, -50%) rotate(225deg); }
