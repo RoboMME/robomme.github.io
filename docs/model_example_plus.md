@@ -57,7 +57,10 @@ model weights may be accessed through their API; credentials are unnecessary for
 models used only during development.
 
 **Verification.** The RoboMME team re-runs the submitted final code on all 800
-tests and uses that run for the leaderboard. For agentic development, the audit
+tests. Policies may adapt within a test
+episode, including generating and executing code online. However, each test
+episode starts fresh, with no information carried over from earlier test
+episodes. For agentic development, the audit
 must conclude **PASS** first; methods without agentic development mark it N/A.
 Disclose self-reviews.
 
@@ -180,6 +183,7 @@ Outcomes: [SUCCESSES, FAILURES AND TIMEOUTS, PER SETTING].
 - **Demo use:** [DEMONSTRATIONS AND MODALITIES USED, PER SETTING / NONE].
 - **Training and adaptation:** [WHAT WAS TRAINED, PROMPTED OR DEVELOPED ON PLUS / NONE].
 - **Inference:** [SAMPLING, CHUNKING, CONTEXT AND OTHER TEST-TIME SETTINGS].
+- **Test-time optimization:** [WHICH ONLINE EVALUATION RESULTS YOU USED AND HOW THEY CHANGED THE POLICY / NONE].
 - **Rollout usage:** [LINK TO PER-TASK SIMULATOR STARTS; ONLY FOR NON-AGENTIC METHODS THAT USE PLUS ROLLOUTS]
 
 ## Agentic development audit record
@@ -188,7 +192,7 @@ Auditor: [ASSISTANT MODEL AND VERSION], [DATE] ([SELF-REVIEW / INDEPENDENT]).
 
 ### Audit summary
 
-| Setting | Budget per task | Development starts | 1. No forbidden information | 2. Rollout budget | 3. No test-time optimization | Conclusion |
+| Setting | Budget per task | Development starts | 1. No forbidden information | 2. Rollout budget | 3. No test feedback carried into development or later episodes | Conclusion |
 | --- | ---: | ---: | --- | --- | --- | --- |
 | `Demo-only` | 0 | 0 | [PASS / FAIL] | [PASS / FAIL] | [PASS / FAIL] | **[PASS / FAIL]** |
 | `Interaction-only` | 10 | [STARTS] | [PASS / FAIL] | [PASS / FAIL] | [PASS / FAIL] | **[PASS / FAIL]** |

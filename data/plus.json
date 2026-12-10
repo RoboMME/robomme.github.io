@@ -1138,6 +1138,7 @@
         "open_sourced_model"
       ],
       "model_type": "VLA",
+      "backbone": "π0.5",
       "setting": "ZS",
       "evaluation": {
         "completed": 800,
@@ -1195,6 +1196,7 @@
         "open_sourced_model"
       ],
       "model_type": "VLA",
+      "backbone": "Qwen3.5-4B",
       "setting": "ZS",
       "evaluation": {
         "completed": 800,
@@ -1251,6 +1253,7 @@
         "open_sourced_model"
       ],
       "model_type": "VLM+VLA",
+      "backbone": "Qwen3.5-9B + π0.5",
       "setting": "ZS",
       "evaluation": {
         "completed": 800,
@@ -1317,6 +1320,7 @@
         "proprietary_model"
       ],
       "model_type": "Agent",
+      "backbone": "GPT-6-Astra",
       "setting": "ZS",
       "evaluation": {
         "completed": 800,
@@ -1371,6 +1375,7 @@
         "proprietary_model"
       ],
       "model_type": "Agent",
+      "backbone": "GPT-6-Astra",
       "setting": "FS",
       "evaluation": {
         "completed": 800,
@@ -1426,6 +1431,7 @@
         "proprietary_model"
       ],
       "model_type": "Agent+VLA",
+      "backbone": "GPT-6-Astra + Qwen3-VL-4B + π0.5",
       "setting": "ZS",
       "evaluation": {
         "completed": 800,
@@ -1481,6 +1487,7 @@
         "proprietary_model"
       ],
       "model_type": "Code",
+      "backbone": "Opus5.5",
       "setting": "FS",
       "evaluation": {
         "completed": 800,
@@ -1541,6 +1548,7 @@
         "proprietary_model"
       ],
       "model_type": "Code",
+      "backbone": "Opus5.5",
       "setting": "FS",
       "evaluation": {
         "completed": 800,
@@ -1596,6 +1604,7 @@
         "proprietary_model"
       ],
       "model_type": "Code",
+      "backbone": "Opus5.5",
       "setting": "FS",
       "evaluation": {
         "completed": 800,
@@ -1656,6 +1665,7 @@
         "proprietary_model"
       ],
       "model_type": "Code",
+      "backbone": "Opus5.5",
       "setting": "FS",
       "evaluation": {
         "completed": 800,
@@ -1711,6 +1721,7 @@
         "proprietary_model"
       ],
       "model_type": "Code",
+      "backbone": "Opus5.5",
       "setting": "FS",
       "evaluation": {
         "completed": 800,
@@ -1771,6 +1782,7 @@
         "proprietary_model"
       ],
       "model_type": "Code",
+      "backbone": "Opus5.5",
       "setting": "FS",
       "evaluation": {
         "completed": 800,
@@ -1830,6 +1842,7 @@
         "proprietary_model"
       ],
       "model_type": "Code",
+      "backbone": "Opus5.5",
       "setting": "FS",
       "evaluation": {
         "completed": 800,
@@ -1885,6 +1898,7 @@
         "proprietary_model"
       ],
       "model_type": "Code",
+      "backbone": "Opus5.5",
       "setting": "FS",
       "evaluation": {
         "completed": 800,
@@ -1944,6 +1958,7 @@
         "proprietary_model"
       ],
       "model_type": "Code",
+      "backbone": "Opus5.5",
       "setting": "FS",
       "evaluation": {
         "completed": 800,
@@ -1999,6 +2014,7 @@
         "proprietary_model"
       ],
       "model_type": "Code",
+      "backbone": "Opus5.5",
       "setting": "FS",
       "evaluation": {
         "completed": 800,
@@ -2058,6 +2074,8 @@
         "proprietary_model"
       ],
       "model_type": "Agent",
+      "backbone": "Qwen3.8-Max + GPT-6-Astra",
+      "backbone_note": "GPT-6-Astra handles model calls during evaluation. Qwen3.8-Max handled policy calls during development.",
       "setting": "FS",
       "evaluation": {
         "note": "Each task score is the mean of the submitter and RoboMME evaluations, with 50 episodes per task in each run.",
