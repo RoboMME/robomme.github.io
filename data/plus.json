@@ -2066,7 +2066,7 @@
     },
     {
       "id": "poliact-ca1-demos-interaction-r10",
-      "name": "PoliAct-CA1",
+      "name": "PoliAct-CA1-Preview",
       "submitter": "QJRobots",
       "type": "Agent with frozen task programs and joint-servo control",
       "results": {
@@ -2108,7 +2108,7 @@
         }
       },
       "total_size": "N/A",
-      "size_note": "PoliAct-CA1 calls GPT-6-Astra on model-backed tasks. Its parameter count is not public.",
+      "size_note": "PoliAct-CA1-Preview calls GPT-6-Astra on model-backed tasks. Its parameter count is not public.",
       "training_compute": {
         "status": "not_applicable",
         "note": "The submission uses frozen task programs and reports no model-weight training."
