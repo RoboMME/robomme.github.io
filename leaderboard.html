@@ -170,7 +170,7 @@
           <p>Identify the base checkpoint and explain what your method adds. Before submitting, we strongly recommend evaluating both policies with a sufficient number of matched model seeds and testing whether any gain in success rate is statistically significant (e.g., with a paired t-test).</p>
           <h3>RoboMME Team evaluation</h3>
           <p class="evaluation-note"><strong>Policy evaluation</strong><br>We’ll rerun your policy on all 800 test episodes (50 per task) to verify your reported mean success rate.</p>
-          <p class="evaluation-note"><strong>Development rerun</strong><br>If you used a coding agent, we’ll rerun it in your development environment on selected tasks or all 16 tasks.</p>
+          <p class="evaluation-note"><strong>Development rerun</strong><br>If you used a coding agent, we’ll rerun it in your development environment on selected tasks or all 16 tasks to verify that it can produce a policy with comparable performance.</p>
           <p class="evaluation-note"><strong>Base policy comparison</strong><br>If your score is close to the base policy’s, we’ll rerun both policies with <strong>10 matched model seeds</strong> and report their average success rates. The <a href="leaderboard.html?track=standard#results-title">Standard leaderboard</a> requires a statistically significant gain over the base policy.</p>
         </div>
         <div id="plus-submission-guidelines" data-guide-for="plus" hidden>
@@ -194,7 +194,7 @@
           <h3>RoboMME Team evaluation</h3>
           <p>Policies may adapt within a test episode, including generating and running code. Each episode must start fresh, with no information carried over from earlier test episodes.</p>
           <p class="evaluation-note"><strong>Policy evaluation</strong><br>We’ll rerun your policy on all 800 test episodes (50 per task) to verify your reported mean success rate.</p>
-          <p class="evaluation-note"><strong>Development rerun</strong><br>If you used a coding agent, we’ll rerun it in your development environment on selected tasks or all 16 tasks.</p>
+          <p class="evaluation-note"><strong>Development rerun</strong><br>If you used a coding agent, we’ll rerun it in your development environment on selected tasks or all 16 tasks to verify that it can produce a policy with comparable performance.</p>
           <p>If either rerun requires a closed API or gated model, provide dedicated keys with enough quota for all runs. Email your PR link to <a href="mailto:robomme2026@gmail.com">robomme2026@gmail.com</a> to arrange private access. Keep keys out of your PR, code and logs.</p>
         </div>
         <h3 id="submit">How to submit</h3>
