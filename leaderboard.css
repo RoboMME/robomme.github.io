@@ -104,9 +104,17 @@
   --model-width: 11.5rem;
   color: var(--ink);
 }
+[data-leaderboard-benchmark="plus"] .leaderboard-table { --model-width: 11.5rem; }
 .leaderboard-table button { font-family: inherit; }
 .leaderboard-table .benchmark-notice { margin: 0 0 22px; padding: 14px 18px; color: var(--muted); background: var(--accent-soft); border: 1px solid var(--accent-edge); border-radius: 7px; font-size: 0.875rem; }
-.leaderboard-table .model-status { display: block; color: var(--body-ink); font-size: 0.8rem; line-height: 1.2; margin-top: 1px; }
+.leaderboard-table .model-status { display: block; color: var(--body-ink); font-size: 0.8rem; line-height: 1.2; margin-top: 1px; white-space: normal; }
+.leaderboard-table .submission-date {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.25;
+  white-space: nowrap;
+}
 .leaderboard-table .pending-score { color: var(--body-ink); }
 .leaderboard-table .view-toggle-btn:disabled { background: #edf0f5; border-color: #edf0f5; color: #51576a; cursor: default; }
 .leaderboard-table [hidden] { display: none !important; }
@@ -128,10 +136,7 @@
 .leaderboard-table .panel-toolbar:has(+ .track-selection[hidden]) { margin-bottom: 16px; }
 .leaderboard-table .adaptation-selection { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 10px; margin-bottom: 18px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
 .leaderboard-table #adaptation-options { display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 0; min-width: 0; }  /* caption stays inline; buttons wrap */
-.leaderboard-table .rollout-selection { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
-.leaderboard-table #rollout-options { display: flex; gap: 6px; }
 .leaderboard-table .adaptation-option { min-height: 38px; padding: 7px 9px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--body-ink); font: inherit; font-size: 1rem; font-weight: 600; cursor: pointer; }
-.leaderboard-table #rollout-options .adaptation-option { white-space: nowrap; }
 .leaderboard-table .adaptation-option:hover { border-color: var(--accent-edge); background: var(--surface-soft); }
 .leaderboard-table .adaptation-option[aria-pressed="true"] { color: var(--accent); background: var(--accent-soft); border-color: var(--accent); }
 /* Setting options: a radio circle like the Track options (16px ring; accent ring + dot when selected) */
@@ -181,6 +186,8 @@
 .leaderboard-table .model-col { width: var(--model-width); }
 .leaderboard-table .comparison-table .model-col { width: calc(var(--rank-width) + var(--model-width)); }
 .leaderboard-table .lb-wrap th { position: sticky; top: var(--lb-header-top, 0px); z-index: 3; height: 5.25rem; padding: 10px 12px; background: var(--table-head); color: var(--body-ink); font-size: 0.9rem; font-weight: 600; line-height: 1.25; text-align: center !important; vertical-align: middle; white-space: normal; cursor: pointer; user-select: none; border-bottom: 1px solid var(--line); }
+.leaderboard-table .lb-wrap th:has(small) { padding-inline: 0.375rem; }
+[data-leaderboard-benchmark="plus"] .leaderboard-table .lb-wrap th:has(small) { padding-inline: 0.25rem; }
 .leaderboard-table .lb-wrap th:hover { background: var(--accent-soft); }
 .leaderboard-table .lb-wrap th.no-sort { cursor: default; }
 .leaderboard-table .lb-wrap th.no-sort:hover { background: var(--table-head); }
@@ -193,7 +200,37 @@
 .leaderboard-table .lb-wrap tbody td { text-align: center; }
 .leaderboard-table .empty-results { padding: 32px 16px; margin-bottom: 0.75rem; border: 1px solid var(--line); border-radius: 9px; color: var(--muted); text-align: center; line-height: 1.7; }
 .leaderboard-table .lb-wrap tbody tr:last-child td { border-bottom: 0; }
-.leaderboard-table .method-extra_data .model-status { white-space: normal; }
+/* Table ranking and unranked results nested under a method. */
+.leaderboard-table #entry-ranking { display: flex; align-items: center; margin-left: auto; gap: 3px; }
+.leaderboard-table #entry-ranking button { border: 1px solid transparent; border-radius: 6px; padding: 7px 11px; background: var(--surface-soft); color: var(--muted); font-size: 0.9rem; font-weight: 600; cursor: pointer; }
+.leaderboard-table #entry-ranking button[aria-pressed="true"] { background: var(--accent); color: var(--surface); }
+.leaderboard-table #entry-ranking button:hover { border-color: var(--accent); }
+.leaderboard-table .setting-expand {
+  padding: 0 4px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--accent);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.leaderboard-table .setting-expand:hover { background: var(--accent-soft); }
+.leaderboard-table .setting-expand::before { content: '▸ '; }
+.leaderboard-table .setting-expand[aria-expanded="true"]::before { content: '▾ '; }
+.leaderboard-table .lb-wrap tbody tr.setting-child-row {
+  --method-shade: #f2f5fa;
+  --method-hover: #ebeff8;
+  --method-dot: #a1afce;
+  background: var(--method-shade);
+}
+.leaderboard-table .lb-wrap tbody tr.setting-child-row:hover { background: var(--method-hover); }
+.leaderboard-table .lb-wrap .setting-child-row td { color: var(--muted); font-size: 0.875rem; }
+.leaderboard-table .lb-wrap .setting-child-row .rank { color: var(--accent); font-size: 1.15rem; }
+.leaderboard-table .lb-wrap .setting-child-row .model-column { padding-left: 1rem; white-space: normal; }
+.leaderboard-table .setting-child-row .model-label strong { font-weight: 500; color: var(--muted); }
+.leaderboard-table .setting-child-row .overall-score { color: inherit; font-weight: 600; padding: 0; height: auto; }
+.leaderboard-table .setting-child-row .overall-score::after { display: none; }
 .leaderboard-table .lb-wrap .rank { position: sticky; left: 0; }
 .leaderboard-table .lb-wrap .model-column { position: sticky; left: var(--rank-width); box-shadow: 5px 0 7px -7px #17243c55; }
 .leaderboard-table .lb-wrap .comparison-table .model-column { left: 0; }
@@ -217,6 +254,7 @@
 .leaderboard-table .lb-wrap td[data-detail="type"] { padding-block: 0.2rem; }
 .leaderboard-table .lb-wrap td[data-detail="backbone"] { padding: 0.15rem 0; font-size: 0.75rem; line-height: 1.15; white-space: normal; overflow: visible; }
 .leaderboard-table .backbone-name { white-space: nowrap; }
+.leaderboard-table .method-update .backbone-name { white-space: normal; overflow-wrap: anywhere; }
 .leaderboard-table .model-type-badge { display: inline-block; vertical-align: middle; padding: 0.2rem 0.25rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700; line-height: 1.2; white-space: nowrap; }
 .leaderboard-table .type-code { background: #e5f0f4; color: #245d72; }
 .leaderboard-table .type-agent { background: #e0f2fe; color: #0369a1; }
@@ -285,15 +323,21 @@
   .leaderboard-table .method-legend { gap: 6px; margin: 0; }
   .leaderboard-table .filter-caption { width: 100%; margin: 0; }
   .leaderboard-table #adaptation-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
-  .leaderboard-table #rollout-options { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; }
   .leaderboard-table .adaptation-option { min-height: 42px; padding-inline: 6px; font-size: 0.875rem; }  /* = phone Track options */
   .leaderboard-table .method-filter { font-size: 0.875rem; padding: 7px 8px; min-height: 40px; }
   .leaderboard-table .table-footer { font-size: 0.875rem; }
   .leaderboard-table .track-selection { align-items: stretch; }
+  .leaderboard-table #entry-ranking { width: 100%; margin-top: 4px; }
+  .leaderboard-table #entry-ranking .filter-caption { width: auto; }
+  .leaderboard-table #entry-ranking button { flex: 1; padding-inline: 4px; }
   .leaderboard-table .track-option { gap: 7px; font-size: 0.875rem; }
   .leaderboard-table .table-footer > span:last-child { display: none; }
   .leaderboard-table #radar-container { padding: 18px 0; }
   .leaderboard-table .radar-plot { height: 390px; }
+}
+/* On narrow phones, leave enough room to scroll a full score into view. */
+@media (max-width: 500px) {
+  [data-leaderboard-benchmark="plus"] .leaderboard-table .lb-wrap :is(.rank, .model-column) { left: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   .leaderboard-table *, .leaderboard-table *::before, .leaderboard-table *::after { transition: none !important; }

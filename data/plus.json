@@ -1355,7 +1355,7 @@
     },
     {
       "id": "embodied-astra-fs",
-      "name": "One-shot Embodied-Astra",
+      "name": "One-Shot Embodied-Astra",
       "submitter": "RoboMME Team",
       "type": "Proprietary VLM · waypoint control",
       "results": {
@@ -1530,27 +1530,27 @@
       "audit_status": "passed"
     },
     {
-      "id": "aspire-interaction-r5",
+      "id": "aspire-interaction-r1",
       "name": "ASPIRE",
       "submitter": "RoboMME Team",
       "type": "Proprietary coding agent · frozen programs with skill library",
       "results": {
-        "BinFill": 0.2,
-        "ButtonUnmask": 0.16,
-        "ButtonUnmaskSwap": 0.06,
-        "InsertPeg": 0.08,
+        "BinFill": 0.02,
+        "ButtonUnmask": 0.06,
+        "ButtonUnmaskSwap": 0.02,
+        "InsertPeg": 0.0,
         "MoveCube": 0.0,
         "PatternLock": 0.2,
-        "PickHighlight": 0.14,
-        "PickXtimes": 0.34,
+        "PickHighlight": 0.0,
+        "PickXtimes": 0.14,
         "RouteStick": 0.2,
-        "StopCube": 0.7,
-        "SwingXtimes": 0.38,
-        "VideoPlaceButton": 0.36,
-        "VideoPlaceOrder": 0.34,
-        "VideoRepick": 0.28,
-        "VideoUnmask": 0.66,
-        "VideoUnmaskSwap": 0.2
+        "StopCube": 0.64,
+        "SwingXtimes": 0.2,
+        "VideoPlaceButton": 0.16,
+        "VideoPlaceOrder": 0.18,
+        "VideoRepick": 0.32,
+        "VideoUnmask": 0.04,
+        "VideoUnmaskSwap": 0.16
       },
       "tags": [
         "proprietary_model"
@@ -1561,13 +1561,9 @@
       "evaluation": {
         "completed": 800,
         "counts": {
-          "success": 215,
-          "fail": 584,
-          "infrastructure": 1
+          "success": 117
         },
-        "program_errors": 0,
-        "operator_repaired_tasks": [],
-        "source": "RoboMME-Plus protocol v2 ASPIRE/RAX study (Claude Opus 5.5), 800 held-out episodes"
+        "source": "https://github.com/RoboMME/robomme_benchmark/blob/7eb16dc9540552a523579c8a154b836328307302/doc/robomme_plus/submission/aspire-plus%20(eval_by_RoboMME_team).md#reference-results-with-fewer-rollouts"
       },
       "total_size": "N/A",
       "size_note": "Frozen Python programs and a shared skill library. Claude Opus 5.5 is used only during development; its parameter count is not publicly reported. Test-time programs call local perception and planning models (SAM3, Contact-GraspNet, PyRoki, cuRobo).",
@@ -1576,14 +1572,125 @@
         "note": "No model-weight training; a coding agent writes the policies during development."
       },
       "api_cost": {
-        "total_usd": 150,
+        "total_usd": 130,
         "approximate": true,
-        "note": "Estimated development API cost for all 16 tasks: about US$150 (Claude Opus 5.5 token usage at the AWS Bedrock rate card). Evaluation of the frozen programs makes no model calls (US$0). Excludes local compute. Rounded to the nearest $10; exact records are retained in the development logs.",
-        "lower_bound": false
+        "development_usd": 130,
+        "evaluation_usd": 0,
+        "note": "Estimated from Figure 11b of the RoboMME-Plus blog, rounded to the nearest $10 across all 16 tasks. Evaluation uses no paid API calls.",
+        "estimate_method": "chart_reading",
+        "source": "blog/figures/adaptation_budget.png"
+      },
+      "training_rollout_limit": 1,
+      "released_demonstrations_used": false,
+      "adaptation_note": "Interaction-only with a limit of 1 simulator start per task.",
+      "link": "https://github.com/NVlabs/ASPIRE"
+    },
+    {
+      "id": "aspire-interaction-r3",
+      "name": "ASPIRE",
+      "submitter": "RoboMME Team",
+      "type": "Proprietary coding agent · frozen programs with skill library",
+      "results": {
+        "BinFill": 0.2,
+        "ButtonUnmask": 0.08,
+        "ButtonUnmaskSwap": 0.0,
+        "InsertPeg": 0.0,
+        "MoveCube": 0.04,
+        "PatternLock": 0.2,
+        "PickHighlight": 0.04,
+        "PickXtimes": 0.08,
+        "RouteStick": 0.2,
+        "StopCube": 0.6,
+        "SwingXtimes": 0.18,
+        "VideoPlaceButton": 0.0,
+        "VideoPlaceOrder": 0.32,
+        "VideoRepick": 0.26,
+        "VideoUnmask": 0.48,
+        "VideoUnmaskSwap": 0.16
+      },
+      "tags": [
+        "proprietary_model"
+      ],
+      "model_type": "Code",
+      "backbone": "Opus5.5",
+      "setting": "FS",
+      "evaluation": {
+        "completed": 800,
+        "counts": {
+          "success": 142
+        },
+        "source": "https://github.com/RoboMME/robomme_benchmark/blob/7eb16dc9540552a523579c8a154b836328307302/doc/robomme_plus/submission/aspire-plus%20(eval_by_RoboMME_team).md#reference-results-with-fewer-rollouts"
+      },
+      "total_size": "N/A",
+      "size_note": "Frozen Python programs and a shared skill library. Claude Opus 5.5 is used only during development; its parameter count is not publicly reported. Test-time programs call local perception and planning models (SAM3, Contact-GraspNet, PyRoki, cuRobo).",
+      "training_compute": {
+        "status": "not_applicable",
+        "note": "No model-weight training; a coding agent writes the policies during development."
+      },
+      "api_cost": {
+        "total_usd": 129.57,
+        "approximate": true,
+        "development_usd": 129.57,
+        "evaluation_usd": 0,
+        "note": "Development cost across 16 tasks: $129.57, displayed to the nearest $10. Evaluation uses no paid API calls."
+      },
+      "training_rollout_limit": 3,
+      "released_demonstrations_used": false,
+      "adaptation_note": "Interaction-only with a limit of 3 simulator starts per task.",
+      "link": "https://github.com/NVlabs/ASPIRE"
+    },
+    {
+      "id": "aspire-interaction-r5",
+      "name": "ASPIRE",
+      "submitter": "RoboMME Team",
+      "type": "Proprietary coding agent · frozen programs with skill library",
+      "results": {
+        "BinFill": 0.46,
+        "ButtonUnmask": 0.38,
+        "ButtonUnmaskSwap": 0.24,
+        "InsertPeg": 0.22,
+        "MoveCube": 0.0,
+        "PatternLock": 0.2,
+        "PickHighlight": 0.18,
+        "PickXtimes": 0.16,
+        "RouteStick": 0.2,
+        "StopCube": 0.42,
+        "SwingXtimes": 0.18,
+        "VideoPlaceButton": 0.12,
+        "VideoPlaceOrder": 0.38,
+        "VideoRepick": 0.16,
+        "VideoUnmask": 0.04,
+        "VideoUnmaskSwap": 0.52
+      },
+      "tags": [
+        "proprietary_model"
+      ],
+      "model_type": "Code",
+      "backbone": "Opus5.5",
+      "setting": "FS",
+      "evaluation": {
+        "completed": 800,
+        "counts": {
+          "success": 193
+        },
+        "source": "https://github.com/RoboMME/robomme_benchmark/blob/7eb16dc9540552a523579c8a154b836328307302/doc/robomme_plus/submission/aspire-plus%20(eval_by_RoboMME_team).md#reference-results-with-fewer-rollouts"
+      },
+      "total_size": "N/A",
+      "size_note": "Frozen Python programs and a shared skill library. Claude Opus 5.5 is used only during development; its parameter count is not publicly reported. Test-time programs call local perception and planning models (SAM3, Contact-GraspNet, PyRoki, cuRobo).",
+      "training_compute": {
+        "status": "not_applicable",
+        "note": "No model-weight training; a coding agent writes the policies during development."
+      },
+      "api_cost": {
+        "total_usd": 149.79,
+        "approximate": true,
+        "development_usd": 149.79,
+        "evaluation_usd": 0,
+        "note": "Development cost across 16 tasks: $149.79, displayed to the nearest $10. Evaluation uses no paid API calls."
       },
       "training_rollout_limit": 5,
       "released_demonstrations_used": false,
-      "adaptation_note": "Claude Opus 5.5 (high reasoning effort) developed one frozen program per task from no released demonstrations and up to 5 simulator starts per task on training seeds, within 150 minutes per task; 80 of 80 starts used. Each budget is an independent development run. Frozen programs make no model calls at test time.",
+      "adaptation_note": "Interaction-only with a limit of 5 simulator starts per task.",
       "link": "https://github.com/NVlabs/ASPIRE"
     },
     {
@@ -1649,27 +1756,27 @@
       "audit_status": "passed"
     },
     {
-      "id": "aspire-demos-interaction-r5",
+      "id": "aspire-demos-interaction-r1",
       "name": "ASPIRE",
       "submitter": "RoboMME Team",
       "type": "Proprietary coding agent · frozen programs with skill library",
       "results": {
-        "BinFill": 0.52,
-        "ButtonUnmask": 0.56,
-        "ButtonUnmaskSwap": 0.16,
-        "InsertPeg": 0.08,
-        "MoveCube": 0.02,
-        "PatternLock": 0.2,
-        "PickHighlight": 0.06,
-        "PickXtimes": 0.24,
-        "RouteStick": 0.2,
-        "StopCube": 0.44,
-        "SwingXtimes": 0.36,
-        "VideoPlaceButton": 0.22,
-        "VideoPlaceOrder": 0.46,
-        "VideoRepick": 0.6,
-        "VideoUnmask": 0.6,
-        "VideoUnmaskSwap": 0.32
+        "BinFill": 0.26,
+        "ButtonUnmask": 0.48,
+        "ButtonUnmaskSwap": 0.0,
+        "InsertPeg": 0.06,
+        "MoveCube": 0.0,
+        "PatternLock": 0.0,
+        "PickHighlight": 0.16,
+        "PickXtimes": 0.26,
+        "RouteStick": 0.0,
+        "StopCube": 0.28,
+        "SwingXtimes": 0.04,
+        "VideoPlaceButton": 0.1,
+        "VideoPlaceOrder": 0.32,
+        "VideoRepick": 0.74,
+        "VideoUnmask": 0.38,
+        "VideoUnmaskSwap": 0.02
       },
       "tags": [
         "proprietary_model"
@@ -1680,13 +1787,9 @@
       "evaluation": {
         "completed": 800,
         "counts": {
-          "success": 252,
-          "fail": 547,
-          "infrastructure": 1
+          "success": 155
         },
-        "program_errors": 0,
-        "operator_repaired_tasks": [],
-        "source": "RoboMME-Plus protocol v2 ASPIRE/RAX study (Claude Opus 5.5), 800 held-out episodes"
+        "source": "https://github.com/RoboMME/robomme_benchmark/blob/7eb16dc9540552a523579c8a154b836328307302/doc/robomme_plus/submission/aspire-plus%20(eval_by_RoboMME_team).md#reference-results-with-fewer-rollouts"
       },
       "total_size": "N/A",
       "size_note": "Frozen Python programs and a shared skill library. Claude Opus 5.5 is used only during development; its parameter count is not publicly reported. Test-time programs call local perception and planning models (SAM3, Contact-GraspNet, PyRoki, cuRobo).",
@@ -1695,14 +1798,125 @@
         "note": "No model-weight training; a coding agent writes the policies during development."
       },
       "api_cost": {
-        "total_usd": 160,
+        "total_usd": 170,
         "approximate": true,
-        "note": "Estimated development API cost for all 16 tasks: about US$160 (Claude Opus 5.5 token usage at the AWS Bedrock rate card). Evaluation of the frozen programs makes no model calls (US$0). Excludes local compute. Rounded to the nearest $10; exact records are retained in the development logs.",
-        "lower_bound": false
+        "development_usd": 170,
+        "evaluation_usd": 0,
+        "note": "Estimated from Figure 11b of the RoboMME-Plus blog, rounded to the nearest $10 across all 16 tasks. Evaluation uses no paid API calls.",
+        "estimate_method": "chart_reading",
+        "source": "blog/figures/adaptation_budget.png"
+      },
+      "training_rollout_limit": 1,
+      "released_demonstrations_used": true,
+      "adaptation_note": "Hybrid with a limit of 1 simulator start per task.",
+      "link": "https://github.com/NVlabs/ASPIRE"
+    },
+    {
+      "id": "aspire-demos-interaction-r3",
+      "name": "ASPIRE",
+      "submitter": "RoboMME Team",
+      "type": "Proprietary coding agent · frozen programs with skill library",
+      "results": {
+        "BinFill": 0.7,
+        "ButtonUnmask": 0.54,
+        "ButtonUnmaskSwap": 0.2,
+        "InsertPeg": 0.42,
+        "MoveCube": 0.02,
+        "PatternLock": 0.2,
+        "PickHighlight": 0.26,
+        "PickXtimes": 0.14,
+        "RouteStick": 0.2,
+        "StopCube": 0.6,
+        "SwingXtimes": 0.26,
+        "VideoPlaceButton": 0.16,
+        "VideoPlaceOrder": 0.46,
+        "VideoRepick": 0.52,
+        "VideoUnmask": 0.2,
+        "VideoUnmaskSwap": 0.6
+      },
+      "tags": [
+        "proprietary_model"
+      ],
+      "model_type": "Code",
+      "backbone": "Opus5.5",
+      "setting": "FS",
+      "evaluation": {
+        "completed": 800,
+        "counts": {
+          "success": 274
+        },
+        "source": "https://github.com/RoboMME/robomme_benchmark/blob/7eb16dc9540552a523579c8a154b836328307302/doc/robomme_plus/submission/aspire-plus%20(eval_by_RoboMME_team).md#reference-results-with-fewer-rollouts"
+      },
+      "total_size": "N/A",
+      "size_note": "Frozen Python programs and a shared skill library. Claude Opus 5.5 is used only during development; its parameter count is not publicly reported. Test-time programs call local perception and planning models (SAM3, Contact-GraspNet, PyRoki, cuRobo).",
+      "training_compute": {
+        "status": "not_applicable",
+        "note": "No model-weight training; a coding agent writes the policies during development."
+      },
+      "api_cost": {
+        "total_usd": 134.97,
+        "approximate": true,
+        "development_usd": 134.97,
+        "evaluation_usd": 0,
+        "note": "Development cost across 16 tasks: $134.97, displayed to the nearest $10. Evaluation uses no paid API calls."
+      },
+      "training_rollout_limit": 3,
+      "released_demonstrations_used": true,
+      "adaptation_note": "Hybrid with a limit of 3 simulator starts per task.",
+      "link": "https://github.com/NVlabs/ASPIRE"
+    },
+    {
+      "id": "aspire-demos-interaction-r5",
+      "name": "ASPIRE",
+      "submitter": "RoboMME Team",
+      "type": "Proprietary coding agent · frozen programs with skill library",
+      "results": {
+        "BinFill": 0.36,
+        "ButtonUnmask": 0.6,
+        "ButtonUnmaskSwap": 0.22,
+        "InsertPeg": 0.16,
+        "MoveCube": 0.0,
+        "PatternLock": 0.06,
+        "PickHighlight": 0.7,
+        "PickXtimes": 0.2,
+        "RouteStick": 0.2,
+        "StopCube": 0.72,
+        "SwingXtimes": 0.72,
+        "VideoPlaceButton": 0.24,
+        "VideoPlaceOrder": 0.2,
+        "VideoRepick": 0.58,
+        "VideoUnmask": 0.62,
+        "VideoUnmaskSwap": 0.5
+      },
+      "tags": [
+        "proprietary_model"
+      ],
+      "model_type": "Code",
+      "backbone": "Opus5.5",
+      "setting": "FS",
+      "evaluation": {
+        "completed": 800,
+        "counts": {
+          "success": 304
+        },
+        "source": "https://github.com/RoboMME/robomme_benchmark/blob/7eb16dc9540552a523579c8a154b836328307302/doc/robomme_plus/submission/aspire-plus%20(eval_by_RoboMME_team).md#reference-results-with-fewer-rollouts"
+      },
+      "total_size": "N/A",
+      "size_note": "Frozen Python programs and a shared skill library. Claude Opus 5.5 is used only during development; its parameter count is not publicly reported. Test-time programs call local perception and planning models (SAM3, Contact-GraspNet, PyRoki, cuRobo).",
+      "training_compute": {
+        "status": "not_applicable",
+        "note": "No model-weight training; a coding agent writes the policies during development."
+      },
+      "api_cost": {
+        "total_usd": 129.89,
+        "approximate": true,
+        "development_usd": 129.89,
+        "evaluation_usd": 0,
+        "note": "Development cost across 16 tasks: $129.89, displayed to the nearest $10. Evaluation uses no paid API calls."
       },
       "training_rollout_limit": 5,
       "released_demonstrations_used": true,
-      "adaptation_note": "Claude Opus 5.5 (high reasoning effort) developed one frozen program per task from the 50 released demonstrations and up to 5 simulator starts per task on training seeds, within 150 minutes per task; 80 of 80 starts used. Each budget is an independent development run. Frozen programs make no model calls at test time.",
+      "adaptation_note": "Hybrid with a limit of 5 simulator starts per task.",
       "link": "https://github.com/NVlabs/ASPIRE"
     },
     {
@@ -1829,27 +2043,27 @@
       "audit_status": "passed"
     },
     {
-      "id": "rax-interaction-r5",
+      "id": "rax-interaction-r1",
       "name": "RAX",
       "submitter": "RoboMME Team",
       "type": "Proprietary coding agent · frozen task controllers",
       "results": {
-        "BinFill": 0.7,
-        "ButtonUnmask": 0.74,
-        "ButtonUnmaskSwap": 0.2,
+        "BinFill": 0.12,
+        "ButtonUnmask": 0.12,
+        "ButtonUnmaskSwap": 0.0,
         "InsertPeg": 0.0,
-        "MoveCube": 0.04,
-        "PatternLock": 0.18,
-        "PickHighlight": 0.72,
-        "PickXtimes": 0.08,
+        "MoveCube": 0.0,
+        "PatternLock": 0.0,
+        "PickHighlight": 0.0,
+        "PickXtimes": 0.0,
         "RouteStick": 0.2,
-        "StopCube": 0.52,
-        "SwingXtimes": 0.06,
+        "StopCube": 0.02,
+        "SwingXtimes": 0.0,
         "VideoPlaceButton": 0.0,
-        "VideoPlaceOrder": 0.04,
-        "VideoRepick": 0.56,
-        "VideoUnmask": 0.56,
-        "VideoUnmaskSwap": 0.7
+        "VideoPlaceOrder": 0.02,
+        "VideoRepick": 0.0,
+        "VideoUnmask": 0.04,
+        "VideoUnmaskSwap": 0.0
       },
       "tags": [
         "proprietary_model"
@@ -1860,13 +2074,9 @@
       "evaluation": {
         "completed": 800,
         "counts": {
-          "success": 265,
-          "fail": 535,
-          "infrastructure": 0
+          "success": 26
         },
-        "program_errors": 0,
-        "operator_repaired_tasks": [],
-        "source": "RoboMME-Plus protocol v2 ASPIRE/RAX study (Claude Opus 5.5), 800 held-out episodes"
+        "source": "https://github.com/RoboMME/robomme_benchmark/blob/7eb16dc9540552a523579c8a154b836328307302/doc/robomme_plus/submission/rax-plus%20(eval_by_RoboMME_team).md#reference-results-with-fewer-rollouts"
       },
       "total_size": "N/A",
       "size_note": "Frozen per-task Python controllers. Claude Opus 5.5 is used only during development; its parameter count is not publicly reported. The optional Gemini service is disabled.",
@@ -1875,14 +2085,125 @@
         "note": "No model-weight training; a coding agent writes the policies during development."
       },
       "api_cost": {
-        "total_usd": 90,
+        "total_usd": 110,
         "approximate": true,
-        "note": "Estimated development API cost for all 16 tasks: about US$90 (Claude Opus 5.5 token usage at the AWS Bedrock rate card). Evaluation of the frozen programs makes no model calls (US$0). Excludes local compute. Rounded to the nearest $10; exact records are retained in the development logs.",
-        "lower_bound": false
+        "development_usd": 110,
+        "evaluation_usd": 0,
+        "note": "Estimated from Figure 11b of the RoboMME-Plus blog, rounded to the nearest $10 across all 16 tasks. Evaluation uses no paid API calls.",
+        "estimate_method": "chart_reading",
+        "source": "blog/figures/adaptation_budget.png"
+      },
+      "training_rollout_limit": 1,
+      "released_demonstrations_used": false,
+      "adaptation_note": "Interaction-only with a limit of 1 simulator start per task.",
+      "link": "https://robot-agent-exploration.com/"
+    },
+    {
+      "id": "rax-interaction-r3",
+      "name": "RAX",
+      "submitter": "RoboMME Team",
+      "type": "Proprietary coding agent · frozen task controllers",
+      "results": {
+        "BinFill": 0.36,
+        "ButtonUnmask": 0.62,
+        "ButtonUnmaskSwap": 0.22,
+        "InsertPeg": 0.0,
+        "MoveCube": 0.06,
+        "PatternLock": 0.18,
+        "PickHighlight": 0.6,
+        "PickXtimes": 0.42,
+        "RouteStick": 0.2,
+        "StopCube": 0.52,
+        "SwingXtimes": 0.16,
+        "VideoPlaceButton": 0.42,
+        "VideoPlaceOrder": 0.36,
+        "VideoRepick": 0.44,
+        "VideoUnmask": 0.58,
+        "VideoUnmaskSwap": 0.5
+      },
+      "tags": [
+        "proprietary_model"
+      ],
+      "model_type": "Code",
+      "backbone": "Opus5.5",
+      "setting": "FS",
+      "evaluation": {
+        "completed": 800,
+        "counts": {
+          "success": 282
+        },
+        "source": "https://github.com/RoboMME/robomme_benchmark/blob/7eb16dc9540552a523579c8a154b836328307302/doc/robomme_plus/submission/rax-plus%20(eval_by_RoboMME_team).md#reference-results-with-fewer-rollouts"
+      },
+      "total_size": "N/A",
+      "size_note": "Frozen per-task Python controllers. Claude Opus 5.5 is used only during development; its parameter count is not publicly reported. The optional Gemini service is disabled.",
+      "training_compute": {
+        "status": "not_applicable",
+        "note": "No model-weight training; a coding agent writes the policies during development."
+      },
+      "api_cost": {
+        "total_usd": 67.36,
+        "approximate": true,
+        "development_usd": 67.36,
+        "evaluation_usd": 0,
+        "note": "Development cost across 16 tasks: $67.36, displayed to the nearest $10. Evaluation uses no paid API calls."
+      },
+      "training_rollout_limit": 3,
+      "released_demonstrations_used": false,
+      "adaptation_note": "Interaction-only with a limit of 3 simulator starts per task.",
+      "link": "https://robot-agent-exploration.com/"
+    },
+    {
+      "id": "rax-interaction-r5",
+      "name": "RAX",
+      "submitter": "RoboMME Team",
+      "type": "Proprietary coding agent · frozen task controllers",
+      "results": {
+        "BinFill": 0.7,
+        "ButtonUnmask": 0.54,
+        "ButtonUnmaskSwap": 0.0,
+        "InsertPeg": 0.0,
+        "MoveCube": 0.08,
+        "PatternLock": 0.18,
+        "PickHighlight": 0.34,
+        "PickXtimes": 0.38,
+        "RouteStick": 0.2,
+        "StopCube": 0.54,
+        "SwingXtimes": 0.6,
+        "VideoPlaceButton": 0.02,
+        "VideoPlaceOrder": 0.5,
+        "VideoRepick": 0.66,
+        "VideoUnmask": 0.66,
+        "VideoUnmaskSwap": 0.5
+      },
+      "tags": [
+        "proprietary_model"
+      ],
+      "model_type": "Code",
+      "backbone": "Opus5.5",
+      "setting": "FS",
+      "evaluation": {
+        "completed": 800,
+        "counts": {
+          "success": 295
+        },
+        "source": "https://github.com/RoboMME/robomme_benchmark/blob/7eb16dc9540552a523579c8a154b836328307302/doc/robomme_plus/submission/rax-plus%20(eval_by_RoboMME_team).md#reference-results-with-fewer-rollouts"
+      },
+      "total_size": "N/A",
+      "size_note": "Frozen per-task Python controllers. Claude Opus 5.5 is used only during development; its parameter count is not publicly reported. The optional Gemini service is disabled.",
+      "training_compute": {
+        "status": "not_applicable",
+        "note": "No model-weight training; a coding agent writes the policies during development."
+      },
+      "api_cost": {
+        "total_usd": 80.48,
+        "approximate": true,
+        "development_usd": 80.48,
+        "evaluation_usd": 0,
+        "note": "Development cost across 16 tasks: $80.48, displayed to the nearest $10. Evaluation uses no paid API calls."
       },
       "training_rollout_limit": 5,
       "released_demonstrations_used": false,
-      "adaptation_note": "Claude Opus 5.5 (high reasoning effort) developed one frozen program per task from no released demonstrations and up to 5 simulator starts per task on training seeds, within 150 minutes per task; 78 of 80 starts used. Each budget is an independent development run. Frozen programs make no model calls at test time.",
+      "adaptation_note": "Interaction-only with a limit of 5 simulator starts per task.",
       "link": "https://robot-agent-exploration.com/"
     },
     {
@@ -1947,26 +2268,26 @@
       "audit_status": "passed"
     },
     {
-      "id": "rax-demos-interaction-r5",
+      "id": "rax-demos-interaction-r1",
       "name": "RAX",
       "submitter": "RoboMME Team",
       "type": "Proprietary coding agent · frozen task controllers",
       "results": {
-        "BinFill": 0.74,
-        "ButtonUnmask": 0.56,
-        "ButtonUnmaskSwap": 0.24,
-        "InsertPeg": 0.18,
-        "MoveCube": 0.02,
-        "PatternLock": 0.16,
-        "PickHighlight": 0.56,
-        "PickXtimes": 0.54,
-        "RouteStick": 0.2,
-        "StopCube": 0.66,
-        "SwingXtimes": 0.3,
-        "VideoPlaceButton": 0.24,
-        "VideoPlaceOrder": 0.12,
-        "VideoRepick": 0.58,
-        "VideoUnmask": 0.56,
+        "BinFill": 0.72,
+        "ButtonUnmask": 0.0,
+        "ButtonUnmaskSwap": 0.02,
+        "InsertPeg": 0.02,
+        "MoveCube": 0.04,
+        "PatternLock": 0.2,
+        "PickHighlight": 0.14,
+        "PickXtimes": 0.2,
+        "RouteStick": 0.14,
+        "StopCube": 0.3,
+        "SwingXtimes": 0.2,
+        "VideoPlaceButton": 0.26,
+        "VideoPlaceOrder": 0.54,
+        "VideoRepick": 0.34,
+        "VideoUnmask": 0.0,
         "VideoUnmaskSwap": 0.0
       },
       "tags": [
@@ -1978,13 +2299,9 @@
       "evaluation": {
         "completed": 800,
         "counts": {
-          "success": 283,
-          "fail": 517,
-          "infrastructure": 0
+          "success": 156
         },
-        "program_errors": 0,
-        "operator_repaired_tasks": [],
-        "source": "RoboMME-Plus protocol v2 ASPIRE/RAX study (Claude Opus 5.5), 800 held-out episodes"
+        "source": "https://github.com/RoboMME/robomme_benchmark/blob/7eb16dc9540552a523579c8a154b836328307302/doc/robomme_plus/submission/rax-plus%20(eval_by_RoboMME_team).md#reference-results-with-fewer-rollouts"
       },
       "total_size": "N/A",
       "size_note": "Frozen per-task Python controllers. Claude Opus 5.5 is used only during development; its parameter count is not publicly reported. The optional Gemini service is disabled.",
@@ -1993,14 +2310,125 @@
         "note": "No model-weight training; a coding agent writes the policies during development."
       },
       "api_cost": {
-        "total_usd": 80,
+        "total_usd": 150,
         "approximate": true,
-        "note": "Estimated development API cost for all 16 tasks: about US$80 (Claude Opus 5.5 token usage at the AWS Bedrock rate card). Evaluation of the frozen programs makes no model calls (US$0). Excludes local compute. Rounded to the nearest $10; exact records are retained in the development logs.",
-        "lower_bound": false
+        "development_usd": 150,
+        "evaluation_usd": 0,
+        "note": "Estimated from Figure 11b of the RoboMME-Plus blog, rounded to the nearest $10 across all 16 tasks. Evaluation uses no paid API calls.",
+        "estimate_method": "chart_reading",
+        "source": "blog/figures/adaptation_budget.png"
+      },
+      "training_rollout_limit": 1,
+      "released_demonstrations_used": true,
+      "adaptation_note": "Hybrid with a limit of 1 simulator start per task.",
+      "link": "https://robot-agent-exploration.com/"
+    },
+    {
+      "id": "rax-demos-interaction-r3",
+      "name": "RAX",
+      "submitter": "RoboMME Team",
+      "type": "Proprietary coding agent · frozen task controllers",
+      "results": {
+        "BinFill": 0.52,
+        "ButtonUnmask": 0.6,
+        "ButtonUnmaskSwap": 0.04,
+        "InsertPeg": 0.0,
+        "MoveCube": 0.02,
+        "PatternLock": 0.2,
+        "PickHighlight": 0.02,
+        "PickXtimes": 0.72,
+        "RouteStick": 0.12,
+        "StopCube": 0.72,
+        "SwingXtimes": 0.88,
+        "VideoPlaceButton": 0.16,
+        "VideoPlaceOrder": 0.24,
+        "VideoRepick": 0.54,
+        "VideoUnmask": 0.64,
+        "VideoUnmaskSwap": 0.62
+      },
+      "tags": [
+        "proprietary_model"
+      ],
+      "model_type": "Code",
+      "backbone": "Opus5.5",
+      "setting": "FS",
+      "evaluation": {
+        "completed": 800,
+        "counts": {
+          "success": 302
+        },
+        "source": "https://github.com/RoboMME/robomme_benchmark/blob/7eb16dc9540552a523579c8a154b836328307302/doc/robomme_plus/submission/rax-plus%20(eval_by_RoboMME_team).md#reference-results-with-fewer-rollouts"
+      },
+      "total_size": "N/A",
+      "size_note": "Frozen per-task Python controllers. Claude Opus 5.5 is used only during development; its parameter count is not publicly reported. The optional Gemini service is disabled.",
+      "training_compute": {
+        "status": "not_applicable",
+        "note": "No model-weight training; a coding agent writes the policies during development."
+      },
+      "api_cost": {
+        "total_usd": 75.52,
+        "approximate": true,
+        "development_usd": 75.52,
+        "evaluation_usd": 0,
+        "note": "Development cost across 16 tasks: $75.52, displayed to the nearest $10. Evaluation uses no paid API calls."
+      },
+      "training_rollout_limit": 3,
+      "released_demonstrations_used": true,
+      "adaptation_note": "Hybrid with a limit of 3 simulator starts per task.",
+      "link": "https://robot-agent-exploration.com/"
+    },
+    {
+      "id": "rax-demos-interaction-r5",
+      "name": "RAX",
+      "submitter": "RoboMME Team",
+      "type": "Proprietary coding agent · frozen task controllers",
+      "results": {
+        "BinFill": 0.58,
+        "ButtonUnmask": 0.62,
+        "ButtonUnmaskSwap": 0.18,
+        "InsertPeg": 0.18,
+        "MoveCube": 0.06,
+        "PatternLock": 0.0,
+        "PickHighlight": 0.34,
+        "PickXtimes": 0.24,
+        "RouteStick": 0.2,
+        "StopCube": 0.6,
+        "SwingXtimes": 0.74,
+        "VideoPlaceButton": 0.1,
+        "VideoPlaceOrder": 0.42,
+        "VideoRepick": 0.72,
+        "VideoUnmask": 0.46,
+        "VideoUnmaskSwap": 0.52
+      },
+      "tags": [
+        "proprietary_model"
+      ],
+      "model_type": "Code",
+      "backbone": "Opus5.5",
+      "setting": "FS",
+      "evaluation": {
+        "completed": 800,
+        "counts": {
+          "success": 298
+        },
+        "source": "https://github.com/RoboMME/robomme_benchmark/blob/7eb16dc9540552a523579c8a154b836328307302/doc/robomme_plus/submission/rax-plus%20(eval_by_RoboMME_team).md#reference-results-with-fewer-rollouts"
+      },
+      "total_size": "N/A",
+      "size_note": "Frozen per-task Python controllers. Claude Opus 5.5 is used only during development; its parameter count is not publicly reported. The optional Gemini service is disabled.",
+      "training_compute": {
+        "status": "not_applicable",
+        "note": "No model-weight training; a coding agent writes the policies during development."
+      },
+      "api_cost": {
+        "total_usd": 77.6,
+        "approximate": true,
+        "development_usd": 77.6,
+        "evaluation_usd": 0,
+        "note": "Development cost across 16 tasks: $77.60, displayed to the nearest $10. Evaluation uses no paid API calls."
       },
       "training_rollout_limit": 5,
       "released_demonstrations_used": true,
-      "adaptation_note": "Claude Opus 5.5 (high reasoning effort) developed one frozen program per task from the 50 released demonstrations and up to 5 simulator starts per task on training seeds, within 150 minutes per task; 72 of 80 starts used. Each budget is an independent development run. Frozen programs make no model calls at test time.",
+      "adaptation_note": "Hybrid with a limit of 5 simulator starts per task.",
       "link": "https://robot-agent-exploration.com/"
     },
     {
@@ -2068,6 +2496,7 @@
       "id": "poliact-ca1-demos-interaction-r10",
       "name": "PoliAct-CA1-Preview",
       "submitter": "QJRobots",
+      "submission_date": "2026-11-18",
       "type": "Agent with frozen task programs and joint-servo control",
       "results": {
         "BinFill": 0.69,
@@ -2127,7 +2556,7 @@
     }
   ],
   "evaluation": {
-    "updated_utc": "2026-12-09T01:41:27Z",
+    "updated_utc": "2026-12-12T17:05:36Z",
     "episodes_per_task": 50,
     "version": "v2",
     "source": "https://huggingface.co/datasets/Yinpei/RoboMME-plus-model-rollout",

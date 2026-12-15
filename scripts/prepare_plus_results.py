@@ -135,7 +135,7 @@ def main():
         method["id"] = name
         method["setting"] = "FS" if name == "embodied-astra-fs" else "ZS"
         if name == "embodied-astra-fs":
-            method["name"] = "One-shot Embodied-Astra"
+            method["name"] = "One-Shot Embodied-Astra"
         previous_evaluation = method.get("evaluation")
         previous_api_cost = method.get("api_cost", {})
         method["results"], method["evaluation"], measured = read_scores(args.results_dir / name, tasks)

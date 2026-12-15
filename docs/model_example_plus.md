@@ -80,8 +80,8 @@ Disclose self-reviews.
 
 ### Smaller rollout budgets
 
-Results with fewer than 10 rollouts per task are optional and do not enter the
-leaderboard; the ASPIRE and RAX references use 1, 3 and 5. For budget R, either run
+Results with fewer than 10 rollouts per task are optional. The leaderboard
+shows ASPIRE and RAX at 1, 3 and 5 rollouts per task. For budget R, either run
 a separate development capped at R attempts per task, or use each task's code as
 saved before its (R+1)th start in a 10-attempt run, and state which. Each budget
 evaluates all 800 tests and needs its own audit. Test outcomes cannot select checkpoints.

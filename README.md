@@ -69,15 +69,21 @@ and the [Hugging Face collection](https://huggingface.co/collections/Yinpei/robo
   counts for Standard, API cost for Agentic, and both for All.
   The final **All** adaptation filter shows every setting and rollout budget,
   with one overall ranking, best-score comparison, and radar selection within
-  the selected track. Specific settings rank only their selected category and
-  budget. Interaction settings are ranked at 10 rollouts per task; other budgets are optional.
+  the selected track. Interaction-only and Hybrid group rollout budgets under
+  each method. Expand the variants or select **All entries** to compare budgets.
+- **Submission history:** Keep the original submission date in `submission_date`.
+  Add dated revisions to the same method’s `updates` array with `date`, `results`,
+  `link`, `backbone`, `api_cost`, and `note`. The collapsed row hides dates.
+  Expanding the chevron shows the method name and a muted date on each version,
+  e.g. **PoliAct-CA1-Preview** (Nov 18). **All entries** ranks versions separately.
+  Only add verified revisions to the published dataset.
 - **Results:** replace a method's per-task `null` values with success rates
   between `0` and `1`. For example, `"BinFill": 0.5` displays `50.00`.
   Unreported values stay as dashes. Suite and overall means appear only when
   all their tasks have scores; only complete methods receive an overall rank.
   Set each RoboMME-Plus method's `released_demonstrations_used` to `true` or `false`
   and `training_rollout_limit` to `0`, `1`, `3`, `5`, or `10`. These determine the
-  setting shown as ZS, AfD, AfI, or AfD+I in the always-visible Setting column;
+  setting and budget shown in the Setting column for **Interaction-only**, **Hybrid** and **All**;
   missing resource metadata displays N/R. Full names appear in selector labels
   and tooltips. Use separate entries with unique IDs for different settings or
   budgets. Radar labels in All also include the setting abbreviation.
@@ -143,8 +149,8 @@ Their shared appearance lives in `leaderboard.css`: RoboMME uses a blue accent a
 📊, while RoboMME-Plus uses an indigo accent and 🧭, on a plain white background.
 Method categories keep the same colors in both views.
 The six RoboMME-Plus entries are all selected by default: FrameSamp+Modul, SimpleMemVLA,
-PonderPounce, Embodied-Astra, One-shot Embodied-Astra, and 3-tier Astra.
-One-shot Embodied-Astra is labeled FS; the other five entries are labeled ZS.
+PonderPounce, Embodied-Astra, One-Shot Embodied-Astra, and 3-tier Astra.
+One-Shot Embodied-Astra is labeled FS; the other five entries are labeled ZS.
 Results are maintained in the website data file; the page does not run evaluations
 or automatically read local evaluation outputs.
 
