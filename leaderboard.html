@@ -142,7 +142,7 @@
     <div id="extra-data-notes" hidden>
       <p id="extra-data-note" class="setting-note checkpoint-note"><sup aria-hidden="true">†</sup> Following the <a href="#previous-checkpoint">submission guidelines</a>, we re-evaluate these checkpoints using 10 model seeds and report each policy’s mean success rate for a fair comparison. See <a href="https://github.com/RoboMME/robomme_benchmark/pull/35" target="_blank" rel="noopener noreferrer">PR #35</a> for more details.</p>
     </div>
-    <p id="plus-setting-note" class="setting-note" hidden><span id="plus-ranking-note"></span></p>
+    <p id="plus-setting-note" class="setting-note" hidden><span id="plus-ranking-note"></span> <span id="plus-data-scale-note" hidden><strong>(N×)</strong> means N times the standard RoboMME training set (1× = 1,600 demos).</span></p>
     <p id="plus-rollout-note" class="setting-note" hidden>Model rollouts are available on <a href="https://huggingface.co/collections/Yinpei/robomme-plus" target="_blank" rel="noopener noreferrer">Hugging Face</a>. Results reflect the latest RoboMME-Plus release, including its held-out test variations.</p>
   </div>
       <details id="model-details-notes" class="compute-note">
@@ -1111,6 +1111,7 @@ var RESULTS = {
           }).map(function(method) {
             return {
               name: method.name,
+              method_note: method.method_note,
               submitter: method.submitter,
               submission_date: method.submission_date,
               updates: method.updates,
@@ -1223,7 +1224,7 @@ var RESULTS = {
   var activeAdaptation = 'zero-shot';
   var rankAllEntries = false;
   var adaptationDescriptions = {
-    'zero-shot': 'No RoboMME-Plus data: the policy is tested directly, or trained only on the original RoboMME data.',
+    'zero-shot': 'Zero-shot policies use no RoboMME-Plus training data or development rollouts.',
     demos: 'Demonstrations only: the 50 released RoboMME-Plus demonstrations, used offline. No simulator rollouts.',
     interactions: 'Only simulator rollouts on the provided training seeds. Each simulator start counts as one rollout.',
     both: 'The 50 released demonstrations plus simulator rollouts on the provided training seeds.',
@@ -1703,6 +1704,7 @@ var RESULTS = {
       var row = { id: idx, name: m.name, memory: m.memory || '\u2014', tasks: m.tasks, baseline: !!m.baseline, alwaysVisible: !!m.always_visible, link: m.link || null, tags: m.tags || [] };
       row.adaptation = adaptationKey(m);
       row.submissionDate = m.submission_date;
+      row.methodNote = m.method_note;
       row.update = m.update;
       row.extraData = row.tags.includes('extra_data');
       row.referenceOnly = !!m.reference_only;
@@ -1863,6 +1865,7 @@ var RESULTS = {
       return !isOtherTrack(r);
     });
     document.getElementById('visible-count').textContent = rows.length;
+    document.getElementById('plus-data-scale-note').hidden = !rows.some(function(r) { return /\(\d+(?:\.\d+)?×\)$/.test(r.name); });
 
     var hasVariants = benchmark === 'plus' && new Set(rows.map(function(row) { return row.name; })).size < rows.length;
     document.getElementById('entry-ranking').dataset.available = String(hasVariants);
@@ -1935,6 +1938,7 @@ var RESULTS = {
     function nameHtml(r, variantToggle) {
       var label = formatModelName(r.name);
       var title = label;
+      if (r.methodNote) title += ' · ' + r.methodNote;
       if (r.submissionDate) title += ' · PR opened ' + r.submissionDate;
       if (r.update) title = [label, r.update.date, r.update.note].filter(Boolean).join(' · ');
       title = title.replace(/&/g, '&amp;').replace(/"/g, '&quot;');

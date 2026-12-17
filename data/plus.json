@@ -1173,7 +1173,8 @@
     },
     {
       "id": "simplememvla",
-      "name": "SimpleMemVLA",
+      "name": "SimpleMemVLA (2×)",
+      "method_note": "Uses extra RoboMME training data (3,200 episodes in total). No RoboMME-Plus data was used for training.",
       "submitter": "RoboMME Team",
       "type": "VLA · memory-augmented policy",
       "results": {
@@ -1199,6 +1200,7 @@
       ],
       "model_type": "VLA",
       "backbone": "Qwen3.5-4B",
+      "backbone_note": "The original SimpleMemVLA checkpoint’s training statistics cover 3,200 RoboMME episodes (2×).",
       "setting": "ZS",
       "evaluation": {
         "completed": 800,
@@ -1466,6 +1468,119 @@
       "training_rollout_limit": 0,
       "released_demonstrations_used": false,
       "link": "https://bingaochen.github.io/Astra-on-RoboMME/"
+    },
+    {
+      "id": "gps-vla-1x",
+      "name": "GPS-VLA",
+      "submitter": "TU Darmstadt",
+      "submission_date": "2026-12-15",
+      "type": "VLA with perceptual and symbolic memory",
+      "results": {
+        "BinFill": 0.04666666666666667,
+        "PickXtimes": 0.17333333333333334,
+        "SwingXtimes": 0,
+        "StopCube": 0.06,
+        "VideoUnmask": 0,
+        "VideoUnmaskSwap": 0,
+        "ButtonUnmask": 0,
+        "ButtonUnmaskSwap": 0,
+        "PickHighlight": 0,
+        "VideoRepick": 0.02,
+        "VideoPlaceButton": 0.12,
+        "VideoPlaceOrder": 0.13333333333333333,
+        "MoveCube": 0,
+        "InsertPeg": 0,
+        "PatternLock": 0,
+        "RouteStick": 0
+      },
+      "tags": [
+        "open_sourced_model"
+      ],
+      "model_type": "VLA",
+      "backbone": "π0.5",
+      "backbone_note": "Trained on 1,600 official RoboMME demonstrations only.",
+      "setting": "ZS",
+      "evaluation": {
+        "note": "GPS-VLA authors evaluated one checkpoint on RoboMME-Plus revision 5753639 with 50 episodes per task per seed.",
+        "submitter": {
+          "successes": 83,
+          "episodes": 2400,
+          "seeds": [
+            7,
+            17,
+            27
+          ],
+          "successes_by_seed": [
+            27,
+            26,
+            30
+          ],
+          "source": "https://github.com/kumarmanas/robomme_benchmark/blob/f8571f60263f39d8b8f0bd2f2152445666377c42/doc/robomme_plus/submission/gps-vla-plus.md",
+          "checkpoint": "https://huggingface.co/manasmishra/GPS-VLA/tree/76e498a324531e721c3dfce9502625b38dc6b5b3/checkpoints/gps_vla_1x/119999"
+        }
+      },
+      "total_size": "3.45B",
+      "size_note": "3,453,529,104 inference parameters.",
+      "training_rollout_limit": 0,
+      "released_demonstrations_used": false,
+      "link": "https://kumarmanas.github.io/GPS-VLA/"
+    },
+    {
+      "id": "gps-vla-extra-data",
+      "name": "GPS-VLA (2.2×)",
+      "method_note": "Uses extra RoboMME training data (1,988 generated episodes in addition to the 1,600 official demonstrations). No RoboMME-Plus data was used for training.",
+      "submitter": "TU Darmstadt",
+      "submission_date": "2026-12-15",
+      "type": "VLA with perceptual and symbolic memory",
+      "results": {
+        "BinFill": 0.013333333333333334,
+        "PickXtimes": 0.18666666666666668,
+        "SwingXtimes": 0.02,
+        "StopCube": 0.09333333333333334,
+        "VideoUnmask": 0,
+        "VideoUnmaskSwap": 0,
+        "ButtonUnmask": 0,
+        "ButtonUnmaskSwap": 0.006666666666666667,
+        "PickHighlight": 0,
+        "VideoRepick": 0.04,
+        "VideoPlaceButton": 0.18666666666666668,
+        "VideoPlaceOrder": 0.14,
+        "MoveCube": 0,
+        "InsertPeg": 0,
+        "PatternLock": 0,
+        "RouteStick": 0
+      },
+      "tags": [
+        "open_sourced_model"
+      ],
+      "model_type": "VLA",
+      "backbone": "π0.5",
+      "backbone_note": "Trained on 1,600 official RoboMME demonstrations and 1,988 generated RoboMME episodes.",
+      "setting": "ZS",
+      "evaluation": {
+        "note": "GPS-VLA authors evaluated one checkpoint on RoboMME-Plus revision 5753639 with 50 episodes per task per seed.",
+        "submitter": {
+          "successes": 103,
+          "episodes": 2400,
+          "seeds": [
+            7,
+            17,
+            27
+          ],
+          "successes_by_seed": [
+            37,
+            30,
+            36
+          ],
+          "source": "https://github.com/kumarmanas/robomme_benchmark/blob/f8571f60263f39d8b8f0bd2f2152445666377c42/doc/robomme_plus/submission/gps-vla-extra-data-plus.md",
+          "checkpoint": "https://huggingface.co/manasmishra/GPS-VLA/tree/76e498a324531e721c3dfce9502625b38dc6b5b3/checkpoints/gps_vla/109999"
+        }
+      },
+      "total_size": "3.45B",
+      "size_note": "3,453,529,104 inference parameters.",
+      "training_rollout_limit": 0,
+      "released_demonstrations_used": false,
+      "link": "https://kumarmanas.github.io/GPS-VLA/"
     },
     {
       "id": "aspire-demos-r0",
@@ -2553,10 +2668,73 @@
       "released_demonstrations_used": true,
       "adaptation_note": "Hybrid development used released demonstrations and 145 simulator starts, with at most 10 starts per task. The submitter reports that its development audit passed within the audited scope.",
       "link": "https://github.com/RoboMME/robomme_benchmark/pull/30#issuecomment-7520766324"
+    },
+    {
+      "id": "attest-demos-interaction-r10",
+      "name": "ATTEST",
+      "submitter": "POSTECH ML Lab",
+      "submission_date": "2026-12-12",
+      "type": "Agent-written Python controllers with frozen perception models",
+      "results": {
+        "BinFill": 0.71,
+        "PickXtimes": 0.47,
+        "SwingXtimes": 0.87,
+        "StopCube": 0.83,
+        "VideoUnmask": 0.74,
+        "ButtonUnmask": 0.77,
+        "VideoUnmaskSwap": 0.56,
+        "ButtonUnmaskSwap": 0.43,
+        "PickHighlight": 0.49,
+        "VideoRepick": 0.77,
+        "VideoPlaceButton": 0.42,
+        "VideoPlaceOrder": 0.59,
+        "MoveCube": 0.11,
+        "InsertPeg": 0.3,
+        "PatternLock": 0.76,
+        "RouteStick": 0.57
+      },
+      "tags": [
+        "proprietary_model"
+      ],
+      "model_type": "Code",
+      "backbone": "Opus5.5",
+      "backbone_note": "Claude Opus 5.5 developed the controllers. Evaluation uses frozen local perception models without API calls.",
+      "setting": "FS",
+      "evaluation": {
+        "note": "Each task score averages 50 test episodes from the submission and 50 from the RoboMME team's independent development and evaluation run.",
+        "submitter": {
+          "successes": 488,
+          "episodes": 800,
+          "development_starts": 141,
+          "source": "https://github.com/xoxown31/robomme_benchmark/blob/57ac108da5850fe9f44faa04177f3f0633d822a6/doc/robomme_plus/submission/attest-plus.md"
+        },
+        "robomme": {
+          "successes": 451,
+          "episodes": 800,
+          "development_starts": 110,
+          "development_usd": 117.66,
+          "source": "https://github.com/RoboMME/robomme_benchmark/pull/40#issuecomment-7743814321"
+        }
+      },
+      "total_size": "N/A",
+      "training_compute": {
+        "status": "not_applicable",
+        "note": "No model weights were trained."
+      },
+      "api_cost": {
+        "total_usd": 100,
+        "development_usd": 100,
+        "evaluation_usd": 0,
+        "approximate": true,
+        "note": "The authors reported about $100 for development. The RoboMME reproduction cost $117.66. Neither run used paid APIs during evaluation."
+      },
+      "training_rollout_limit": 10,
+      "released_demonstrations_used": true,
+      "link": "https://xoxown31.github.io/attest-robomme-plus/"
     }
   ],
   "evaluation": {
-    "updated_utc": "2026-12-12T17:05:36Z",
+    "updated_utc": "2026-12-17T03:26:07Z",
     "episodes_per_task": 50,
     "version": "v2",
     "source": "https://huggingface.co/datasets/Yinpei/RoboMME-plus-model-rollout",
