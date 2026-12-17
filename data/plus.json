@@ -2731,10 +2731,69 @@
       "training_rollout_limit": 10,
       "released_demonstrations_used": true,
       "link": "https://xoxown31.github.io/attest-robomme-plus/"
+    },
+    {
+      "id": "compass2-clean-demos-interaction-r10",
+      "name": "COMPASS2",
+      "method_note": "Clean Meta-Skill (clean-r10-v1). Author-reported result from SJTU and Xiaomi Robotics: 444 successes in 800 test episodes.",
+      "submitter": "SJTU & Xiaomi Robotics",
+      "submission_date": "2026-12-11",
+      "type": "Agent-generated task programs steer a frozen π0.5 policy using a 3D task field.",
+      "results": {
+        "BinFill": 0.76,
+        "PickXtimes": 0.62,
+        "SwingXtimes": 0.96,
+        "StopCube": 0.86,
+        "VideoUnmask": 0.5,
+        "VideoUnmaskSwap": 0.66,
+        "ButtonUnmask": 0.62,
+        "ButtonUnmaskSwap": 0.14,
+        "PickHighlight": 0.28,
+        "VideoRepick": 0.92,
+        "VideoPlaceButton": 0.58,
+        "VideoPlaceOrder": 0.64,
+        "MoveCube": 0.02,
+        "InsertPeg": 0,
+        "PatternLock": 0.78,
+        "RouteStick": 0.54
+      },
+      "tags": [
+        "proprietary_model"
+      ],
+      "model_type": "Agent+VLA",
+      "backbone": "GPT-6.1-Sol + π0.5",
+      "backbone_note": "GPT-6.1-Sol builds and updates the task field during evaluation. Gemini 4 High (Hydrogen and Neon) developed the task programs.",
+      "setting": "FS",
+      "evaluation": {
+        "note": "Author-reported Hybrid scores. All five MoveCube reset errors count toward the 50 episodes for that task.",
+        "submitter": {
+          "successes": 444,
+          "episodes": 800,
+          "development_starts": 129,
+          "source": "https://github.com/RoboMME/robomme_benchmark/blob/d0331be32418d15748282dd54b5448b70a905eb7/doc/robomme_plus/submission/compass2-clean-plus.md"
+        }
+      },
+      "total_size": "N/A",
+      "size_note": "The frozen π0.5 baseline has about 3.3B parameters. The API model size is undisclosed.",
+      "training_compute": {
+        "status": "not_applicable",
+        "note": "No policy weights were trained on RoboMME-Plus."
+      },
+      "api_cost": {
+        "total_usd": 460,
+        "development_usd": 450,
+        "evaluation_usd": 10,
+        "approximate": true,
+        "note": "The authors report approximately $450 for development and $10 for evaluation across all 16 tasks."
+      },
+      "training_rollout_limit": 10,
+      "released_demonstrations_used": true,
+      "adaptation_note": "Hybrid development used released demonstrations and 129 simulator starts, with at most 10 per task.",
+      "link": "https://github.com/compass-field/compass2-robomme-plus/tree/clean-r10-v1"
     }
   ],
   "evaluation": {
-    "updated_utc": "2026-12-17T03:26:07Z",
+    "updated_utc": "2026-12-17T18:27:36Z",
     "episodes_per_task": 50,
     "version": "v2",
     "source": "https://huggingface.co/datasets/Yinpei/RoboMME-plus-model-rollout",
