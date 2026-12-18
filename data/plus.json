@@ -2667,7 +2667,52 @@
       "training_rollout_limit": 10,
       "released_demonstrations_used": true,
       "adaptation_note": "Hybrid development used released demonstrations and 145 simulator starts, with at most 10 starts per task. The submitter reports that its development audit passed within the audited scope.",
-      "link": "https://github.com/RoboMME/robomme_benchmark/pull/30#issuecomment-7520766324"
+      "link": "https://github.com/RoboMME/robomme_benchmark/pull/30#issuecomment-7520766324",
+      "updates": [
+        {
+          "name": "PoliAct-CA1",
+          "date": "2026-12-12",
+          "note": "The authors reported 476 successes in 800 episodes. The RoboMME team reproduced the result. Hybrid development used 123 simulator starts across 16 tasks.",
+          "link": "https://github.com/XinSu-QJRobots/PoliAct-CA1-public",
+          "backbone": "Gemini-4-Neon-XHigh",
+          "backbone_note": "Gemini-4-Neon-XHigh developed and audited the Python policies. The frozen policies make no model calls during evaluation.",
+          "api_cost": {
+            "total_usd": 242.56,
+            "development_usd": 242.56,
+            "evaluation_usd": 0,
+            "approximate": true,
+            "note": "The authors report $242.56 for development and $0 for policy evaluation."
+          },
+          "results": {
+            "BinFill": 0.9,
+            "ButtonUnmask": 0.68,
+            "ButtonUnmaskSwap": 0.18,
+            "InsertPeg": 0.72,
+            "MoveCube": 0.16,
+            "PatternLock": 0.66,
+            "PickHighlight": 0.64,
+            "PickXtimes": 0.56,
+            "RouteStick": 0.7,
+            "StopCube": 0.88,
+            "SwingXtimes": 0.58,
+            "VideoPlaceButton": 0.42,
+            "VideoPlaceOrder": 0.38,
+            "VideoRepick": 0.84,
+            "VideoUnmask": 0.68,
+            "VideoUnmaskSwap": 0.54
+          },
+          "evaluation": {
+            "submitter": {
+              "successes": 476,
+              "episodes": 800,
+              "source": "https://github.com/XinSu-QJRobots/PoliAct-CA1-public/blob/main/SUBMISSION.md"
+            },
+            "verification": "https://github.com/RoboMME/robomme_benchmark/pull/41#issuecomment-7852682277"
+          },
+          "model_type": "Code",
+          "total_size": "N/A"
+        }
+      ]
     },
     {
       "id": "attest-demos-interaction-r10",
@@ -2852,7 +2897,7 @@
     }
   ],
   "evaluation": {
-    "updated_utc": "2026-12-18T06:02:19Z",
+    "updated_utc": "2026-12-18T20:41:20Z",
     "episodes_per_task": 50,
     "version": "v2",
     "source": "https://huggingface.co/datasets/Yinpei/RoboMME-plus-model-rollout",

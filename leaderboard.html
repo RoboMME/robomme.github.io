@@ -149,7 +149,7 @@
       <p id="extra-data-note" class="setting-note checkpoint-note"><sup aria-hidden="true">†</sup> Following the <a href="#previous-checkpoint">submission guidelines</a>, we re-evaluate these checkpoints using 10 model seeds and report each policy’s mean success rate for a fair comparison. GR-SAC is unranked because its improvement over SimpleMemVLA was not statistically significant. See <a href="https://github.com/RoboMME/robomme_benchmark/pull/35" target="_blank" rel="noopener noreferrer">PR #35</a> for more details.</p>
     </div>
     <p id="plus-setting-note" class="setting-note" hidden><span id="plus-ranking-note"></span> <span id="plus-data-scale-note" hidden><strong>(N×)</strong> means N times the standard RoboMME training set (1× = 1,600 demos).</span></p>
-    <p id="plus-rollout-note" class="setting-note" hidden>Model rollouts are available on <a href="https://huggingface.co/collections/Yinpei/robomme-plus" target="_blank" rel="noopener noreferrer">Hugging Face</a>. Results reflect the latest RoboMME-Plus release, including its held-out test variations.</p>
+    <p id="plus-rollout-note" class="setting-note" hidden>Baseline rollouts (FrameSamp+Modul, SimpleMemVLA 2×, PonderPounce, Embodied-Astra, One-Shot Embodied-Astra and 3-tier Astra) are available on <a href="https://huggingface.co/datasets/Yinpei/RoboMME-plus-model-rollout#results" target="_blank" rel="noopener noreferrer">Hugging Face</a>.</p>
   </div>
       <details id="model-details-notes" class="compute-note">
         <summary>Metric notes</summary>
@@ -195,7 +195,7 @@
           <h3>If you use online evaluation results for test-time optimization</h3>
           <p>State which results you used and how they changed your policy. We will list these methods in a separate table.</p>
           <h3>If you update an existing entry</h3>
-          <p>New entries should introduce a new method or idea. For minor changes in the same setting, such as retraining or switching to a newer frontier model, we keep the original score and submission date.</p>
+          <p>New entries should introduce a new method or idea. For minor changes in the same setting, such as retraining or switching to a newer frontier model, we rank the best verified score and keep earlier results with their submission dates.</p>
           <p>We strongly encourage you to report each version’s score and explain the changes in your public code repository.</p>
           <h3>RoboMME Team evaluation</h3>
           <p>Policies may adapt within a test episode, including generating and running code. Each episode must start fresh, with no information carried over from earlier test episodes.</p>
@@ -1048,10 +1048,9 @@ var RESULTS = {
       "link": "https://gigaevo-robotics.com/",
       "model_type": "Code",
       "submission_url": "https://github.com/RoboMME/robomme_benchmark/pull/46",
-      "tags": [
-        "agentic_system",
-        "extra_data"
-      ],
+      "tags": ["agentic_system"],
+      "placement_source": "https://github.com/RoboMME/robomme_benchmark/issues/49",
+      "api_cost": {"status": "not_reported", "note": "Development cost was not reported. Frozen controllers used no paid API calls at evaluation."},
       "backbone": "GPT-6.2-Astra",
       "backbone_note": "The authors used GPT-6.2-Astra through Codex CLI to revise controllers during development. Evaluation runs frozen Python controllers without model calls.",
       "backbone_link": "https://github.com/CognitiveAISystems/GigaEvo-Robotics/blob/a17e222944011e20b37cdd7582ddb680a3fd27e1/experience/robomme/CAMPAIGN.md#L93",
@@ -1391,7 +1390,7 @@ var OOD_MODELS = [
     description.textContent = adaptationDescriptions[activeAdaptation] || '';
     document.getElementById('plus-ranking-note').textContent = activeAdaptation === 'all'
       ? 'All settings are compared within the selected track.'
-      : 'Rankings are specific to the selected setting.';
+      : '';
   }
 
   function renderMethodLegend() {
@@ -1460,8 +1459,9 @@ var OOD_MODELS = [
     document.getElementById('view-toggle').setAttribute('aria-pressed', String(viewMode === 'radar'));
     document.querySelector('.table-footer').hidden = benchmark === 'plus' || viewMode !== 'table';
     document.getElementById('simplememvla-regular-note').hidden = benchmark !== 'regular' || !!comparison || activeTrack === 'agentic' || viewMode !== 'table';
-    document.getElementById('plus-setting-note').hidden = benchmark !== 'plus' || viewMode !== 'table';
-    document.getElementById('plus-rollout-note').hidden = benchmark !== 'plus';
+    document.getElementById('plus-setting-note').hidden = benchmark !== 'plus' || viewMode !== 'table'
+      || (activeAdaptation !== 'all' && document.getElementById('plus-data-scale-note').hidden);
+    document.getElementById('plus-rollout-note').hidden = benchmark !== 'plus' || activeAdaptation !== 'zero-shot';
     var button = document.getElementById('details-toggle');
     button.hidden = viewMode !== 'table';
     var ranking = document.getElementById('entry-ranking');
@@ -1616,7 +1616,7 @@ var OOD_MODELS = [
         ? ' · ' + adaptationLabels[m.adaptation] + (m.rolloutLimit ? ' · ' + rolloutText(m.rolloutLimit) : '')
         : '';
       return {
-        label: prefix + m.name + setting,
+        label: prefix + m.displayName + setting,
         settingLabel: benchmark === 'plus' && activeAdaptation !== 'all' ? adaptationLabels[m.adaptation] + (m.rolloutLimit ? ' · ' + rolloutText(m.rolloutLimit) : '') : null,
         data: cols.map(function(c) { return +pct(m[c.key]); }),
         fill: true,
@@ -1783,17 +1783,27 @@ var OOD_MODELS = [
     if (benchmark === 'plus') {
       models = models.flatMap(function(model) {
         if (!model.updates || !model.updates.length) return [model];
-        var entries = [model];
+        var entries = [Object.assign({}, model)];
         model.updates.forEach(function(update) {
           entries.push({
             name: model.name, submitter: model.submitter, tags: model.tags,
             released_demonstrations_used: model.released_demonstrations_used,
             training_rollout_limit: model.training_rollout_limit,
             model_type: update.model_type || model.model_type,
-            backbone: update.backbone, api_cost: update.api_cost,
+            backbone: update.backbone, backbone_note: update.backbone_note,
+            total_size: update.total_size, api_cost: update.api_cost,
             link: update.link, tasks: update.results || {}, update: update
           });
         });
+        // Select a verified version before sorting, so header clicks cannot change it.
+        var best = entries[0];
+        entries.slice(1).forEach(function(entry) {
+          if (!entry.update.evaluation || !entry.update.evaluation.verification) return;
+          var score = avgTasks(entry, allTasks);
+          var current = avgTasks(best, allTasks);
+          if (isScore(score) && (!isScore(current) || score > current)) best = entry;
+        });
+        entries.forEach(function(entry) { entry.historyOnly = entry !== best; });
         return entries;
       });
     }
@@ -1803,6 +1813,8 @@ var OOD_MODELS = [
       row.submissionDate = m.submission_date;
       row.methodNote = m.method_note;
       row.update = m.update;
+      row.historyOnly = m.historyOnly;
+      row.displayName = m.update && m.update.name || m.name;
       row.extraData = row.tags.includes('extra_data');
       row.referenceOnly = !!m.reference_only;
       row.checkpointFootnote = m.checkpoint_footnote;
@@ -1837,7 +1849,7 @@ var OOD_MODELS = [
           ? { label: '$' + (benchmark === 'plus' ? round10(apiCost.display_usd) : apiCost.display_usd).toLocaleString('en-US'), title: apiCost.display_note || apiCost.note }
           : apiCost && typeof apiCost.total_usd === 'number'
           ? { label: (apiCost.lower_bound ? '≥' : apiCost.approximate ? '≈' : '') + '$' + (benchmark === 'plus' ? (apiCost.lower_bound ? Math.floor(apiCost.total_usd) : round10(apiCost.total_usd)) : apiCost.total_usd).toLocaleString('en-US'), title: apiCost.note }
-          : { label: row.tags.indexOf('proprietary_model') !== -1 ? 'N/R' : 'N/A', title: apiCost ? apiCost.note : 'Inference API spending is not applicable to this local model or reference.' }
+          : { label: isAgenticRow(row) ? 'N/R' : 'N/A', title: apiCost ? apiCost.note : 'Inference API spending is not applicable to this local model or reference.' }
       };
       row.Avg = avgTasks(m, allTasks);
       cols.forEach(function(c) { row[c.key] = avgTasks(m, c.tasks); });
@@ -1966,7 +1978,7 @@ var OOD_MODELS = [
 
     var hasVariants = benchmark === 'plus' && new Set(rows.map(function(row) { return row.name; })).size < rows.length;
     document.getElementById('entry-ranking').dataset.available = String(hasVariants);
-    var radarRows = rows.filter(function(row) { return !row.update; });
+    var radarRows = rows.filter(function(row) { return !row.historyOnly; });
     var canPlot = radarRows.some(isRanked);
     var viewToggle = document.getElementById('view-toggle');
     viewToggle.disabled = !canPlot;
@@ -1981,11 +1993,11 @@ var OOD_MODELS = [
       ? (updatedAt && Number.isFinite(updatedAt.getTime())
           ? '(Data updated on ' + updatedAt.toLocaleDateString('en-US', { timeZone: 'UTC', month: '2-digit', day: '2-digit', year: 'numeric' }) + ')'
           : '')
-      : comparison ? '(Data updated on 12/17/2026)' : '(Data updated on 12/14/2026)';
+      : comparison === 'ood_split' ? '(Data updated on 12/17/2026)' : '(Data updated on 12/18/2026)';
 
     sortRows(rows);
 
-    // Grouped rankings use the best original setting. Updates only rank in All entries.
+    // By method shows one version per method. All entries ranks each version separately.
     var collapse = benchmark === 'plus' && !rankAllEntries;
     var groups = new Map();
     var leads = new Map();
@@ -1994,7 +2006,7 @@ var OOD_MODELS = [
       desc.forEach(function(row) {
         if (!groups.has(row.name)) groups.set(row.name, []);
         groups.get(row.name).push(row);
-        if (row.update) return;
+        if (row.historyOnly) return;
         var lead = leads.get(row.name);
         if (!lead || (activeAdaptation !== 'all' && row.rolloutLimit > lead.rolloutLimit)) {
           leads.set(row.name, row);
@@ -2033,7 +2045,7 @@ var OOD_MODELS = [
     var updatedNames = new Set(rows.filter(function(r) { return r.update; }).map(function(r) { return r.name; }));
 
     function nameHtml(r, variantToggle) {
-      var label = formatModelName(r.name);
+      var label = formatModelName(r.displayName);
       var title = label;
       if (r.methodNote) title += ' · ' + r.methodNote;
       if (r.submissionDate) title += ' · PR opened ' + r.submissionDate;
@@ -2088,7 +2100,7 @@ var OOD_MODELS = [
           + (updatedNames.has(r.name) ? 'submission history' : expandable.label);
         toggle = '<button type="button" class="setting-expand" data-method="' + encodeURIComponent(r.name)
           + '" aria-expanded="' + expandable.open + '" title="' + action
-          + '" aria-label="' + action + ' for ' + r.name.replace(/"/g, '&quot;') + '"></button>';
+          + '" aria-label="' + action + ' for ' + r.displayName.replace(/"/g, '&quot;') + '"></button>';
       }
       html += '<td class="model-column">' + nameHtml(r, toggle) + '</td>';
       visibleDetails.forEach(function(c) {
