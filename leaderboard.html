@@ -1043,7 +1043,8 @@ var RESULTS = {
     },
     {
       "name": "GigaEvo-Robotics",
-      "submitter": "GigaEvo-Robotics",
+      "submitter": "AXXX & MIRAI & MISIS & LMSU",
+      "submitter_note": "AXXX · MIRAI · NUST MISIS · Lomonosov Moscow State University",
       "submission_date": "2026-12-16",
       "link": "https://gigaevo-robotics.com/",
       "model_type": "Code",
@@ -1053,7 +1054,6 @@ var RESULTS = {
       "api_cost": {"status": "not_reported", "note": "Development cost was not reported. Frozen controllers used no paid API calls at evaluation."},
       "backbone": "GPT-6.2-Astra",
       "backbone_note": "The authors used GPT-6.2-Astra through Codex CLI to revise controllers during development. Evaluation runs frozen Python controllers without model calls.",
-      "backbone_link": "https://github.com/CognitiveAISystems/GigaEvo-Robotics/blob/a17e222944011e20b37cdd7582ddb680a3fd27e1/experience/robomme/CAMPAIGN.md#L93",
       "total_size": "N/A",
       "training_data_scale": 0.05,
       "training_data_scale_note": "80 released demonstrations, five per task.",
@@ -1207,6 +1207,7 @@ var OOD_MODELS = [
               name: method.name,
               method_note: method.method_note,
               submitter: method.submitter,
+              submitter_note: method.submitter_note,
               submission_date: method.submission_date,
               updates: method.updates,
               model_type: method.model_type,
@@ -2108,6 +2109,7 @@ var OOD_MODELS = [
         var label = benchmark === 'plus' ? value.label : value.label.replace(/≈/g, '');
         var content = value.badgeClass ? '<span class="model-type-badge ' + value.badgeClass + '">' + label.replace(/ \+ /g, '<br>+ ') + '</span>' : label;
         if (c.key === 'submitter') {
+          if (label === 'AXXX & MIRAI & MISIS & LMSU') content = 'AXXX &amp; MIRAI<br>MISIS &amp; LMSU';
           if (label === 'Stanford & SNU & Umich & Harvard') content = 'Stanford &amp; SNU<br>Umich &amp; Harvard';
         }
         if (c.key === 'backbone') {
