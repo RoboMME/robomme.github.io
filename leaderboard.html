@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bulma/0.9.4/css/bulma.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <link rel="stylesheet" href="leaderboard.css?v=3e4761bfef8b">
+  <link rel="stylesheet" href="leaderboard.css?v=3f56808dc91a">
 </head>
 <body class="leaderboard-page">
 
@@ -60,7 +60,7 @@
       </div>
       <div class="columns is-centered leaderboard-stats">
         <div class="column is-narrow"><div class="stat-card"><div class="stat-value">16</div><div class="stat-label">Tasks</div></div></div>
-        <div class="column is-narrow"><div class="stat-card"><div class="stat-value">800</div><div class="stat-label">Test Episodes</div></div></div>
+        <div class="column is-narrow"><div class="stat-card"><div class="stat-value" id="stat-episodes">800</div><div class="stat-label">Test Episodes</div></div></div>
         <div class="column is-narrow"><div class="stat-card"><div class="stat-value" id="stat-models">—</div><div class="stat-label" id="stat-models-label">Models Evaluated</div></div></div>
       </div>
 
@@ -84,7 +84,11 @@
   <p id="benchmark-notice" class="benchmark-notice" role="status" hidden></p>
   <div class="section-heading">
     <h2 class="title is-4" id="results-title"><span id="results-emoji" aria-hidden="true">📊</span> <span id="results-name">RoboMME Leaderboard</span></h2>
-    <button type="button" id="extra-data-toggle" class="method-filter method-extra_data" aria-controls="lb-table extra-data-notes">Extra Data</button>
+    <div class="comparison-switches" role="group" aria-label="RoboMME comparisons">
+      <button type="button" id="standard-data-toggle" data-comparison="" class="method-filter method-standard is-active" aria-pressed="true" aria-controls="lb-table">Standard Data</button>
+      <button type="button" id="extra-data-toggle" aria-pressed="false" data-comparison="extra_data" class="method-filter method-extra_data" aria-controls="lb-table extra-data-notes">Extra Data</button>
+      <button type="button" id="ood-split-toggle" aria-pressed="false" data-comparison="ood_split" class="method-filter method-ood" aria-controls="lb-table ood-split-note">OOD Split</button>
+    </div>
   </div>
   <div class="leaderboard-panel">
     <div class="panel-toolbar">
@@ -137,10 +141,12 @@
       </table>
     </div>
     <p id="empty-results-notice" class="empty-results" role="status" hidden></p>
-    <div class="table-footer"><span><strong id="visible-count">—</strong> methods &amp; references shown</span><span>16 tasks · 50 test episodes per task</span></div>
+    <div class="table-footer"><span><strong id="visible-count">—</strong> methods &amp; references shown</span><span id="episode-summary">16 tasks · 50 test episodes per task</span></div>
+    <p id="ood-split-note" class="setting-note" hidden>The <a href="https://github.com/RoboMME/robomme_benchmark/blob/main/doc/ood_split.md" target="_blank" rel="noopener">OOD split</a> tests whether policies can extrapolate beyond the training range to larger counts, longer sequences and new geometric configurations without further training.<br>
+      <strong>(N×)</strong> means N times the standard RoboMME training set (1× = 1,600 demonstrations).</p>
     <p id="simplememvla-regular-note" class="setting-note checkpoint-note" hidden><sup aria-hidden="true">†</sup> The model is evaluated with the released <a href="https://huggingface.co/yinchenghust/simplememvla_robomme_1600" target="_blank" rel="noopener noreferrer">checkpoint</a> by the RoboMME team. See more details <a href="https://github.com/RoboMME/robomme_benchmark/pull/34" target="_blank" rel="noopener noreferrer" aria-label="More details here about the SimpleMemVLA evaluation in PR #34">here</a>.</p>
     <div id="extra-data-notes" hidden>
-      <p id="extra-data-note" class="setting-note checkpoint-note"><sup aria-hidden="true">†</sup> Following the <a href="#previous-checkpoint">submission guidelines</a>, we re-evaluate these checkpoints using 10 model seeds and report each policy’s mean success rate for a fair comparison. See <a href="https://github.com/RoboMME/robomme_benchmark/pull/35" target="_blank" rel="noopener noreferrer">PR #35</a> for more details.</p>
+      <p id="extra-data-note" class="setting-note checkpoint-note"><sup aria-hidden="true">†</sup> Following the <a href="#previous-checkpoint">submission guidelines</a>, we re-evaluate these checkpoints using 10 model seeds and report each policy’s mean success rate for a fair comparison. GR-SAC is unranked because its improvement over SimpleMemVLA was not statistically significant. See <a href="https://github.com/RoboMME/robomme_benchmark/pull/35" target="_blank" rel="noopener noreferrer">PR #35</a> for more details.</p>
     </div>
     <p id="plus-setting-note" class="setting-note" hidden><span id="plus-ranking-note"></span> <span id="plus-data-scale-note" hidden><strong>(N×)</strong> means N times the standard RoboMME training set (1× = 1,600 demos).</span></p>
     <p id="plus-rollout-note" class="setting-note" hidden>Model rollouts are available on <a href="https://huggingface.co/collections/Yinpei/robomme-plus" target="_blank" rel="noopener noreferrer">Hugging Face</a>. Results reflect the latest RoboMME-Plus release, including its held-out test variations.</p>
@@ -707,7 +713,7 @@ var RESULTS = {
       "tags": ["proprietary_model"],
       "total_size": "N/A",
       "size_note": "Total parameter count is not applicable to the frozen Python policies. Claude Opus 5.5 is used during offline development; its parameter count is not publicly reported.",
-      "link": "https://github.com/YinpeiDai/Code-as-Memory",
+      "link": "https://code-as-memory.github.io/",
       // 795/800 successes, single test run on November 5–6, 2026: 50 episodes per task, ee_pose, max_steps=1300, 40-decision cap (capped episodes count as failures).
       // Submission: https://github.com/RoboMME/robomme_benchmark/blob/main/doc/submission/code-as-memory.md
       "tasks": {
@@ -966,7 +972,6 @@ var RESULTS = {
       "model_type": "VLA",
       "backbone": "SimpleMemVLA (2×)",
       "backbone_link": "https://huggingface.co/yinchenghust/simplememvla_robomme",
-      "reference_only": true,
       "tags": ["open_sourced_model", "extra_data"],
       "total_size": "5.71B",
       "size_note": "The submission reports 5,708,513,800 inference parameters after removing the training-only attention branch.",
@@ -1037,6 +1042,48 @@ var RESULTS = {
       }
     },
     {
+      "name": "GigaEvo-Robotics",
+      "submitter": "GigaEvo-Robotics",
+      "submission_date": "2026-12-16",
+      "link": "https://gigaevo-robotics.com/",
+      "model_type": "Code",
+      "submission_url": "https://github.com/RoboMME/robomme_benchmark/pull/46",
+      "tags": [
+        "agentic_system",
+        "extra_data"
+      ],
+      "backbone": "GPT-6.2-Astra",
+      "backbone_note": "The authors used GPT-6.2-Astra through Codex CLI to revise controllers during development. Evaluation runs frozen Python controllers without model calls.",
+      "backbone_link": "https://github.com/CognitiveAISystems/GigaEvo-Robotics/blob/a17e222944011e20b37cdd7582ddb680a3fd27e1/experience/robomme/CAMPAIGN.md#L93",
+      "total_size": "N/A",
+      "training_data_scale": 0.05,
+      "training_data_scale_note": "80 released demonstrations, five per task.",
+      "training_rollouts": {
+        "total": 1289,
+        "lower_bound": true,
+        "note": "At least 1,289 training executions. Earlier attempts and retries are uncounted. The authors used the validation split for controller selection."
+      },
+      "method_note": "797/800 on each of three policy seeds (7, 42 and 0). The RoboMME team reproduced 797/800 on seed 7.",
+      "tasks": {
+        "BinFill": 1,
+        "PickXtimes": 1,
+        "SwingXtimes": 0.98,
+        "StopCube": 1,
+        "VideoUnmask": 1,
+        "VideoUnmaskSwap": 1,
+        "ButtonUnmask": 1,
+        "ButtonUnmaskSwap": 1,
+        "PickHighlight": 1,
+        "VideoRepick": 1,
+        "VideoPlaceButton": 0.98,
+        "VideoPlaceOrder": 1,
+        "MoveCube": 1,
+        "InsertPeg": 0.98,
+        "PatternLock": 1,
+        "RouteStick": 1
+      }
+    },
+    {
       "name": "T²Mem",
       "submitter": "RoboMME Team",
       "model_type": "VLA",
@@ -1077,6 +1124,54 @@ var RESULTS = {
     }
   ]
 };
+
+// doc/ood_split.md in RoboMME/robomme_benchmark. Counts are per task, pooled over model seeds.
+// Code-as-Memory counts: https://github.com/YinpeiDai/Code-as-Memory/blob/main/docs/results/robomme.md#ood-test-results
+var OOD_MODELS = [
+  {
+    name: 'FrameSamp+Modul', link: 'https://github.com/RoboMME/robomme_policy_learning/tree/ac846a9a4aec841e483b1dc5d620dfe426bde853',
+    attempts: 20, successes: {"BinFill": 0, "ButtonUnmask": 0, "ButtonUnmaskSwap": 1, "InsertPeg": 0, "MoveCube": 13, "PatternLock": 0, "PickHighlight": 0, "PickXtimes": 0, "RouteStick": 0, "StopCube": 0, "SwingXtimes": 0, "VideoPlaceButton": 5, "VideoPlaceOrder": 4, "VideoRepick": 0, "VideoUnmask": 0, "VideoUnmaskSwap": 3}
+  },
+  {
+    name: 'SimpleMemVLA', scale: 2, link: 'https://github.com/OpenBMB/SimpleMemVLA',
+    attempts: 20, successes: {"BinFill": 2, "ButtonUnmask": 20, "ButtonUnmaskSwap": 5, "InsertPeg": 12, "MoveCube": 19, "PatternLock": 0, "PickHighlight": 4, "PickXtimes": 0, "RouteStick": 10, "StopCube": 0, "SwingXtimes": 4, "VideoPlaceButton": 9, "VideoPlaceOrder": 6, "VideoRepick": 0, "VideoUnmask": 19, "VideoUnmaskSwap": 2}
+  },
+  {
+    name: 'PonderPounce', link: 'https://github.com/worv-ai/PonderPounce/tree/723df35762bb641e1d520e4fa9359b98644adc21',
+    attempts: 20, successes: {"BinFill": 0, "ButtonUnmask": 18, "ButtonUnmaskSwap": 2, "InsertPeg": 0, "MoveCube": 11, "PatternLock": 0, "PickHighlight": 2, "PickXtimes": 18, "RouteStick": 1, "StopCube": 0, "SwingXtimes": 5, "VideoPlaceButton": 9, "VideoPlaceOrder": 4, "VideoRepick": 7, "VideoUnmask": 17, "VideoUnmaskSwap": 6}
+  },
+  {
+    name: 'GPS-VLA', link: 'https://github.com/kumarmanas/GPS-VLA/tree/6ccf46f',
+    attempts: 60, successes: {"BinFill": 4, "ButtonUnmask": 40, "ButtonUnmaskSwap": 37, "InsertPeg": 13, "MoveCube": 46, "PatternLock": 0, "PickHighlight": 6, "PickXtimes": 58, "RouteStick": 0, "StopCube": 7, "SwingXtimes": 5, "VideoPlaceButton": 25, "VideoPlaceOrder": 20, "VideoRepick": 37, "VideoUnmask": 45, "VideoUnmaskSwap": 59}
+  },
+  {
+    name: 'GPS-VLA', scale: 2.2, link: 'https://github.com/kumarmanas/GPS-VLA/tree/6ccf46f',
+    attempts: 60, successes: {"BinFill": 4, "ButtonUnmask": 39, "ButtonUnmaskSwap": 43, "InsertPeg": 38, "MoveCube": 40, "PatternLock": 0, "PickHighlight": 6, "PickXtimes": 57, "RouteStick": 0, "StopCube": 3, "SwingXtimes": 12, "VideoPlaceButton": 23, "VideoPlaceOrder": 20, "VideoRepick": 40, "VideoUnmask": 47, "VideoUnmaskSwap": 56}
+  },
+  {
+    name: 'Code-as-Memory', link: 'https://code-as-memory.github.io/',
+    note: 'Reuses the published policies developed with 25 demonstrations per task, without OOD adaptation.',
+    attempts: 20, successes: {"BinFill": 20, "ButtonUnmask": 19, "ButtonUnmaskSwap": 19, "InsertPeg": 18, "MoveCube": 20, "PatternLock": 16, "PickHighlight": 19, "PickXtimes": 20, "RouteStick": 20, "StopCube": 19, "SwingXtimes": 20, "VideoPlaceButton": 20, "VideoPlaceOrder": 17, "VideoRepick": 20, "VideoUnmask": 18, "VideoUnmaskSwap": 20}
+  },
+  {
+    name: 'Embodied-Astra', link: 'https://embodied-astra.github.io/',
+    attempts: 20, successes: {"BinFill": 20, "ButtonUnmask": 19, "ButtonUnmaskSwap": 17, "InsertPeg": 19, "MoveCube": 3, "PatternLock": 20, "PickHighlight": 9, "PickXtimes": 20, "RouteStick": 20, "StopCube": 10, "SwingXtimes": 19, "VideoPlaceButton": 20, "VideoPlaceOrder": 20, "VideoRepick": 20, "VideoUnmask": 14, "VideoUnmaskSwap": 19}
+  }
+].map(function(entry) {
+  var base = RESULTS.models.find(function(m) {
+    return m.name === entry.name && (entry.scale ? m.training_data_scale === entry.scale : !m.tags.includes('extra_data'));
+  });
+  var tasks = {};
+  Object.keys(entry.successes).forEach(function(task) {
+    tasks[task] = entry.successes[task] / entry.attempts;
+  });
+  return {
+    name: entry.name + (entry.scale ? ' (' + entry.scale + '×)' : ''),
+    link: entry.link, tasks: tasks, tags: base.tags,
+    submitter: base.submitter, model_type: base.model_type, backbone: base.backbone,
+    total_size: base.total_size, method_note: [entry.attempts + ' trials per task.', entry.note].filter(Boolean).join(' ')
+  };
+});
 
 (function() {
   var D = RESULTS;
@@ -1151,9 +1246,6 @@ var RESULTS = {
     document.querySelectorAll('[data-benchmark]').forEach(function(button) {
       button.setAttribute('aria-pressed', String(button.dataset.benchmark === benchmark));
     });
-    document.getElementById('stat-models').textContent = new Set(D.models.filter(function(model) { return model.model_type !== 'Human'; })
-      .map(function(model) { return model.name; })).size;  // distinct models; several settings/budgets count once
-    document.getElementById('stat-models-label').textContent = 'Models Evaluated';
     document.querySelectorAll('[data-guide-for]').forEach(function(element) {
       element.hidden = element.dataset.guideFor !== benchmark;
     });
@@ -1179,6 +1271,7 @@ var RESULTS = {
     } else nextData = RESULTS;
     if (requestedBenchmark !== next) return;
     comparison = nextComparison;
+    if (updateURL && next !== benchmark) activeTrack = 'standard';
     if (next !== benchmark) {
       benchmarkFilters[benchmark] = Object.assign({}, selectedTags);
       selectedTags = benchmarkFilters[next] || {
@@ -1215,12 +1308,8 @@ var RESULTS = {
     oracle_subgoal: true
   };
   var activeTrack = 'standard';
-  var extraDataTrack = 'standard';
   var trackNames = { standard: 'Non-Agentic', agentic: 'Agentic', all: 'All' };
 
-  function selectedTrack() {
-    return comparison ? extraDataTrack : activeTrack;
-  }
   var activeAdaptation = 'zero-shot';
   var rankAllEntries = false;
   var adaptationDescriptions = {
@@ -1262,9 +1351,9 @@ var RESULTS = {
     } else {
       ['benchmark', 'setting', 'track', 'view'].forEach(function(key) { url.searchParams.delete(key); });
       if (comparison) {
-        url.searchParams.set('comparison', 'extra-data');
-        if (extraDataTrack !== 'standard') url.searchParams.set('track', extraDataTrack);
+        url.searchParams.set('comparison', comparison.replace('_', '-'));
       }
+      if (activeTrack !== 'standard') url.searchParams.set('track', activeTrack);
     }
     try {
       if (push) history.pushState(null, '', url);
@@ -1394,24 +1483,33 @@ var RESULTS = {
 
   function syncTrackControls() {
     syncAdaptationControls();
-    var extraDataToggle = document.getElementById('extra-data-toggle');
-    extraDataToggle.hidden = benchmark !== 'regular';
-    extraDataToggle.classList.toggle('is-active', !!comparison);
-    extraDataToggle.textContent = comparison ? 'Standard Data' : 'Extra Data';
-    extraDataToggle.title = comparison ? 'Return to the standard-data leaderboard' : 'Compare methods across training data sizes';
+    var ood = comparison === 'ood_split';
+    document.querySelector('.comparison-switches').hidden = benchmark !== 'regular';
+    document.querySelectorAll('[data-comparison]').forEach(function(button) {
+      var active = comparison === button.dataset.comparison;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+    document.getElementById('stat-episodes').textContent = ood ? '320' : '800';
+    document.getElementById('episode-summary').textContent = '16 tasks · ' + (ood ? 20 : 50) + ' test episodes per task';
+    document.getElementById('stat-models-label').textContent = ood ? 'Entries' : 'Models Evaluated';
+    document.getElementById('stat-models').textContent = new Set((ood ? OOD_MODELS : D.models)
+      .filter(function(m) { return m.model_type !== 'Human'; }).map(function(m) { return m.name; })).size;
+    document.getElementById('ood-split-note').hidden = !ood;
+    document.querySelector('.submission-guidelines').hidden = ood;
     document.getElementById('view-toggle').hidden = !!comparison;
     document.querySelectorAll('#method-legend button').forEach(function(button) {
       var pressed = !!selectedTags[button.dataset.tag];
       button.classList.toggle('is-active', pressed);
       button.setAttribute('aria-pressed', String(pressed));
     });
-    var displayedTrack = selectedTrack();
+    var displayedTrack = activeTrack;
     document.querySelectorAll('[name="leaderboard-track"]').forEach(function(input) {
       input.checked = input.value === displayedTrack;
     });
     var prefix = benchmark === 'plus' ? 'RoboMME-Plus · ' + selectedAdaptationLabel() + ' · ' : '';
     var benchmarkName = benchmark === 'plus' ? 'RoboMME-Plus' : 'RoboMME';
-    var heading = comparison ? 'Leaderboard w/ Extra Data' : 'Leaderboard';
+    var heading = ood ? 'OOD Split Leaderboard' : comparison ? 'Leaderboard w/ Extra Data' : 'Leaderboard';
     var pageTitle = benchmarkName + ' ' + heading;
     document.getElementById('leaderboard-name').textContent = benchmarkName;
     document.getElementById('leaderboard-heading').textContent = heading;
@@ -1469,14 +1567,13 @@ var RESULTS = {
   }
 
   function isOtherTrack(row) {
-    var track = selectedTrack();
+    var track = activeTrack;
     return !row.baseline && track !== 'all' && isAgenticRow(row) !== (track === 'agentic');
   }
 
   function isRanked(row) {
-    if (comparison) return false;
     if (benchmark === 'plus' && row.adaptation === 'unreported') return false;
-    return isScore(row.Avg) && !row.extraData && !row.baseline && !row.referenceOnly && !isOtherTrack(row);
+    return isScore(row.Avg) && !row.baseline && !row.referenceOnly && !isOtherTrack(row);
   }
 
   function updateRadar(cols, rows) {
@@ -1675,7 +1772,7 @@ var RESULTS = {
   }
 
   function buildRows(cols) {
-    var models = D.models;
+    var models = comparison === 'ood_split' ? OOD_MODELS : D.models;
     if (comparison === 'extra_data') {
       models = models.flatMap(function(model) {
         return [model].concat((model.other_training_runs || []).map(function(run) {
@@ -1786,7 +1883,7 @@ var RESULTS = {
       return label + arrow(key);
     };
 
-    var cg = comparison ? '' : '<col style="width:var(--rank-width);">';
+    var cg = '<col style="width:var(--rank-width);">';
     cg += '<col class="model-col">';
     var detailsWidth = 0;
     visibleDetails.forEach(function(c) {
@@ -1798,11 +1895,10 @@ var RESULTS = {
     document.getElementById('lb-cols').innerHTML = cg;
 
     var tableEl = document.getElementById('lb-table');
-    tableEl.classList.toggle('comparison-table', !!comparison);
     var resultWidth = { suite: benchmark === 'plus' ? 6 : 7, char: 6.75, task: 4.75 }[mode];
     tableEl.style.minWidth = 'calc(var(--rank-width) + var(--model-width) + ' + (detailsWidth + 5 + cols.length * resultWidth) + 'rem)';
 
-    var html = comparison ? '<tr>' : '<tr><th class="no-sort rank">Rank</th>';
+    var html = '<tr><th class="no-sort rank">Rank</th>';
     html += '<th class="no-sort model-column">Model</th>';
     visibleDetails.forEach(function(c) {
       html += '<th class="no-sort detail-header" title="' + c.title + '">' + c.label + '</th>';
@@ -1856,6 +1952,7 @@ var RESULTS = {
     var visibleDetails = getDetailColumns();
     var cols = getColumns();
     var rows = buildRows(cols).filter(function(r) {
+      if (comparison === 'ood_split') return !isOtherTrack(r);
       if (comparison) return r.alwaysVisible || r.tags.includes('oracle_subgoal') || (r.extraData && !isOtherTrack(r));
       if (benchmark === 'regular' && r.extraData) return false;
       if (benchmark === 'plus' && activeAdaptation !== 'all' && r.adaptation !== activeAdaptation) return false;
@@ -1884,7 +1981,7 @@ var RESULTS = {
       ? (updatedAt && Number.isFinite(updatedAt.getTime())
           ? '(Data updated on ' + updatedAt.toLocaleDateString('en-US', { timeZone: 'UTC', month: '2-digit', day: '2-digit', year: 'numeric' }) + ')'
           : '')
-      : '(Data updated on 12/14/2026)';
+      : comparison ? '(Data updated on 12/17/2026)' : '(Data updated on 12/14/2026)';
 
     sortRows(rows);
 
@@ -1984,7 +2081,7 @@ var RESULTS = {
         typeLabels += '. Shown for reference in the ' + trackNames[activeTrack] + ' track.';
       }
       var html = '<tr class="' + typeClasses + (rowClass ? ' ' + rowClass : '') + '" title="' + typeLabels + '">';
-      if (!comparison) html += '<td class="rank">' + rankLabel + '</td>';
+      html += '<td class="rank">' + rankLabel + '</td>';
       var toggle = '';
       if (expandable) {
         var action = (expandable.open ? 'Collapse ' : 'View ')
@@ -2049,14 +2146,14 @@ var RESULTS = {
     var empty = benchmark === 'plus' && rows.length === 0;
     document.querySelector('.lb-wrap').hidden = empty;
     var emptyNotice = document.getElementById('empty-results-notice');
-    var noExtraMethods = comparison && !rows.some(function(r) { return r.extraData; });
+    var noExtraMethods = comparison === 'extra_data' && !rows.some(function(r) { return r.extraData; });
     emptyNotice.hidden = !empty && !noExtraMethods;
-    document.getElementById('extra-data-notes').hidden = !comparison || noExtraMethods;
+    document.getElementById('extra-data-notes').hidden = comparison !== 'extra_data' || !rows.some(function(r) { return r.checkpointFootnote === 'extra-data-note'; });
     if (empty) {
       var track = 'the ' + trackNames[activeTrack] + ' track';
       emptyNotice.textContent = 'No results reported for ' + selectedAdaptationLabel() + ' in ' + track + ' yet.';
     } else if (noExtraMethods) {
-      emptyNotice.textContent = 'No Extra Data submissions in the ' + trackNames[extraDataTrack] + ' track yet.';
+      emptyNotice.textContent = 'No Extra Data submissions in the ' + trackNames[activeTrack] + ' track yet.';
     }
 
     document.getElementById('lb-body').innerHTML = mainRows;
@@ -2082,26 +2179,25 @@ var RESULTS = {
         el.setAttribute('aria-expanded', String(el.classList.contains('is-active')));
       });
     });
-    // distinct models: a method reported at several settings or budgets (ASPIRE, RAX) counts once
-    document.getElementById('stat-models').textContent = new Set(D.models.filter(function(m) { return m.model_type !== 'Human'; })
-      .map(function(m) { return m.name; })).size;
-
     document.getElementById('details-toggle').addEventListener('click', function() {
       showDetails = !showDetails;
       render();
     });
 
-    document.getElementById('extra-data-toggle').addEventListener('click', function() {
-      requestedBenchmark = 'regular';
-      comparison = comparison ? '' : 'extra_data';
-      render();
-      syncLeaderboardURL(true);
+    document.querySelectorAll('[data-comparison]').forEach(function(button) {
+      button.addEventListener('click', function() {
+        requestedBenchmark = 'regular';
+        if (comparison === button.dataset.comparison) return;
+        comparison = button.dataset.comparison;
+        activeTrack = 'standard';
+        render();
+        syncLeaderboardURL(true);
+      });
     });
 
     document.querySelectorAll('[name="leaderboard-track"]').forEach(function(input) {
       input.addEventListener('change', function() {
-        if (comparison) extraDataTrack = this.value;
-        else activeTrack = this.value;
+        activeTrack = this.value;
         render();
         syncLeaderboardURL();
       });
@@ -2143,8 +2239,9 @@ var RESULTS = {
     async function restoreLeaderboardFromURL() {
       var params = new URLSearchParams(window.location.search);
       if (!['plus', 'ood'].includes(params.get('benchmark'))) {
-        var nextComparison = params.get('comparison') === 'extra-data' ? 'extra_data' : '';
-        if (nextComparison) extraDataTrack = Object.prototype.hasOwnProperty.call(trackNames, params.get('track')) ? params.get('track') : 'standard';
+        var nextComparison = params.get('comparison') === 'ood-split' ? 'ood_split' : params.get('comparison') === 'extra-data' ? 'extra_data' : '';
+        var track = params.get('track');
+        activeTrack = Object.prototype.hasOwnProperty.call(trackNames, track) ? track : 'standard';
         if (requestedBenchmark !== 'regular' || benchmark !== 'regular') {
           await switchBenchmark('regular', false, nextComparison);
         } else {

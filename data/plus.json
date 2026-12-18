@@ -2790,10 +2790,69 @@
       "released_demonstrations_used": true,
       "adaptation_note": "Hybrid development used released demonstrations and 129 simulator starts, with at most 10 per task.",
       "link": "https://github.com/compass-field/compass2-robomme-plus/tree/clean-r10-v1"
+    },
+    {
+      "name": "GigaEvo-Robotics",
+      "submitter": "GigaEvo-Robotics",
+      "submission_date": "2026-12-16",
+      "link": "https://gigaevo-robotics.com/",
+      "model_type": "Code",
+      "id": "gigaevo-robotics-demos-r0",
+      "type": "Agent-written Python controllers adapted using offline demonstrations",
+      "tags": [
+        "proprietary_model"
+      ],
+      "backbone": "GPT-6.2-Sol",
+      "backbone_note": "Codex used GPT-6.2-Sol for controller development and selection. Evaluation runs frozen Python controllers.",
+      "setting": "FS",
+      "training_rollout_limit": 0,
+      "released_demonstrations_used": true,
+      "total_size": "N/A",
+      "adaptation_note": "50 offline demonstrations and no simulator starts during development on RoboMME-Plus.",
+      "method_note": "Mean of the authors’ run (112/800) and the RoboMME team’s independent run (121/800).",
+      "evaluation": {
+        "note": "Each task score averages two runs of 50 episodes.",
+        "submitter": {
+          "successes": 112,
+          "episodes": 800,
+          "source": "https://github.com/RoboMME/robomme_benchmark/pull/45"
+        },
+        "robomme": {
+          "successes": 121,
+          "episodes": 800,
+          "source": "https://github.com/RoboMME/robomme_benchmark/pull/45#issuecomment-7831192269"
+        }
+      },
+      "api_cost": {
+        "total_usd": 37.4,
+        "development_usd": 37.4,
+        "evaluation_usd": 0,
+        "usage_incomplete": true,
+        "lower_bound": true,
+        "note": "Partial development estimate of $37.40 at list prices for 63 of 65 requests. Complete billing is unavailable. Evaluation used no paid API calls."
+      },
+      "results": {
+        "BinFill": 0.18,
+        "PickXtimes": 0.18,
+        "SwingXtimes": 0.37,
+        "StopCube": 0.12,
+        "VideoUnmask": 0.67,
+        "VideoUnmaskSwap": 0.0,
+        "ButtonUnmask": 0.31,
+        "ButtonUnmaskSwap": 0.0,
+        "PickHighlight": 0.09,
+        "VideoRepick": 0.09,
+        "VideoPlaceButton": 0.0,
+        "VideoPlaceOrder": 0.02,
+        "MoveCube": 0.0,
+        "InsertPeg": 0.0,
+        "PatternLock": 0.1,
+        "RouteStick": 0.2
+      }
     }
   ],
   "evaluation": {
-    "updated_utc": "2026-12-17T18:27:36Z",
+    "updated_utc": "2026-12-18T06:02:19Z",
     "episodes_per_task": 50,
     "version": "v2",
     "source": "https://huggingface.co/datasets/Yinpei/RoboMME-plus-model-rollout",
