@@ -2806,7 +2806,7 @@
         "proprietary_model"
       ],
       "model_type": "Agent+VLA",
-      "backbone": "GPT-6.1-Sol + π0.5",
+      "backbone": "Gemini-4-High + GPT-6.1-Sol + π0.5",
       "backbone_note": "GPT-6.1-Sol builds and updates the task field during evaluation. Gemini 4 High (Hydrogen and Neon) developed the task programs.",
       "setting": "FS",
       "evaluation": {
@@ -2835,6 +2835,65 @@
       "released_demonstrations_used": true,
       "adaptation_note": "Hybrid development used released demonstrations and 129 simulator starts, with at most 10 per task.",
       "link": "https://github.com/compass-field/compass2-robomme-plus/tree/clean-r10-v1"
+    },
+    {
+      "id": "compass2-high-demos-interaction-r10",
+      "name": "COMPASS2-High",
+      "method_note": "Author-reported Hybrid result from PR #47. 524 successes in 800 test episodes.",
+      "submitter": "SJTU & Xiaomi Robotics",
+      "submission_date": "2026-12-16",
+      "type": "Agent-generated task programs steer a frozen π0.5 policy using a 3D task field.",
+      "results": {
+        "BinFill": 0.44,
+        "PickXtimes": 0.66,
+        "SwingXtimes": 0.86,
+        "StopCube": 0.8,
+        "VideoUnmask": 0.76,
+        "VideoUnmaskSwap": 0.74,
+        "ButtonUnmask": 0.88,
+        "ButtonUnmaskSwap": 0.48,
+        "PickHighlight": 0.86,
+        "VideoRepick": 0.74,
+        "VideoPlaceButton": 0.76,
+        "VideoPlaceOrder": 0.8,
+        "MoveCube": 0.06,
+        "InsertPeg": 0.52,
+        "PatternLock": 0.5,
+        "RouteStick": 0.62
+      },
+      "tags": [
+        "proprietary_model"
+      ],
+      "model_type": "Agent+VLA",
+      "backbone": "Gemini-4-Neon + GPT-6.1-Sol + π0.5",
+      "backbone_note": "GPT-6.1-Sol builds and updates the task field during evaluation. Gemini 4 Neon High developed the task programs.",
+      "setting": "FS",
+      "evaluation": {
+        "note": "Author-reported scores for compass2-high-v1, with 50 episodes per task.",
+        "submitter": {
+          "successes": 524,
+          "episodes": 800,
+          "development_starts": 153,
+          "source": "https://github.com/RoboMME/robomme_benchmark/pull/47/files"
+        }
+      },
+      "total_size": "N/A",
+      "size_note": "The frozen π0.5 baseline has about 3.3B parameters. The API model size is undisclosed.",
+      "training_compute": {
+        "status": "not_applicable",
+        "note": "No policy weights were trained on RoboMME-Plus."
+      },
+      "api_cost": {
+        "total_usd": 625,
+        "development_usd": 600,
+        "evaluation_usd": 25,
+        "approximate": true,
+        "note": "The authors estimate $600 for development and $25 for evaluation across all 16 tasks."
+      },
+      "training_rollout_limit": 10,
+      "released_demonstrations_used": true,
+      "adaptation_note": "Hybrid development used 50 released demonstrations and 153 simulator starts, with at most 10 per task.",
+      "link": "https://github.com/compass-field/compass2-robomme-plus/tree/cfa89ef6b68e2b75550a1d9a11361b28dec26073"
     },
     {
       "name": "GigaEvo-Robotics",
@@ -2898,7 +2957,7 @@
     }
   ],
   "evaluation": {
-    "updated_utc": "2026-12-18T20:41:20Z",
+    "updated_utc": "2026-12-21T03:13:36Z",
     "episodes_per_task": 50,
     "version": "v2",
     "source": "https://huggingface.co/datasets/Yinpei/RoboMME-plus-model-rollout",
