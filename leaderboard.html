@@ -84,11 +84,6 @@
   <p id="benchmark-notice" class="benchmark-notice" role="status" hidden></p>
   <div class="section-heading">
     <h2 class="title is-4" id="results-title"><span id="results-emoji" aria-hidden="true">📊</span> <span id="results-name">RoboMME Leaderboard</span></h2>
-    <div class="comparison-switches" role="group" aria-label="RoboMME comparisons">
-      <button type="button" id="standard-data-toggle" data-comparison="" class="method-filter method-standard is-active" aria-pressed="true" aria-controls="lb-table">Standard Data</button>
-      <button type="button" id="extra-data-toggle" aria-pressed="false" data-comparison="extra_data" class="method-filter method-extra_data" aria-controls="lb-table extra-data-notes">Extra Data</button>
-      <button type="button" id="ood-split-toggle" aria-pressed="false" data-comparison="ood_split" class="method-filter method-ood" aria-controls="lb-table ood-split-note">OOD Split</button>
-    </div>
   </div>
   <div class="leaderboard-panel">
     <div class="panel-toolbar">
@@ -124,14 +119,24 @@
         <button type="button" data-ranking="entries" aria-controls="lb-table" aria-pressed="false">All entries</button>
       </div>
     </div>
-    <div id="plus-adaptation-selection" class="adaptation-selection" hidden>
+    <div class="comparison-switches filter-row">
+      <span class="filter-caption" id="category-caption">Category</span>
+      <div class="filter-options" role="group" aria-labelledby="category-caption">
+        <button type="button" id="standard-data-toggle" data-comparison="" class="filter-option method-standard is-active" aria-pressed="true" aria-controls="lb-table radar-chart">Standard</button>
+        <button type="button" id="interaction-toggle" aria-pressed="false" data-comparison="interaction" class="filter-option method-interaction" aria-controls="lb-table radar-chart">Interaction</button>
+        <button type="button" id="extra-data-toggle" aria-pressed="false" data-comparison="extra_data" class="filter-option method-extra_data" aria-controls="lb-table radar-chart extra-data-notes">Extra Data</button>
+        <button type="button" id="ood-split-toggle" aria-pressed="false" data-comparison="ood_split" class="filter-option method-ood" aria-controls="lb-table radar-chart ood-split-note">OOD</button>
+      </div>
+      <p id="category-description" class="setting-description" aria-live="polite"></p>
+    </div>
+    <div id="plus-adaptation-selection" class="adaptation-selection filter-row" hidden>
       <span class="filter-caption" id="adaptation-caption">Setting</span>
-      <div id="adaptation-options" role="group" aria-labelledby="adaptation-caption"></div>
+      <div id="adaptation-options" class="filter-options" role="group" aria-labelledby="adaptation-caption"></div>
       <p id="adaptation-description" class="setting-description" aria-live="polite"></p>
     </div>
     <div id="radar-container" style="display:none;">
       <div class="radar-plot"><canvas id="radar-chart" role="img" aria-label="Success rates of top-ranked models across the selected task groups"></canvas></div>
-      <p class="radar-note">Shows the <b>top 6</b> ranked models and category leaders.<br>Click a model name in the legend to show or hide its line.</p>
+      <p class="radar-note">Shows up to <b>6</b> top-ranked methods per track, plus any ties for sixth.<br>Click a model name in the legend to show or hide its line.</p>
     </div>
     <div class="lb-wrap" tabindex="0" role="region" aria-label="Leaderboard table; scroll horizontally to explore columns">
       <table id="lb-table" aria-label="RoboMME model success rates">
@@ -143,10 +148,11 @@
     <p id="empty-results-notice" class="empty-results" role="status" hidden></p>
     <div class="table-footer"><span><strong id="visible-count">—</strong> methods &amp; references shown</span><span id="episode-summary">16 tasks · 50 test episodes per task</span></div>
     <p id="ood-split-note" class="setting-note" hidden>The <a href="https://github.com/RoboMME/robomme_benchmark/blob/main/doc/ood_split.md" target="_blank" rel="noopener">OOD split</a> tests whether policies can extrapolate beyond the training range to larger counts, longer sequences and new geometric configurations without further training.<br>
-      <strong>(N×)</strong> means N times the standard RoboMME training set (1× = 1,600 demonstrations).</p>
+      <strong>1×</strong> corresponds to 1,600 official training demonstrations.</p>
     <p id="simplememvla-regular-note" class="setting-note checkpoint-note" hidden><sup aria-hidden="true">†</sup> The model is evaluated with the released <a href="https://huggingface.co/yinchenghust/simplememvla_robomme_1600" target="_blank" rel="noopener noreferrer">checkpoint</a> by the RoboMME team. See more details <a href="https://github.com/RoboMME/robomme_benchmark/pull/34" target="_blank" rel="noopener noreferrer" aria-label="More details here about the SimpleMemVLA evaluation in PR #34">here</a>.</p>
     <div id="extra-data-notes" hidden>
-      <p id="extra-data-note" class="setting-note checkpoint-note"><sup aria-hidden="true">†</sup> Following the <a href="#previous-checkpoint">submission guidelines</a>, we re-evaluate these checkpoints using 10 model seeds and report each policy’s mean success rate for a fair comparison. GR-SAC is unranked because its improvement over SimpleMemVLA was not statistically significant. See <a href="https://github.com/RoboMME/robomme_benchmark/pull/35" target="_blank" rel="noopener noreferrer">PR #35</a> for more details.</p>
+      <p id="extra-scale-note" class="setting-note"><strong>1×</strong> corresponds to 1,600 official training demonstrations.</p>
+      <p id="extra-data-note" class="setting-note checkpoint-note"><sup aria-hidden="true">†</sup> Following the <a href="#previous-checkpoint">submission guidelines</a>, we re-evaluate these checkpoints using 10 model seeds and report each policy’s mean success rate for a fair comparison. See <a href="https://github.com/RoboMME/robomme_benchmark/pull/35" target="_blank" rel="noopener noreferrer">PR #35</a> for more details.</p>
     </div>
     <p id="plus-setting-note" class="setting-note" hidden><span id="plus-ranking-note"></span> <span id="plus-data-scale-note" hidden><strong>(N×)</strong> means N times the standard RoboMME training set (1× = 1,600 demos).</span></p>
     <p id="plus-rollout-note" class="setting-note" hidden>Baseline rollouts (FrameSamp+Modul, SimpleMemVLA 2×, PonderPounce, Embodied-Astra, One-Shot Embodied-Astra and 3-tier Astra) are available on <a href="https://huggingface.co/datasets/Yinpei/RoboMME-plus-model-rollout#results" target="_blank" rel="noopener noreferrer">Hugging Face</a>.</p>
@@ -154,7 +160,7 @@
       <details id="model-details-notes" class="compute-note">
         <summary>Metric notes</summary>
         <p data-metric-note="backbone">Size labels in <strong>Backbone</strong> describe the base models. Hover over a cell for the full policy’s parameter count. B means billion and M means million.</p>
-        <p data-metric-note="trainingRollouts" hidden><strong>Training rollouts</strong> counts development attempts across all tasks, excluding test episodes. COMPASS2-High used validation rollouts only. GigaEvo-Robotics used both training and validation rollouts. GR-SAC’s ≥200 is a rounded lower bound. GPS-VLA’s 250 is an exception and counts retained corrections across all seeds, rounded from 251. A dash means no additional rollouts are documented.</p>
+        <p data-metric-note="trainingRollouts" hidden>The <strong>Rollouts</strong> column counts simulator attempts across tasks before testing. COMPASS2-High used validation rollouts. GigaEvo-Robotics used training and validation rollouts. GR-SAC’s ≥200 is a rounded lower bound.</p>
         <p id="regular-api-note" data-metric-note="apiCost" hidden><strong>API cost:</strong> reported API spending in USD for the RoboMME result, excluding local GPU compute. Hover over a value for its scope.</p>
         <div id="plus-api-notes" hidden>
           <p data-metric-note="apiCost"><strong>API cost:</strong> approximate total API spending in USD, excluding local GPU compute. For Embodied-Astra and 3-tier Astra it covers all 800 test episodes; for ASPIRE and RAX it covers development, since their frozen programs make no API calls at test time.</p>
@@ -168,16 +174,19 @@
           <h3>Policy tracks</h3>
           <p><strong>Non-Agentic</strong> policies, such as VLAs, predict actions directly from observations.</p>
           <p><strong>Agentic</strong> policies prompt a foundation model to plan, choose actions or write policy code.</p>
-          <h3>If your model or its base checkpoint uses extra RoboMME training data</h3>
-          <p>The standard ranking uses <a href="https://huggingface.co/datasets/Yinpei/robomme_data_h5" target="_blank" rel="noopener noreferrer"><strong>1,600 official training demonstrations</strong></a> (100 per task). Disclose the source and amount of any additional data. These methods appear on the <a href="leaderboard.html?comparison=extra-data#results-title">Extra Data</a> page, where <strong>Training data</strong> shows the dataset size as a multiple of the official training set (1×).</p>
-          <h3 id="regular-simulator-rollouts">If your model uses simulator rollouts during development</h3>
-          <p>Use only <a href="https://github.com/RoboMME/robomme_benchmark/tree/main/src/robomme/env_metadata/train" target="_blank" rel="noopener noreferrer"><strong>official training environment seeds</strong></a> to collect rollouts for training, tuning, or checkpoint selection. Reserve test seeds for final evaluation. Report rollout attempts per task. Methods that use these rollouts appear on the <a href="leaderboard.html?comparison=extra-data#results-title">Extra Data</a> page, where <strong>Training rollouts</strong> shows the total across tasks.</p>
+          <h3>Leaderboard categories</h3>
+          <p><strong><a href="leaderboard.html#results-title">Standard</a></strong> — Use up to <a href="https://huggingface.co/datasets/Yinpei/robomme_data_h5" target="_blank" rel="noopener noreferrer">1,600 official demonstrations</a> (100 per task), with no simulator rollouts during development.</p>
+          <p><strong><a href="leaderboard.html?comparison=interaction#results-title">Interaction</a></strong> — Use simulator feedback to train, debug, tune or select a policy. Report all rollout attempts per task, including retries.</p>
+          <p><strong><a href="leaderboard.html?comparison=extra-data#results-title">Extra Data</a></strong> — If your policy or base checkpoint uses additional demonstrations, report their source and count. The <strong>Data scale</strong> column shows dataset size relative to the official set (1×).</p>
+          <p><strong><a href="leaderboard.html?comparison=ood-split#results-title">OOD</a></strong> — Test an existing policy without further training on larger counts, longer sequences and changed geometry. The <a href="https://github.com/RoboMME/robomme_benchmark/blob/main/doc/ood_split.md" target="_blank" rel="noopener noreferrer">OOD protocol</a> covers 320 episodes (20 per task).</p>
+          <h3 id="regular-simulator-rollouts">If you use simulator rollouts</h3>
+          <p>Use only <a href="https://github.com/RoboMME/robomme_benchmark/tree/main/src/robomme/env_metadata/train" target="_blank" rel="noopener noreferrer">official training environment seeds</a> for training, tuning and policy selection. Reserve test seeds for final evaluation. If you also use extra demonstrations, disclose both sources of experience.</p>
           <h3 id="previous-checkpoint">If your method builds on an existing RoboMME checkpoint</h3>
           <p>Identify the base checkpoint and explain what your method adds. Before submitting, we strongly recommend evaluating both policies with a sufficient number of matched model seeds and testing whether any gain in success rate is statistically significant (e.g., with a paired t-test).</p>
           <h3>RoboMME Team evaluation</h3>
-          <p class="evaluation-note"><strong>Policy evaluation</strong><br>We’ll rerun your policy on all 800 test episodes (50 per task) to verify your reported mean success rate.</p>
+          <p class="evaluation-note"><strong>Policy evaluation</strong><br>For regular test results, we’ll rerun your policy on all 800 episodes to verify your reported mean success rate.</p>
           <p class="evaluation-note"><strong>Development rerun</strong><br>If you used a coding agent, we’ll rerun it in your development environment on selected tasks or all 16 tasks to verify that it can produce a policy with comparable performance.</p>
-          <p class="evaluation-note"><strong>Base policy comparison</strong><br>If your score is close to the base policy’s, we’ll rerun both policies with <strong>10 matched model seeds</strong> and report their average success rates. The <a href="leaderboard.html?track=standard#results-title">Standard leaderboard</a> requires a statistically significant gain over the base policy.</p>
+          <p class="evaluation-note"><strong>Base policy comparison</strong><br>If your score is close to the base policy’s, we’ll rerun both policies with <strong>10 matched model seeds</strong> and report their average success rates. The <a href="leaderboard.html#results-title">Standard leaderboard</a> requires a statistically significant gain over the base policy.</p>
         </div>
         <div id="plus-submission-guidelines" data-guide-for="plus" hidden>
           <h3>Policy tracks</h3>
@@ -204,7 +213,7 @@
           <p>If either rerun requires a closed API or gated model, provide dedicated keys with enough quota for all runs. Email your PR link to <a href="mailto:robomme2026@gmail.com">robomme2026@gmail.com</a> to arrange private access. Keep keys out of your PR, code and logs.</p>
         </div>
         <h3 id="submit">How to submit</h3>
-        <p data-guide-for="regular">Evaluate your policy on all 800 test episodes (50 per task) with the <a href="https://github.com/RoboMME/robomme_benchmark" target="_blank" rel="noopener noreferrer">RoboMME repository</a>. We recommend multiple runs with different model seeds. Follow the <a href="https://github.com/RoboMME/robomme_benchmark?tab=readme-ov-file#-submit-your-models" target="_blank" rel="noopener noreferrer">submission instructions</a> to open a pull request with your results.</p>
+        <p data-guide-for="regular">Evaluate all 16 tasks on the regular split (50 episodes per task) or OOD split (20 per task) using the <a href="https://github.com/RoboMME/robomme_benchmark" target="_blank" rel="noopener noreferrer">RoboMME repository</a>. We recommend multiple runs with different model seeds. Follow the <a href="https://github.com/RoboMME/robomme_benchmark?tab=readme-ov-file#-submit-your-models" target="_blank" rel="noopener noreferrer">submission instructions</a> to open a pull request with your results.</p>
         <p data-guide-for="plus" hidden>For each setting, report overall and per-task scores in the <a href="https://github.com/RoboMME/robomme_benchmark/blob/main/doc/robomme_plus/submission/model_example_plus.md" target="_blank" rel="noopener noreferrer">submission template</a>, then open a <a href="https://github.com/RoboMME/robomme_benchmark/pulls" target="_blank" rel="noopener noreferrer">pull request</a>.</p>
       </section>
     </div>
@@ -796,6 +805,7 @@ var RESULTS = {
       "name": "PonderPounce",
       "submitter": "MAUM.AI & SNU",
       "training_data_scale": 1,
+      "training_demo_count": 1587,
       "training_data_scale_note": "The authors report 1,587 training episodes for the base (1×) run.",
       "model_type": "VLM+VLA",
       "backbone": "Qwen3.5-9B + π0.5",
@@ -813,6 +823,7 @@ var RESULTS = {
       },
       "other_training_runs": [{
         "training_data_scale": 9,
+        "training_demo_count": 14400,
         "training_data_scale_note": "14,400 newly collected RoboMME training episodes.",
         "tags": ["open_sourced_model", "extra_data"],
         "size_note": "Estimate based on the same 9B Ponder and π0.5 Pounce architecture as the base-data run.",
@@ -890,13 +901,12 @@ var RESULTS = {
         "note": "The released 35k checkpoint required at least 201 attempts: 96 base-policy attempts (6 per task) plus at least 105 online episodes (at least 140,000 transitions, up to 1,344 per episode). The exact total is unreported."
       },
       "training_data_scale": 0,
-      "training_data_scale_note": "Residual training uses simulator rollouts, including successful runs of the frozen base policy as demonstrations.",
+      "training_data_scale_note": "No additional offline demos. Residual training uses simulator rollouts, including successful runs of the frozen base policy.",
       "model_type": "VLA",
       "backbone": "SimpleMemVLA (2×)",
       "backbone_link": "https://huggingface.co/yinchenghust/simplememvla_robomme",
-      "reference_only": true,
       "training_compute": {"status": "not_reported", "note": "Residual training uses eight H200 GPUs (one learner and seven asynchronous collectors) for 35,000 SAC updates on top of a frozen SimpleMemVLA checkpoint. Elapsed training time is not reported, so total training compute is unavailable.", "source": "https://github.com/RoboMME/robomme_benchmark/blob/2fb1bc866e006428d4f6b6a76ddf7838a3a85769/doc/submission/gr-sac.md"},
-      "tags": ["open_sourced_model", "extra_data"],
+      "tags": ["open_sourced_model", "interaction"],
       "total_size": "5.71B",
       "size_source": "https://github.com/RoboMME/robomme_benchmark/blob/2fb1bc866e006428d4f6b6a76ddf7838a3a85769/doc/submission/gr-sac.md",
       "size_note": "5,708,745,910 unique inference parameters: 5,708,513,800 in the frozen SimpleMemVLA base model plus 232,110 in the residual actor. Shared embedding/output weights are counted once; training-only critics are excluded. Rounded to 5.71B.",
@@ -948,7 +958,7 @@ var RESULTS = {
       "submitter": "RoboMME Team",
       "checkpoint_footnote": "extra-data-note",
       "training_data_scale": 2,
-      "training_data_scale_note": "2× inferred from checkpoint statistics. The public dataset lists 1,600 episodes.",
+      "training_data_scale_note": "3,200 episodes inferred from checkpoint statistics. The public dataset lists 1,600 episodes.",
       "model_type": "VLA",
       "backbone": "Qwen3.5-4B",
       "training_compute": {"gpu": "H100", "gpus": 128, "hours": [20, 20], "approximate": false, "note": "RoboMME training: 128 H100 GPUs × 20 wall-clock hours (SimpleMemVLA Appendix A, Table 8).", "source": "https://arxiv.org/html/2609.05533"},
@@ -1043,8 +1053,8 @@ var RESULTS = {
       "submission_url": "https://github.com/RoboMME/robomme_benchmark/pull/43",
       "evaluation_note": "The authors evaluated multiple checkpoints on the test split during development. Test failures also guided the allocation of generated data across tasks.",
       "training_data_scale": 2.2,
-      "training_data_scale_note": "1,600 official demonstrations plus 1,737 solver demonstrations and 251 corrections.",
-      "training_rollouts": {"total": 251, "display_label": "250", "note": "Rounded from 251 retained policy corrections across all seeds. Of these, 23 used official training seeds and 228 used new seeds. Total attempts were not reported."},
+      "training_demo_count": 3588,
+      "training_data_scale_note": "3,588 training episodes: 1,600 official demonstrations, 1,737 scripted solver demonstrations and 251 policy corrections.",
       // PR #43 reports 50 episodes per task for each policy seed (7, 17, 27).
       "tasks": {
         "BinFill": 115/150, "PickXtimes": 150/150, "SwingXtimes": 145/150, "StopCube": 131/150,
@@ -1108,7 +1118,7 @@ var RESULTS = {
       "backbone": "Gemini-4-Neon + π0.5",
       "backbone_note": "Gemini 4 Neon developed the task programs. They steer a frozen π0.5 policy. No paid model calls were made during the 800 test episodes.",
       "tags": [
-        "agentic_system", "extra_data"
+        "agentic_system", "interaction"
       ],
       "total_size": "3.3B",
       "size_note": "Frozen pi05_baseline checkpoint, step 79,999.",
@@ -1151,8 +1161,8 @@ var RESULTS = {
       "link": "https://gigaevo-robotics.com/",
       "model_type": "Code",
       "submission_url": "https://github.com/RoboMME/robomme_benchmark/pull/46",
-      "tags": ["agentic_system", "extra_data"],
-      "api_cost": {"status": "not_reported", "note": "Development cost was not reported. Frozen controllers used no paid API calls at evaluation."},
+      "tags": ["agentic_system", "interaction"],
+      "api_cost": {"total_usd": 50, "approximate": true, "evaluation_usd": 0, "note": "Estimated development cost of $50. Frozen controllers used no paid API calls during evaluation."},
       "backbone": "GPT-6.2-Astra",
       "backbone_note": "The authors used GPT-6.2-Astra through Codex CLI to revise controllers during development. Evaluation runs frozen Python controllers without model calls.",
       "total_size": "N/A",
@@ -1161,6 +1171,7 @@ var RESULTS = {
       "training_rollouts": {
         "total": 2189,
         "lower_bound": true,
+        "display_label": "2,189",
         "note": "At least 1,289 training rollouts and 900 validation rollouts across 16 tasks. The full attempt count is unavailable."
       },
       "method_note": "797/800 on each of three policy seeds (7, 42 and 0). The RoboMME team reproduced 797/800 on seed 7.",
@@ -1269,6 +1280,9 @@ var OOD_MODELS = [
     name: entry.name + (entry.scale ? ' (' + entry.scale + '×)' : ''),
     link: entry.link, tasks: tasks, tags: base.tags,
     submitter: base.submitter, model_type: base.model_type, backbone: base.backbone,
+    development: base.development, training_data_scale: base.training_data_scale,
+    training_demo_count: base.training_demo_count, training_data_scale_note: base.training_data_scale_note,
+    backbone_note: base.backbone_note, size_note: base.size_note,
     total_size: base.total_size, method_note: [entry.attempts + ' trials per task.', entry.note].filter(Boolean).join(' ')
   };
 });
@@ -1402,12 +1416,17 @@ var OOD_MODELS = [
     proprietary_model: { label: 'Proprietary model', description: 'Uses a proprietary model whose weights are not public. The All track compares open-source and proprietary models together.' },
     oracle_subgoal: { label: 'Oracle subgoal', description: 'Uses ground-truth subgoals from the simulator.' },
     oracle_action_planner: { label: 'Oracle execution', description: 'Oracle execution of selected high-level actions. The Human row is always shown as a reference.' },
+    interaction: { label: 'Interaction', description: 'Uses simulator rollouts to develop or select a policy.' },
     extra_data: { label: 'Extra Data', description: 'Methods that use additional RoboMME training data or whose data is under review.' }
   };
   var selectedTags = {
     oracle_action_planner: false,
     oracle_subgoal: true
   };
+  function defaultTrack(split) {
+    return split === 'interaction' ? 'all' : 'standard';
+  }
+
   var activeTrack = 'standard';
   var trackNames = { standard: 'Non-Agentic', agentic: 'Agentic', all: 'All' };
 
@@ -1454,7 +1473,7 @@ var OOD_MODELS = [
       if (comparison) {
         url.searchParams.set('comparison', comparison.replace('_', '-'));
       }
-      if (activeTrack !== 'standard') url.searchParams.set('track', activeTrack);
+      if (activeTrack !== defaultTrack(comparison)) url.searchParams.set('track', activeTrack);
     }
     try {
       if (push) history.pushState(null, '', url);
@@ -1481,7 +1500,7 @@ var OOD_MODELS = [
       options.dataset.settings = signature;
       options.innerHTML = keys.map(function(key) {
         var label = adaptationLabels[key].replace('+', '+<wbr>');
-        return '<button type="button" class="adaptation-option" data-setting="' + key + '" title="' + (adaptationDescriptions[key] || adaptationLabels[key]) + '" aria-controls="lb-table radar-chart" aria-pressed="false">' + label + '</button>';
+        return '<button type="button" class="filter-option" data-setting="' + key + '" title="' + (adaptationDescriptions[key] || adaptationLabels[key]) + '" aria-controls="lb-table radar-chart" aria-pressed="false">' + label + '</button>';
       }).join('');
     }
     options.querySelectorAll('[data-setting]').forEach(function(button) {
@@ -1539,29 +1558,31 @@ var OOD_MODELS = [
   };
   var detailColumns = [
     { key: 'submitter', label: 'Submitter', width: 8.25, title: 'Team or author who submitted this result. A dash means no submitter is recorded.' },
-    { key: 'setting', label: 'Demos', width: 4.5, title: 'Total official demonstrations used across all 16 tasks. Hover for details.' },
+    { key: 'setting', label: 'Setting', width: 5.5, title: 'Adaptation setting and rollout budget per task.' },
     { key: 'type', label: 'Type', width: 5.25, title: 'Architecture of the evaluated system. Hover over a value for its definition.' },
     { key: 'backbone', label: 'Backbone', width: 5.25, title: 'Base models used to develop or run the policy. Hover over a value for total policy parameters.' },
-    { key: 'dataSource', label: 'Training<br>data', width: 5, title: 'Offline demonstrations used for training or development. 1× = 1,600 official RoboMME demonstrations. A dash means none or not applicable. N.A. means the multiplier is unavailable.' },
-    { key: 'trainingRollouts', label: 'Training<br>rollouts', width: 4.5, title: 'Total development rollouts across tasks, including validation when used. Hover for the breakdown.' },
+    { key: 'dataSource', label: 'Training<br>demos', width: 5, title: 'Total offline demonstrations across all tasks for this training stage. Excludes prior checkpoint training.' },
+    { key: 'trainingRollouts', label: 'Rollouts', width: 4.75, title: 'Total development rollouts across tasks, including validation when used. Hover for the breakdown.' },
     { key: 'apiCost', label: 'API<br>Cost', width: 4.5, title: 'Total API cost in USD (test-time, or development for frozen programs). Excludes local GPU compute. Hover over a value for its scope.' }
   ];
 
+  function usesDataScale() {
+    return comparison === 'extra_data' || comparison === 'ood_split';
+  }
+
   function getDetailColumns() {
     return detailColumns.map(function(column) {
-      if (benchmark === 'plus' && column.key === 'setting') {
-        return Object.assign({}, column, { label: 'Setting', width: 5.5, title: 'Adaptation setting and rollout budget per task.' });
+      if (usesDataScale() && column.key === 'dataSource') {
+        return Object.assign({}, column, { label: 'Data<br>scale', title: 'Dataset size relative to 1,600 official demos. Hover for episode counts.' });
       }
       return column;
     }).filter(function(column) {
       if (column.key === 'submitter') return true;
-      if (column.key === 'setting') {
-        if (benchmark === 'plus') return ['interactions', 'both', 'all'].includes(activeAdaptation);
-        return !comparison && activeTrack !== 'standard';
-      }
+      if (column.key === 'setting') return benchmark === 'plus' && ['interactions', 'both', 'all'].includes(activeAdaptation);
       if (!showDetails) return false;
-      if (column.key === 'dataSource' || column.key === 'trainingRollouts') return comparison === 'extra_data';
-      if (column.key === 'apiCost') return comparison !== 'ood_split' && activeTrack !== 'standard';
+      if (column.key === 'dataSource') return benchmark === 'regular';
+      if (column.key === 'trainingRollouts') return comparison === 'interaction';
+      if (column.key === 'apiCost') return activeTrack !== 'standard' && (!comparison || comparison === 'interaction');
       return true;
     });
   }
@@ -1569,6 +1590,7 @@ var OOD_MODELS = [
   function syncViewControls() {
     document.getElementById('view-toggle').setAttribute('aria-pressed', String(viewMode === 'radar'));
     document.querySelector('.table-footer').hidden = benchmark === 'plus' || viewMode !== 'table';
+    document.getElementById('extra-data-notes').hidden = comparison !== 'extra_data' || viewMode !== 'table';
     document.getElementById('simplememvla-regular-note').hidden = benchmark !== 'regular' || !!comparison || activeTrack === 'agentic' || viewMode !== 'table';
     document.getElementById('plus-setting-note').hidden = benchmark !== 'plus' || viewMode !== 'table'
       || (activeAdaptation !== 'all' && document.getElementById('plus-data-scale-note').hidden);
@@ -1601,14 +1623,18 @@ var OOD_MODELS = [
       button.classList.toggle('is-active', active);
       button.setAttribute('aria-pressed', String(active));
     });
+    document.getElementById('category-description').textContent = {
+      '': 'Up to 1,600 official demonstrations with no simulator rollouts during development.',
+      interaction: 'Simulator rollouts used to train, tune or select a policy.',
+      extra_data: 'Additional demonstrations used by the policy or its base checkpoint.',
+      ood_split: 'Existing policies tested on larger counts, longer sequences and new layouts without further training.'
+    }[comparison];
     document.getElementById('stat-episodes').textContent = ood ? '320' : '800';
     document.getElementById('episode-summary').textContent = '16 tasks · ' + (ood ? 20 : 50) + ' test episodes per task';
     document.getElementById('stat-models-label').textContent = ood ? 'Entries' : 'Models Evaluated';
     document.getElementById('stat-models').textContent = new Set((ood ? OOD_MODELS : D.models)
       .filter(function(m) { return m.model_type !== 'Human'; }).map(function(m) { return m.name; })).size;
     document.getElementById('ood-split-note').hidden = !ood;
-    document.querySelector('.submission-guidelines').hidden = ood;
-    document.getElementById('view-toggle').hidden = !!comparison;
     document.querySelectorAll('#method-legend button').forEach(function(button) {
       var pressed = !!selectedTags[button.dataset.tag];
       button.classList.toggle('is-active', pressed);
@@ -1620,7 +1646,9 @@ var OOD_MODELS = [
     });
     var prefix = benchmark === 'plus' ? 'RoboMME-Plus · ' + selectedAdaptationLabel() + ' · ' : '';
     var benchmarkName = benchmark === 'plus' ? 'RoboMME-Plus' : 'RoboMME';
-    var heading = ood ? 'OOD Split Leaderboard' : comparison ? 'Leaderboard w/ Extra Data' : 'Leaderboard';
+    var heading = ood ? 'OOD Generalization Leaderboard'
+      : comparison === 'interaction' ? 'Interaction Leaderboard'
+      : comparison === 'extra_data' ? 'Leaderboard w/ Extra Data' : 'Leaderboard';
     var pageTitle = benchmarkName + ' ' + heading;
     document.getElementById('leaderboard-name').textContent = benchmarkName;
     document.getElementById('leaderboard-heading').textContent = heading;
@@ -1646,16 +1674,27 @@ var OOD_MODELS = [
   }
 
   function round10(v) { return v >= 10 ? Math.round(v / 10) * 10 : Math.round(v); }  // RoboMME-Plus costs: nearest $10
-  function demoCell(model) {
+  function formatApiCost(usd, lowerBound) {
+    var amount = benchmark === 'plus' ? (lowerBound ? Math.floor(usd) : round10(usd)) : usd;
+    return usd > 1000 ? '$' + (amount / 1000).toLocaleString('en-US') + 'k' : '$' + amount.toLocaleString('en-US');
+  }
+
+  function trainingDataCell(model) {
     var dev = model.development;
-    if (!dev && !comparison && activeTrack === 'all') {
-      dev = { totalDemos: 1600, note: 'Standard training set of 100 demos per task across 16 tasks.' };
+    var scale = model.training_data_scale;
+    var count = model.training_demo_count;
+    if (count == null && dev) count = dev.totalDemos;
+    if (count == null && scale != null) count = Math.round(scale * 1600);
+    if (count == null && (!comparison || comparison === 'ood_split')) count = 1600;
+    var label = count == null ? 'N/R' : count.toLocaleString('en-US');
+    var title = model.training_data_scale_note || (dev && dev.note)
+      || (count == null ? 'Demo count not reported.' : label + ' offline demonstrations across 16 tasks.');
+    if (usesDataScale()) {
+      if (scale == null && count != null) scale = count / 1600;
+      if (count === 0 && comparison === 'ood_split') title = '0 offline demonstrations. ' + title;
+      label = model.model_type === 'Human' ? '—' : scale == null ? 'N/R' : scale + '×';
     }
-    if (!dev || dev.totalDemos == null) return { label: 'N/R', title: 'Demo count not reported.' };
-    return {
-      label: dev.totalDemos.toLocaleString('en-US'),
-      title: dev.note
-    };
+    return { label: label, title: title };
   }
 
   function settingCell(row) {
@@ -1736,6 +1775,7 @@ var OOD_MODELS = [
 
     var topModels = ranked.filter(function(r) {
       if (rankMap.get(r) < 6) return true;
+      if (benchmark !== 'plus') return false;
       for (var i = 0; i < cols.length; i++) {
         if (isBestScore(r[cols[i].key], bestInCol[cols[i].key])) return true;
       }
@@ -1752,7 +1792,7 @@ var OOD_MODELS = [
         ? ' · ' + adaptationLabels[m.adaptation] + (m.rolloutLimit ? ' · ' + rolloutText(m.rolloutLimit) : '')
         : '';
       return {
-        label: prefix + m.displayName + setting,
+        label: prefix + (comparison === 'ood_split' ? m.name : m.displayName) + setting,
         settingLabel: benchmark === 'plus' && activeAdaptation !== 'all' ? adaptationLabels[m.adaptation] + (m.rolloutLimit ? ' · ' + rolloutText(m.rolloutLimit) : '') : null,
         data: cols.map(function(c) { return +pct(m[c.key]); }),
         fill: true,
@@ -1959,19 +1999,14 @@ var OOD_MODELS = [
       row.authorResult = m.author_result;
       row.rolloutLimit = m.training_rollout_limit;
       var apiCost = m.api_cost;
-      var dataScale = m.training_data_scale;
-      if (dataScale == null && benchmark === 'regular' && !row.extraData && !row.baseline && !isAgenticRow(row)) dataScale = 1;
       row.details = {
         submitter: { label: m.submitter || '—', title: m.submitter_note || m.submitter || 'No submitter recorded.' },
         trainingRollouts: rollouts ? {
           label: rollouts.display_label || (Number.isInteger(rollouts.total) ? (rollouts.lower_bound ? '≥' : '') + rollouts.total.toLocaleString('en-US') : 'N/R'),
           title: rollouts.note || 'Total new rollout attempts on training seeds across all tasks.'
         } : { label: '—', title: 'No additional development rollouts documented.' },
-        dataSource: {
-          label: dataScale === 0 ? '—' : dataScale != null ? dataScale + '×' : (row.extraData ? 'N.A.' : '—'),
-          title: m.training_data_scale_note || (dataScale != null ? dataScale + '× the official RoboMME training set (1,600 demonstrations).' : 'Training-data multiplier unavailable.')
-        },
-        setting: benchmark === 'regular' ? demoCell(m) : {
+        dataSource: benchmark === 'regular' ? trainingDataCell(m) : null,
+        setting: benchmark === 'regular' ? null : {
           label: settingCell(row),
           title: adaptationLabels[row.adaptation] + (row.adaptation === 'unreported' ? '; unranked until resource use is reported.' : (row.rolloutLimit ? '; ' + rolloutText(row.rolloutLimit) + ' per task on training seeds.' : '; no simulator rollouts.'))
         },
@@ -1982,9 +2017,9 @@ var OOD_MODELS = [
           title: ['Total policy parameters: ' + (m.total_size || 'N/R') + '.', m.backbone_note, m.size_note].filter(Boolean).join(' ')
         },
         apiCost: apiCost && typeof apiCost.display_usd === 'number'
-          ? { label: '$' + (benchmark === 'plus' ? round10(apiCost.display_usd) : apiCost.display_usd).toLocaleString('en-US'), title: apiCost.display_note || apiCost.note }
+          ? { label: formatApiCost(apiCost.display_usd), title: apiCost.display_note || apiCost.note }
           : apiCost && typeof apiCost.total_usd === 'number'
-          ? { label: (apiCost.lower_bound ? '≥' : apiCost.approximate ? '≈' : '') + '$' + (benchmark === 'plus' ? (apiCost.lower_bound ? Math.floor(apiCost.total_usd) : round10(apiCost.total_usd)) : apiCost.total_usd).toLocaleString('en-US'), title: apiCost.note }
+          ? { label: (apiCost.lower_bound ? '≥' : apiCost.approximate ? '≈' : '') + formatApiCost(apiCost.total_usd, apiCost.lower_bound), title: apiCost.note }
           : { label: isAgenticRow(row) ? 'N/R' : 'N/A', title: apiCost ? apiCost.note : 'Inference API spending is not applicable to this local model or reference.' }
       };
       row.Avg = avgTasks(m, allTasks);
@@ -2101,8 +2136,8 @@ var OOD_MODELS = [
     var cols = getColumns();
     var rows = buildRows(cols).filter(function(r) {
       if (comparison === 'ood_split') return !isOtherTrack(r);
-      if (comparison) return r.alwaysVisible || r.tags.includes('oracle_subgoal') || (r.extraData && !isOtherTrack(r));
-      if (benchmark === 'regular' && r.extraData) return false;
+      if (comparison) return r.alwaysVisible || r.tags.includes('oracle_subgoal') || (r.tags.includes(comparison) && !isOtherTrack(r));
+      if (benchmark === 'regular' && (r.extraData || r.tags.includes('interaction'))) return false;
       if (benchmark === 'plus' && activeAdaptation !== 'all' && r.adaptation !== activeAdaptation) return false;
       if (r.alwaysVisible) return true;
       if (r.baseline) return benchmark === 'regular' || r.tags.some(function(key) { return selectedTags[key]; });
@@ -2129,7 +2164,7 @@ var OOD_MODELS = [
       ? (updatedAt && Number.isFinite(updatedAt.getTime())
           ? '(Data updated on ' + updatedAt.toLocaleDateString('en-US', { timeZone: 'UTC', month: '2-digit', day: '2-digit', year: 'numeric' }) + ')'
           : '')
-      : comparison === 'ood_split' ? '(Data updated on 12/17/2026)' : '(Data updated on 12/20/2026)';
+      : comparison === 'ood_split' ? '(Data updated on 12/17/2026)' : '(Data updated on 12/21/2026)';
 
     sortRows(rows);
 
@@ -2243,7 +2278,7 @@ var OOD_MODELS = [
       html += '<td class="model-column">' + nameHtml(r, toggle) + '</td>';
       visibleDetails.forEach(function(c) {
         var value = r.details[c.key];
-        var label = benchmark === 'plus' ? value.label : value.label.replace(/≈/g, '');
+        var label = benchmark === 'plus' ? value.label : value.label.replace(/≈/g, comparison === 'interaction' && c.key === 'apiCost' ? '~' : '');
         var content = value.badgeClass ? '<span class="model-type-badge ' + value.badgeClass + '">' + label.replace(/ \+ /g, '<br>+ ') + '</span>' : label;
         if (c.key === 'submitter') {
           if (label === 'AXXX & MIRAI & MISIS & LMSU') content = 'AXXX &amp; MIRAI<br>MISIS &amp; LMSU';
@@ -2299,7 +2334,8 @@ var OOD_MODELS = [
     var emptyNotice = document.getElementById('empty-results-notice');
     var noExtraMethods = comparison === 'extra_data' && !rows.some(function(r) { return r.extraData; });
     emptyNotice.hidden = !empty && !noExtraMethods;
-    document.getElementById('extra-data-notes').hidden = comparison !== 'extra_data' || !rows.some(function(r) { return r.checkpointFootnote === 'extra-data-note'; });
+    document.getElementById('extra-scale-note').hidden = !showDetails;
+    document.getElementById('extra-data-note').hidden = !rows.some(function(r) { return r.checkpointFootnote === 'extra-data-note'; });
     if (empty) {
       var track = 'the ' + trackNames[activeTrack] + ' track';
       emptyNotice.textContent = 'No results reported for ' + selectedAdaptationLabel() + ' in ' + track + ' yet.';
@@ -2309,7 +2345,7 @@ var OOD_MODELS = [
 
     document.getElementById('lb-body').innerHTML = mainRows;
     updateStickyHeader();
-    if (!comparison) updateRadar(cols, radarRows);
+    updateRadar(cols, radarRows);
   }
 
   document.addEventListener('DOMContentLoaded', async function() {
@@ -2340,7 +2376,7 @@ var OOD_MODELS = [
         requestedBenchmark = 'regular';
         if (comparison === button.dataset.comparison) return;
         comparison = button.dataset.comparison;
-        activeTrack = 'standard';
+        activeTrack = defaultTrack(comparison);
         render();
         syncLeaderboardURL(true);
       });
@@ -2390,9 +2426,10 @@ var OOD_MODELS = [
     async function restoreLeaderboardFromURL() {
       var params = new URLSearchParams(window.location.search);
       if (!['plus', 'ood'].includes(params.get('benchmark'))) {
-        var nextComparison = params.get('comparison') === 'ood-split' ? 'ood_split' : params.get('comparison') === 'extra-data' ? 'extra_data' : '';
+        var requested = (params.get('comparison') || '').replace('-', '_');
+        var nextComparison = ['ood_split', 'extra_data', 'interaction'].includes(requested) ? requested : '';
         var track = params.get('track');
-        activeTrack = Object.prototype.hasOwnProperty.call(trackNames, track) ? track : 'standard';
+        activeTrack = Object.prototype.hasOwnProperty.call(trackNames, track) ? track : defaultTrack(nextComparison);
         if (requestedBenchmark !== 'regular' || benchmark !== 'regular') {
           await switchBenchmark('regular', false, nextComparison);
         } else {
@@ -2412,13 +2449,6 @@ var OOD_MODELS = [
     }
     window.addEventListener('popstate', restoreLeaderboardFromURL);
     await restoreLeaderboardFromURL();
-
-    // If linked with #radar-view, group by task characteristics and switch to radar view
-    if (window.location.hash === '#radar-view') {
-      mode = 'char';
-      render();
-      if (!document.getElementById('view-toggle').disabled) setViewMode('radar');
-    }
 
     // If linked with #each-task, group by each task
     if (window.location.hash === '#each-task') {
