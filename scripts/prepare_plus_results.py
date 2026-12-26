@@ -1,4 +1,4 @@
-"""Refresh RoboMME-Plus scores from complete published evaluations, excluding RoboMME-Plus-finetuned FrameSamp."""
+"""Refresh the six published RoboMME-Plus baselines without replacing other submissions."""
 
 import argparse
 from collections import Counter
@@ -30,14 +30,17 @@ def read_scores(folder, tasks):
                 or type(episode) is not int or not 0 <= episode < 50
                 or identity in episodes or path.parent.name != f"{task}_ep{episode}"):
             raise ValueError(f"Invalid or duplicate episode: {path}")
-        if (row["status"] not in {"success", "fail", "timeout"}
+        if (row["status"] not in {"success", "fail", "timeout", "error"}
                 or row["success"] is not (row["status"] == "success")
-                or not row.get("artifacts_complete")):
+                or (row["status"] != "error" and not row.get("artifacts_complete"))):
             raise ValueError(f"Incomplete or inconsistent outcome: {path}")
         episodes.add(identity)
         counts[row["status"]] += 1
         per_task[task][row["status"]] += 1
         latest = max(latest, row["finished_utc"])
+        # Reset errors count against success even if no policy step was executed.
+        if row["status"] == "error" and not row.get("metrics"):
+            continue
         metrics = row["metrics"]
         measured.update(wall_seconds=row["elapsed_seconds"], steps=row["steps"],
                         model_seconds=metrics["latency"]["model"]["total_seconds"],
@@ -50,9 +53,9 @@ def read_scores(folder, tasks):
     summary = json.loads(raw)
     if (summary["method"] != folder.name or not summary["complete"]
             or summary["completed"] != 800 or summary["requested"] != 800
-            or summary["pending"] != 0 or summary["counts"].get("error", 0)
+            or summary["pending"] != 0
             or any(summary["counts"].get(key, 0) != counts[key]
-                   for key in ("success", "fail", "timeout"))
+                   for key in ("success", "fail", "timeout", "error"))
             or abs(summary["success_rate"] - counts["success"] / 800) > 1e-12):
         raise ValueError(f"Published summary disagrees with episode outcomes: {folder}")
     scores = {task: per_task[task]["success"] / 50 for task in tasks}
@@ -128,7 +131,7 @@ def main():
     if len(set(tasks)) != 16:
         raise ValueError("Expected all 16 benchmark tasks")
     templates = {method["id"]: method for method in data["methods"]}
-    methods = []
+    refreshed = {}
     for name in METHODS:
         template = "embodied-astra" if name == "embodied-astra-fs" else name
         method = deepcopy(templates.get(name, templates[template]))
@@ -149,10 +152,11 @@ def main():
             for key in ("display_usd", "display_note"):
                 if key in previous_api_cost:
                     method.setdefault("api_cost", {"approximate": True})[key] = previous_api_cost[key]
-        methods.append(method)
+        refreshed[name] = method
         print(f"{method['name']} ({method['setting']}): "
               f"{method['evaluation']['counts'].get('success', 0)}/800", flush=True)
-    data["methods"] = methods
+    templates.update(refreshed)
+    data["methods"] = list(templates.values())
     data["evaluation"] = dict(updated_utc=datetime.now(timezone.utc).isoformat(),
                               episodes_per_task=50, note=args.note)
     if path.read_bytes() != original:

@@ -59,17 +59,12 @@ and the [Hugging Face collection](https://huggingface.co/collections/Yinpei/robo
   Each sample's `subgoals` URL points to a local, versioned `.subgoals.json` file
   alongside its MP4. It stores the video frame rate/count and `[frame, text]`
   changes, including the demonstration/execution boundary. Captions load on demand.
-- **Leaderboard tracks:** Standard ranks open-source methods; Agentic ranks methods
-  that use proprietary frontier models. Standard also shows Agentic methods as
-  muted, unranked references; Agentic hides Standard methods. The All track
-  compares both tracks. The Human reference is always shown on the regular
-  leaderboard, with other oracle references controlled separately. Rankings,
-  best-score highlights, and radar plots follow the selected track. RoboMME-Plus
-  keeps its ZS/FS setting within each track. Details show model type and parameter
-  counts for Standard, API cost for Agentic, and both for All.
-  The final **All** adaptation filter shows every setting and rollout budget,
-  with one overall ranking, best-score comparison, and radar selection within
-  the selected track. Interaction-only and Hybrid group rollout budgets under
+- **Leaderboard tracks:** Non-Agentic and Agentic methods are ranked separately.
+  Regular RoboMME defaults to Agentic for Interaction and Non-Agentic for
+  Standard, Extra Data and OOD. RoboMME-Plus defaults to Non-Agentic on first
+  load and when selecting Demo-only. Interaction-only and Hybrid default to
+  Agentic. Explicit track links override these defaults. Human and oracle
+  references do not receive ranks. Interaction-only and Hybrid group rollout budgets under
   each method. Expand the variants or select **All entries** to compare budgets.
 - **Submission history:** Keep the original submission date in `submission_date`.
   Add dated revisions to the same method’s `updates` array with `date`, `results`,
@@ -83,10 +78,10 @@ and the [Hugging Face collection](https://huggingface.co/collections/Yinpei/robo
   all their tasks have scores; only complete methods receive an overall rank.
   Set each RoboMME-Plus method's `released_demonstrations_used` to `true` or `false`
   and `training_rollout_limit` to `0`, `1`, `3`, `5`, or `10`. These determine the
-  setting and budget shown in the Setting column for **Interaction-only**, **Hybrid** and **All**;
+  setting and budget shown in the Setting column for **Interaction-only** and **Hybrid**;
   missing resource metadata displays N/R. Full names appear in selector labels
   and tooltips. Use separate entries with unique IDs for different settings or
-  budgets. Radar labels in All also include the setting abbreviation.
+  budgets. Mark oracle diagnostics with the `oracle_subgoal` tag and `protocol_legal: false` to display them as unranked references in their setting.
   `scripts/prepare_plus_results.py --results-dir /path/to/plus_eval_1019 --note
   "Description of these completed evaluations"` imports the six published runs,
   checking all 800 episode outcomes and their per-task summaries for each method.
@@ -99,7 +94,9 @@ and the [Hugging Face collection](https://huggingface.co/collections/Yinpei/robo
   to retain those approximate totals when refreshing outcomes; stale runtime and
   token-usage estimates are still removed. Without a display total,
   costs with unpriced requests are marked as lower bounds; local models show N/A.
-  RoboMME-Plus-finetuned FrameSamp variants are excluded. The snapshot note is retained
+  The refresh preserves all other rows, including Demo-only policies. Recorded
+  errors count toward the 800 episodes and must match the summary. Missing
+  episodes still invalidate the import. The snapshot note is retained
   in the JSON for provenance and is not displayed on the leaderboard.
 - **Samples:** each task shows one video at a time in the two-column card layout.
   Tasks open on their Easy example by default; MoveCube opens on its first method.

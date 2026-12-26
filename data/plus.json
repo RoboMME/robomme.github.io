@@ -2954,10 +2954,559 @@
         "PatternLock": 0.1,
         "RouteStick": 0.2
       }
+    },
+    {
+      "id": "framesamp-modul-plus",
+      "name": "FrameSamp+Modul",
+      "submitter": "RoboMME Team",
+      "method_note": "RoboMME Team evaluation with 17/800 successes. All 5 errors count as unsuccessful episodes, including five MoveCube replay errors.",
+      "results": {
+        "BinFill": 0.0,
+        "PickXtimes": 0.04,
+        "SwingXtimes": 0.02,
+        "StopCube": 0.0,
+        "VideoUnmask": 0.0,
+        "ButtonUnmask": 0.0,
+        "VideoUnmaskSwap": 0.0,
+        "ButtonUnmaskSwap": 0.0,
+        "PickHighlight": 0.0,
+        "VideoRepick": 0.0,
+        "VideoPlaceButton": 0.12,
+        "VideoPlaceOrder": 0.16,
+        "MoveCube": 0.0,
+        "InsertPeg": 0.0,
+        "PatternLock": 0.0,
+        "RouteStick": 0.0
+      },
+      "tags": [
+        "open_sourced_model"
+      ],
+      "model_type": "VLA",
+      "backbone": "π0.5",
+      "setting": "FS",
+      "protocol_legal": true,
+      "evaluation": {
+        "completed": 800,
+        "counts": {
+          "success": 17,
+          "fail": 558,
+          "timeout": 220,
+          "error": 5
+        },
+        "audit_run": "framesamp/eval/final800_full_1200/step1199"
+      },
+      "total_size": "3.44B",
+      "size_note": "3,441,899,024 parameters counted from the released checkpoint.",
+      "training_rollout_limit": 0,
+      "released_demonstrations_used": true,
+      "training_compute": {
+        "gpu": "A100-SXM4-80GB",
+        "gpus": 8,
+        "hours": 2.9,
+        "steps": 1200,
+        "note": "Plus adaptation only. Wall time measured from checkpoint timestamps."
+      },
+      "link": "https://arxiv.org/abs/2603.04639"
+    },
+    {
+      "id": "simplememvla-plus",
+      "name": "SimpleMemVLA (2×)",
+      "submitter": "RoboMME Team",
+      "method_note": "RoboMME Team evaluation with 12/800 successes. All 5 errors count as unsuccessful episodes, including five MoveCube replay errors.",
+      "results": {
+        "BinFill": 0.02,
+        "PickXtimes": 0.0,
+        "SwingXtimes": 0.02,
+        "StopCube": 0.02,
+        "VideoUnmask": 0.0,
+        "ButtonUnmask": 0.02,
+        "VideoUnmaskSwap": 0.0,
+        "ButtonUnmaskSwap": 0.0,
+        "PickHighlight": 0.0,
+        "VideoRepick": 0.0,
+        "VideoPlaceButton": 0.12,
+        "VideoPlaceOrder": 0.04,
+        "MoveCube": 0.0,
+        "InsertPeg": 0.0,
+        "PatternLock": 0.0,
+        "RouteStick": 0.0
+      },
+      "tags": [
+        "open_sourced_model"
+      ],
+      "model_type": "VLA",
+      "backbone": "Qwen3.5-4B",
+      "setting": "FS",
+      "protocol_legal": true,
+      "evaluation": {
+        "completed": 800,
+        "counts": {
+          "success": 12,
+          "fail": 606,
+          "timeout": 177,
+          "error": 5
+        },
+        "audit_run": "simplememvla/eval/final800_full_simple_1200/step1200"
+      },
+      "total_size": "5.71B",
+      "size_note": "5,708,513,800 parameters including the action head, with tied embeddings counted once.",
+      "training_rollout_limit": 0,
+      "released_demonstrations_used": true,
+      "training_compute": {
+        "gpu": "A100-SXM4-80GB",
+        "gpus": 8,
+        "hours": 71,
+        "steps": 1200,
+        "note": "Plus adaptation only. Wall time measured from checkpoint timestamps."
+      },
+      "link": "https://arxiv.org/abs/2609.05533"
+    },
+    {
+      "id": "ponderpounce-plus",
+      "name": "PonderPounce",
+      "submitter": "RoboMME Team",
+      "method_note": "RoboMME Team evaluation with 7/800 successes. All 5 errors count as unsuccessful episodes, including five MoveCube replay errors.",
+      "results": {
+        "BinFill": 0.0,
+        "PickXtimes": 0.0,
+        "SwingXtimes": 0.0,
+        "StopCube": 0.0,
+        "VideoUnmask": 0.0,
+        "ButtonUnmask": 0.0,
+        "VideoUnmaskSwap": 0.0,
+        "ButtonUnmaskSwap": 0.0,
+        "PickHighlight": 0.0,
+        "VideoRepick": 0.02,
+        "VideoPlaceButton": 0.06,
+        "VideoPlaceOrder": 0.06,
+        "MoveCube": 0.0,
+        "InsertPeg": 0.0,
+        "PatternLock": 0.0,
+        "RouteStick": 0.0
+      },
+      "tags": [
+        "open_sourced_model"
+      ],
+      "model_type": "VLM+VLA",
+      "backbone": "Qwen3.5-9B + π0.5",
+      "setting": "FS",
+      "protocol_legal": true,
+      "evaluation": {
+        "completed": 800,
+        "counts": {
+          "success": 7,
+          "fail": 518,
+          "timeout": 270,
+          "error": 5
+        },
+        "audit_run": "ponderpounce/eval/plus_pounce_paper"
+      },
+      "total_size": "13.04B",
+      "size_note": "13,039,166,464 parameters counted from checkpoint tensors.",
+      "training_rollout_limit": 0,
+      "released_demonstrations_used": true,
+      "training_compute": {
+        "gpu": "A100-SXM4-80GB",
+        "gpus": 8,
+        "hours": 2,
+        "steps": 4320,
+        "note": "Plus adaptation only. Wall time measured from checkpoint timestamps."
+      },
+      "link": "https://worv-ai.github.io/ponderpounce/"
+    },
+    {
+      "id": "symbolic-grounded-subgoal",
+      "name": "GroundSG+QwenVL",
+      "submitter": "RoboMME Team",
+      "method_note": "RoboMME Team evaluation with 24/800 successes. All 5 errors count as unsuccessful episodes, including five MoveCube replay errors.",
+      "results": {
+        "BinFill": 0.04,
+        "PickXtimes": 0.12,
+        "SwingXtimes": 0.0,
+        "StopCube": 0.0,
+        "VideoUnmask": 0.0,
+        "ButtonUnmask": 0.0,
+        "VideoUnmaskSwap": 0.0,
+        "ButtonUnmaskSwap": 0.0,
+        "PickHighlight": 0.0,
+        "VideoRepick": 0.02,
+        "VideoPlaceButton": 0.1,
+        "VideoPlaceOrder": 0.2,
+        "MoveCube": 0.0,
+        "InsertPeg": 0.0,
+        "PatternLock": 0.0,
+        "RouteStick": 0.0
+      },
+      "tags": [
+        "open_sourced_model"
+      ],
+      "model_type": "VLM+VLA",
+      "backbone": "Qwen3-VL-4B + π0.5",
+      "setting": "ZS",
+      "protocol_legal": true,
+      "evaluation": {
+        "completed": 800,
+        "counts": {
+          "success": 24,
+          "fail": 588,
+          "timeout": 183,
+          "error": 5
+        },
+        "audit_run": "framesamp/eval/groundsg_qwenvl_zeroshot"
+      },
+      "total_size": "7.79B",
+      "size_note": "7,791,249,680 base parameters (3,353,433,872 policy and 4,437,815,808 predictor).",
+      "training_rollout_limit": 0,
+      "released_demonstrations_used": false
+    },
+    {
+      "id": "symbolic-grounded-subgoal-plus",
+      "name": "GroundSG+QwenVL",
+      "submitter": "RoboMME Team",
+      "method_note": "RoboMME Team evaluation with 12/800 successes. All 5 errors count as unsuccessful episodes, including five MoveCube replay errors.",
+      "results": {
+        "BinFill": 0.0,
+        "PickXtimes": 0.0,
+        "SwingXtimes": 0.0,
+        "StopCube": 0.02,
+        "VideoUnmask": 0.0,
+        "ButtonUnmask": 0.0,
+        "VideoUnmaskSwap": 0.0,
+        "ButtonUnmaskSwap": 0.0,
+        "PickHighlight": 0.0,
+        "VideoRepick": 0.02,
+        "VideoPlaceButton": 0.12,
+        "VideoPlaceOrder": 0.08,
+        "MoveCube": 0.0,
+        "InsertPeg": 0.0,
+        "PatternLock": 0.0,
+        "RouteStick": 0.0
+      },
+      "tags": [
+        "open_sourced_model"
+      ],
+      "model_type": "VLM+VLA",
+      "backbone": "Qwen3-VL-4B + π0.5",
+      "setting": "FS",
+      "protocol_legal": true,
+      "evaluation": {
+        "completed": 800,
+        "counts": {
+          "success": 12,
+          "fail": 556,
+          "timeout": 227,
+          "error": 5
+        },
+        "audit_run": "framesamp/eval/groundsg_qwenvl_demoonly"
+      },
+      "total_size": "7.79B",
+      "size_note": "7,791,249,680 base parameters (3,353,433,872 policy and 4,437,815,808 predictor). The predictor also has a 33,030,144-parameter LoRA adapter (7,824,279,824 including the adapter).",
+      "training_rollout_limit": 0,
+      "released_demonstrations_used": true,
+      "training_compute": {
+        "gpu": "A100-SXM4-80GB",
+        "gpus": 8,
+        "hours": 0.75,
+        "steps": 1200,
+        "note": "Plus adaptation only. Wall time measured from checkpoint timestamps.",
+        "predictor_lora_steps": 297
+      }
+    },
+    {
+      "id": "symbolic-simple-subgoal",
+      "name": "SimpleSG+QwenVL",
+      "submitter": "RoboMME Team",
+      "method_note": "RoboMME Team evaluation with 21/800 successes. All 5 errors count as unsuccessful episodes, including five MoveCube replay errors.",
+      "results": {
+        "BinFill": 0.1,
+        "PickXtimes": 0.08,
+        "SwingXtimes": 0.0,
+        "StopCube": 0.0,
+        "VideoUnmask": 0.0,
+        "ButtonUnmask": 0.0,
+        "VideoUnmaskSwap": 0.0,
+        "ButtonUnmaskSwap": 0.0,
+        "PickHighlight": 0.0,
+        "VideoRepick": 0.0,
+        "VideoPlaceButton": 0.14,
+        "VideoPlaceOrder": 0.1,
+        "MoveCube": 0.0,
+        "InsertPeg": 0.0,
+        "PatternLock": 0.0,
+        "RouteStick": 0.0
+      },
+      "tags": [
+        "open_sourced_model"
+      ],
+      "model_type": "VLM+VLA",
+      "backbone": "Qwen3-VL-4B + π0.5",
+      "setting": "ZS",
+      "protocol_legal": true,
+      "evaluation": {
+        "completed": 800,
+        "counts": {
+          "success": 21,
+          "fail": 621,
+          "timeout": 153,
+          "error": 5
+        },
+        "audit_run": "framesamp/eval/simplesg_qwenvl_zeroshot"
+      },
+      "total_size": "7.79B",
+      "size_note": "7,791,249,680 base parameters (3,353,433,872 policy and 4,437,815,808 predictor).",
+      "training_rollout_limit": 0,
+      "released_demonstrations_used": false
+    },
+    {
+      "id": "symbolic-simple-subgoal-plus",
+      "name": "SimpleSG+QwenVL",
+      "submitter": "RoboMME Team",
+      "method_note": "RoboMME Team evaluation with 11/800 successes. All 5 errors count as unsuccessful episodes, including five MoveCube replay errors.",
+      "results": {
+        "BinFill": 0.0,
+        "PickXtimes": 0.0,
+        "SwingXtimes": 0.0,
+        "StopCube": 0.0,
+        "VideoUnmask": 0.0,
+        "ButtonUnmask": 0.0,
+        "VideoUnmaskSwap": 0.0,
+        "ButtonUnmaskSwap": 0.0,
+        "PickHighlight": 0.0,
+        "VideoRepick": 0.0,
+        "VideoPlaceButton": 0.12,
+        "VideoPlaceOrder": 0.1,
+        "MoveCube": 0.0,
+        "InsertPeg": 0.0,
+        "PatternLock": 0.0,
+        "RouteStick": 0.0
+      },
+      "tags": [
+        "open_sourced_model"
+      ],
+      "model_type": "VLM+VLA",
+      "backbone": "Qwen3-VL-4B + π0.5",
+      "setting": "FS",
+      "protocol_legal": true,
+      "evaluation": {
+        "completed": 800,
+        "counts": {
+          "success": 11,
+          "fail": 540,
+          "timeout": 244,
+          "error": 5
+        },
+        "audit_run": "framesamp/eval/simplesg_qwenvl_demoonly"
+      },
+      "total_size": "7.79B",
+      "size_note": "7,791,249,680 base parameters (3,353,433,872 policy and 4,437,815,808 predictor). The predictor also has a 33,030,144-parameter LoRA adapter (7,824,279,824 including the adapter).",
+      "training_rollout_limit": 0,
+      "released_demonstrations_used": true,
+      "training_compute": {
+        "gpu": "A100-SXM4-80GB",
+        "gpus": 8,
+        "hours": 0.75,
+        "steps": 1200,
+        "note": "Plus adaptation only. Wall time measured from checkpoint timestamps.",
+        "predictor_lora_steps": 297
+      }
+    },
+    {
+      "id": "symbolic-grounded-subgoal-oracle",
+      "name": "GroundSG+Oracle",
+      "submitter": "RoboMME Team",
+      "method_note": "Oracle diagnostic only. The simulator supplies the true subgoal at every decision. RoboMME Team evaluation with 119/800 successes. All 5 errors count as unsuccessful episodes, including five MoveCube replay errors.",
+      "results": {
+        "BinFill": 0.08,
+        "PickXtimes": 0.16,
+        "SwingXtimes": 0.34,
+        "StopCube": 0.0,
+        "VideoUnmask": 0.0,
+        "ButtonUnmask": 0.02,
+        "VideoUnmaskSwap": 0.0,
+        "ButtonUnmaskSwap": 0.0,
+        "PickHighlight": 0.0,
+        "VideoRepick": 0.32,
+        "VideoPlaceButton": 0.66,
+        "VideoPlaceOrder": 0.8,
+        "MoveCube": 0.0,
+        "InsertPeg": 0.0,
+        "PatternLock": 0.0,
+        "RouteStick": 0.0
+      },
+      "tags": [
+        "oracle_subgoal"
+      ],
+      "model_type": "Oracle+VLA",
+      "backbone": "π0.5",
+      "setting": "ZS",
+      "protocol_legal": false,
+      "evaluation": {
+        "completed": 800,
+        "counts": {
+          "success": 119,
+          "fail": 419,
+          "timeout": 257,
+          "error": 5
+        },
+        "audit_run": "framesamp/eval/groundsg_oracle_zeroshot/step79999"
+      },
+      "total_size": "3.35B",
+      "size_note": "3,353,433,872 policy parameters. Oracle subgoals add no parameters.",
+      "training_rollout_limit": 0,
+      "released_demonstrations_used": false
+    },
+    {
+      "id": "symbolic-grounded-subgoal-oracle-plus",
+      "name": "GroundSG+Oracle",
+      "submitter": "RoboMME Team",
+      "method_note": "Oracle diagnostic only. The simulator supplies the true subgoal at every decision. RoboMME Team evaluation with 140/800 successes. All 5 errors count as unsuccessful episodes, including five MoveCube replay errors.",
+      "results": {
+        "BinFill": 0.02,
+        "PickXtimes": 0.02,
+        "SwingXtimes": 0.46,
+        "StopCube": 0.04,
+        "VideoUnmask": 0.08,
+        "ButtonUnmask": 0.02,
+        "VideoUnmaskSwap": 0.08,
+        "ButtonUnmaskSwap": 0.0,
+        "PickHighlight": 0.04,
+        "VideoRepick": 0.52,
+        "VideoPlaceButton": 0.66,
+        "VideoPlaceOrder": 0.86,
+        "MoveCube": 0.0,
+        "InsertPeg": 0.0,
+        "PatternLock": 0.0,
+        "RouteStick": 0.0
+      },
+      "tags": [
+        "oracle_subgoal"
+      ],
+      "model_type": "Oracle+VLA",
+      "backbone": "π0.5",
+      "setting": "FS",
+      "protocol_legal": false,
+      "evaluation": {
+        "completed": 800,
+        "counts": {
+          "success": 140,
+          "fail": 399,
+          "timeout": 256,
+          "error": 5
+        },
+        "audit_run": "framesamp/eval/groundsg_oracle_1200/step1199"
+      },
+      "total_size": "3.35B",
+      "size_note": "3,353,433,872 policy parameters. Oracle subgoals add no parameters.",
+      "training_rollout_limit": 0,
+      "released_demonstrations_used": true,
+      "training_compute": {
+        "gpu": "A100-SXM4-80GB",
+        "gpus": 8,
+        "hours": 0.75,
+        "steps": 1200,
+        "note": "Plus adaptation only. Wall time measured from checkpoint timestamps."
+      }
+    },
+    {
+      "id": "symbolic-simple-subgoal-oracle",
+      "name": "SimpleSG+Oracle",
+      "submitter": "RoboMME Team",
+      "method_note": "Oracle diagnostic only. The simulator supplies the true subgoal at every decision. RoboMME Team evaluation with 44/800 successes. All 7 errors count as unsuccessful episodes, including five MoveCube replay errors.",
+      "results": {
+        "BinFill": 0.14,
+        "PickXtimes": 0.14,
+        "SwingXtimes": 0.12,
+        "StopCube": 0.04,
+        "VideoUnmask": 0.0,
+        "ButtonUnmask": 0.0,
+        "VideoUnmaskSwap": 0.0,
+        "ButtonUnmaskSwap": 0.0,
+        "PickHighlight": 0.0,
+        "VideoRepick": 0.2,
+        "VideoPlaceButton": 0.12,
+        "VideoPlaceOrder": 0.12,
+        "MoveCube": 0.0,
+        "InsertPeg": 0.0,
+        "PatternLock": 0.0,
+        "RouteStick": 0.0
+      },
+      "tags": [
+        "oracle_subgoal"
+      ],
+      "model_type": "Oracle+VLA",
+      "backbone": "π0.5",
+      "setting": "ZS",
+      "protocol_legal": false,
+      "evaluation": {
+        "completed": 800,
+        "counts": {
+          "success": 44,
+          "fail": 601,
+          "timeout": 148,
+          "error": 7
+        },
+        "audit_run": "framesamp/eval/simplesg_oracle_zeroshot/step79999"
+      },
+      "total_size": "3.35B",
+      "size_note": "3,353,433,872 policy parameters. Oracle subgoals add no parameters.",
+      "training_rollout_limit": 0,
+      "released_demonstrations_used": false
+    },
+    {
+      "id": "symbolic-simple-subgoal-oracle-plus",
+      "name": "SimpleSG+Oracle",
+      "submitter": "RoboMME Team",
+      "method_note": "Oracle diagnostic only. The simulator supplies the true subgoal at every decision. RoboMME Team evaluation with 39/800 successes. All 5 errors count as unsuccessful episodes, including five MoveCube replay errors.",
+      "results": {
+        "BinFill": 0.02,
+        "PickXtimes": 0.0,
+        "SwingXtimes": 0.26,
+        "StopCube": 0.04,
+        "VideoUnmask": 0.0,
+        "ButtonUnmask": 0.0,
+        "VideoUnmaskSwap": 0.0,
+        "ButtonUnmaskSwap": 0.0,
+        "PickHighlight": 0.0,
+        "VideoRepick": 0.12,
+        "VideoPlaceButton": 0.1,
+        "VideoPlaceOrder": 0.24,
+        "MoveCube": 0.0,
+        "InsertPeg": 0.0,
+        "PatternLock": 0.0,
+        "RouteStick": 0.0
+      },
+      "tags": [
+        "oracle_subgoal"
+      ],
+      "model_type": "Oracle+VLA",
+      "backbone": "π0.5",
+      "setting": "FS",
+      "protocol_legal": false,
+      "evaluation": {
+        "completed": 800,
+        "counts": {
+          "success": 39,
+          "fail": 526,
+          "timeout": 230,
+          "error": 5
+        },
+        "audit_run": "framesamp/eval/simplesg_oracle_1200/step1199"
+      },
+      "total_size": "3.35B",
+      "size_note": "3,353,433,872 policy parameters. Oracle subgoals add no parameters.",
+      "training_rollout_limit": 0,
+      "released_demonstrations_used": true,
+      "training_compute": {
+        "gpu": "A100-SXM4-80GB",
+        "gpus": 8,
+        "hours": 0.75,
+        "steps": 1200,
+        "note": "Plus adaptation only. Wall time measured from checkpoint timestamps."
+      }
     }
   ],
   "evaluation": {
-    "updated_utc": "2026-12-21T03:13:36Z",
+    "updated_utc": "2026-12-26T19:52:25.449988+00:00",
     "episodes_per_task": 50,
     "version": "v2",
     "source": "https://huggingface.co/datasets/Yinpei/RoboMME-plus-model-rollout",
